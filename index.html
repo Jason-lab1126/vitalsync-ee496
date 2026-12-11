@@ -88,6 +88,27 @@ html.js .gantt .bar{transform:scaleX(0);transform-origin:left;transition:transfo
 @media (prefers-reduced-motion:reduce){html.js .rv,html.js .fig.draw svg text{opacity:1;transform:none}html.js .fig.draw svg [data-d]{stroke-dashoffset:0}.hero h1 .w{opacity:1;transform:none}html.js .gantt .bar{transform:none}}
 </style>
 <div class="prog" id="prog"></div>
+<style>
+/* chapter banners */
+.bn{position:relative;margin:calc(-1*clamp(22px,3.6vw,56px)) calc(-1*clamp(22px,3.6vw,56px)) 30px;padding:clamp(30px,4.2vw,60px) clamp(22px,3.6vw,56px) clamp(26px,3.4vw,44px);background:#07080b;color:#fff;border-radius:16px 16px 0 0;overflow:hidden;isolation:isolate;min-height:230px;display:flex;flex-direction:column;justify-content:flex-end}
+.bn>svg.pat{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.bn::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#07080b 0%,rgba(7,8,11,.85) 38%,rgba(7,8,11,.2) 100%)}
+.bn h1{color:#fff;margin:6px 0 0;max-width:20ch;font-size:clamp(32px,4.4vw,54px);letter-spacing:-.03em}
+.bn .chip{border-color:#2f3540;color:#aab2bf}.bn .chip.acc{color:#fff}
+.bn .ph-head{margin:0}
+body.all .bn{border-radius:12px}
+/* manual-style figures */
+.fig{background-color:light-dark(#fbfbfc,#0d1015);background-image:radial-gradient(light-dark(#dfe3ea,#222833) 1px,transparent 1.2px);background-size:18px 18px;border-radius:14px;padding:18px}
+.fig svg rect[fill="none"],.fig svg rect:not([fill]){fill:light-dark(rgba(255,255,255,.92),rgba(19,22,28,.92))}
+.fig svg [stroke-width="2"],.fig svg [stroke-width="2.2"]{stroke-width:1.7}
+.fig svg text{font-family:"Geist",system-ui,sans-serif}
+.fig svg text[font-weight="700"]{letter-spacing:-.01em}
+.cap{display:flex;gap:8px}.cap::before{content:"";flex:none;width:3px;border-radius:2px;background:var(--acc);margin:2px 0}
+/* body polish */
+.page p,.page li{color:light-dark(#2a2f39,#cfd4dc)}
+.page h2{position:relative}.page h2::after{content:"";display:block;width:36px;height:3px;border-radius:2px;background:var(--acc);margin-top:12px}
+table tbody tr:hover td{background:light-dark(#fafbfc,#161a21)}
+</style>
 <header class="top"><a class="brand" href="#background"><svg width="30" height="30" viewBox="0 0 34 34" aria-hidden="true"><rect x="1.5" y="7" width="31" height="20" rx="9" fill="none" stroke="#fff" stroke-width="2.4"/><path d="M5 18h6l2.5-6 4 11 3-8 2 3h6.5" fill="none" stroke="#ec3f2c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>VitalSync</a>
 <div class="aff"><b>EE 496 · Project 2 – System Synthesis</b><br>University of Washington · Electrical &amp; Computer Engineering · Jayson Xu &amp; Eric Liu</div></header>
 <div class="wrap">
@@ -110,40 +131,88 @@ html.js .gantt .bar{transform:scaleX(0);transform-origin:left;transition:transfo
 .teamstrip{display:flex;flex-wrap:wrap;gap:14px;align-items:center}.av{width:56px;height:56px;border-radius:50%;object-fit:cover;background:var(--soft);display:grid;place-items:center;font-weight:700;color:var(--mute);border:1px solid var(--rule)}
 </style>
 <section class="pg" id="background">
-<div class="hero">
+<style>
+.hx{position:relative;margin:calc(-1*clamp(22px,3.6vw,56px)) calc(-1*clamp(22px,3.6vw,56px)) 0;background:#07080b;color:#eef0f4;border-radius:16px 16px 0 0;overflow:hidden;isolation:isolate}
+.hx::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 70% at 72% 42%,rgba(236,63,44,.28),transparent 70%),radial-gradient(40% 50% at 15% 100%,rgba(60,90,160,.18),transparent 70%)}
+.hx::after{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:48px 48px;mask-image:radial-gradient(80% 80% at 60% 40%,#000 30%,transparent 80%)}
+.hx-in{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.15fr);gap:20px;align-items:center;padding:clamp(34px,5vw,76px) clamp(22px,3.6vw,56px) 10px;min-height:min(78vh,640px)}
+.hx .eyb{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:#ffb1a5;font-weight:600;padding:5px 12px;border:1px solid rgba(255,120,100,.35);border-radius:99px;margin-bottom:22px;background:rgba(236,63,44,.08)}
+.hx .eyb i{width:7px;height:7px;border-radius:50%;background:#ec3f2c;box-shadow:0 0 0 0 rgba(236,63,44,.7);animation:ping 1.6s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 9px rgba(236,63,44,0)}100%{box-shadow:0 0 0 0 rgba(236,63,44,0)}}
+.hx h1{font-size:clamp(40px,4.9vw,68px);line-height:.98;letter-spacing:-.035em;color:#fff;margin:0 0 20px;font-weight:700}
+.hx h1 span{background:linear-gradient(90deg,#ff7a62,#ec3f2c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hx p.lead{color:#aab2bf;font-size:clamp(16px,1.3vw,18.5px);max-width:46ch;margin:0 0 28px}
+.hx .cta{display:flex;flex-wrap:wrap;gap:10px}.hx .cta a{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:99px;font-weight:600;font-size:15px;text-decoration:none;transition:transform .2s,background .2s}.hx .cta a:hover{transform:translateY(-2px)}
+.hx .cta a.p{background:#fff;color:#07080b}.hx .cta a.s{border:1px solid #2f3540;color:#fff;background:rgba(255,255,255,.03)}
+.stage{position:relative;aspect-ratio:640/470}.stage svg{position:absolute;inset:0;width:100%;height:100%}
+.ex-face{animation:exF 9s cubic-bezier(.65,0,.35,1) infinite}.ex-pod{animation:exP 9s cubic-bezier(.65,0,.35,1) infinite}.ex-strap{animation:exS 9s cubic-bezier(.65,0,.35,1) infinite}.ex-lab{animation:exL 9s ease infinite;opacity:0}
+@keyframes exF{0%,22%{transform:none}38%,76%{transform:translate(-92px,58px)}92%,100%{transform:none}}
+@keyframes exP{0%,22%{transform:none}38%,76%{transform:translate(70px,-30px)}92%,100%{transform:none}}
+@keyframes exS{0%,22%{transform:none}38%,76%{transform:translate(0,-34px)}92%,100%{transform:none}}
+@keyframes exL{0%,36%{opacity:0}44%,72%{opacity:1}80%,100%{opacity:0}}
+.ledp{animation:led .83s ease-out infinite}@keyframes led{0%{opacity:1}55%{opacity:.25}100%{opacity:1}}
+.halo{transform-origin:256px 189px;animation:halo 5s ease-in-out infinite}@keyframes halo{0%,100%{transform:scale(.8);opacity:.5}50%{transform:scale(1.25);opacity:1}}
+.wave{position:relative;border-top:1px solid #1b2028;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:18px;padding:14px clamp(22px,3.6vw,56px)}
+.wave canvas{width:100%;height:64px;display:block}.wave .rd{font-size:12.5px;color:#8b93a1;white-space:nowrap}.wave .rd b{display:block;font-size:26px;color:#fff;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}.wave .rd b small{font-size:13px;color:#8b93a1;font-weight:500}
+.specs2{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid #1b2028}
+.specs2 div{padding:20px clamp(14px,2vw,28px);border-right:1px solid #1b2028}.specs2 div:last-child{border-right:0}
+.specs2 b{display:block;font-size:clamp(24px,2.6vw,36px);font-weight:700;color:#fff;letter-spacing:-.03em;white-space:nowrap}.specs2 span{font-size:13px;color:#8b93a1}
+.vision{margin:0 calc(-1*clamp(22px,3.6vw,56px)) 38px;padding:clamp(40px,6vw,84px) clamp(22px,3.6vw,56px);background:#0d0f14;color:#fff;text-align:center;border-top:1px solid #1b2028}
+.vision p,.page .vision p{color:#fff;margin:0 auto;max-width:22ch;font-size:clamp(28px,3.6vw,48px);line-height:1.08;font-weight:700;letter-spacing:-.03em;text-wrap:balance}.vision p span{color:#ff6a55}.vision small{display:block;margin-top:16px;color:#8b93a1;font-size:14px}
+@media(max-width:860px){.hx-in{grid-template-columns:1fr;min-height:0}.specs2{grid-template-columns:repeat(2,minmax(0,1fr))}.specs2 div:nth-child(2){border-right:0}.specs2 div:nth-child(-n+2){border-bottom:1px solid #1b2028}.wave{grid-template-columns:1fr 1fr}.wave canvas{grid-column:1/-1;grid-row:2}}
+.uc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px;margin:12px 0 10px}
+.uc .card{position:relative;overflow:hidden;transition:transform .25s,box-shadow .25s,border-color .25s}.uc .card:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(10,12,20,.08);border-color:color-mix(in srgb,var(--acc) 40%,var(--rule))}
+.uc svg{width:40px;height:40px;margin-bottom:10px}.uc h3{margin:0 0 4px;font-size:18px}.uc .who{font-size:13px;color:var(--acc);font-weight:600;margin-bottom:8px}.uc p{margin:0;font-size:14.5px;color:var(--mute)}
+</style>
+<div class="hx">
+<div class="hx-in">
 <div>
-<div class="eyb">EE 496 Project 2 · Heart rate + breathing rate × Meta Quest</div>
+<div class="eyb"><i></i>EE 496 · Project 2 · System Synthesis</div>
 <h1>Your vitals, measured <span>inside the headset.</span></h1>
-<p>VitalSync is a clip-in sensing module for Meta Quest 3 / 3S. An optical sensor in the face pad reads heart rate and breathing rate from the forehead and streams them over Bluetooth to any VR app. There is no chest strap to put on.</p>
-<div class="cta"><a class="p" href="#concept">See the concept</a><a class="s" href="#requirements">Requirements</a><a class="s" href="#design">System design</a></div>
+<p class="lead">VitalSync is a clip-in sensing module for Meta Quest 3 / 3S. An optical sensor in the face pad reads heart rate and breathing rate from the forehead and streams them over Bluetooth to any VR app. No chest strap required.</p>
+<div class="cta"><a class="p" href="#concept">Explore the concept →</a><a class="s" href="#requirements">Requirements</a><a class="s" href="#design">System design</a></div>
 </div>
-<div class="render"><svg viewBox="0 0 560 400" role="img" aria-label="Product render: Meta Quest headset with the VitalSync face pad glowing at the forehead, a flat cable along the strap to a small rear pod, and a live pulse trace">
+<div class="stage"><svg viewBox="0 0 640 470" role="img" aria-label="Animated exploded view of VitalSync: the face pad, strap and rear pod separate from the Meta Quest headset and are labeled, then reassemble">
 <defs>
-<linearGradient id="hb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b3039"/><stop offset="1" stop-color="#14171c"/></linearGradient>
-<linearGradient id="hf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a404a"/><stop offset="1" stop-color="#1b1f25"/></linearGradient>
-<radialGradient id="gl" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff5a44" stop-opacity=".9"/><stop offset="1" stop-color="#ff5a44" stop-opacity="0"/></radialGradient>
-<linearGradient id="st" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22262d"/><stop offset=".5" stop-color="#3a3f48"/><stop offset="1" stop-color="#22262d"/></linearGradient>
+<linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a404a"/><stop offset=".55" stop-color="#1d2128"/><stop offset="1" stop-color="#0f1115"/></linearGradient>
+<linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4b525e"/><stop offset="1" stop-color="#1a1d23"/></linearGradient>
+<linearGradient id="g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3efe8"/><stop offset="1" stop-color="#cfc7bb"/></linearGradient>
+<linearGradient id="g4" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1c2026"/><stop offset=".5" stop-color="#3b414b"/><stop offset="1" stop-color="#1c2026"/></linearGradient>
+<linearGradient id="lens" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b3a55"/><stop offset=".5" stop-color="#0c1018"/><stop offset="1" stop-color="#3b2a40"/></linearGradient>
+<radialGradient id="glo" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff5a44" stop-opacity=".95"/><stop offset="1" stop-color="#ff5a44" stop-opacity="0"/></radialGradient>
+<filter id="sh" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#000" flood-opacity=".6"/></filter>
 </defs>
-<ellipse cx="280" cy="372" rx="230" ry="18" fill="#000" opacity=".45"/>
-<path d="M118 196C120 96 440 92 446 196" fill="none" stroke="url(#st)" stroke-width="22" stroke-linecap="round"/>
-<path d="M126 196C130 112 432 108 438 196" fill="none" stroke="#ec3f2c" stroke-width="2" stroke-dasharray="6 6" opacity=".9"/>
-<rect x="392" y="172" width="78" height="96" rx="24" fill="url(#hf)" stroke="#4a515c"/>
-<rect x="414" y="198" width="34" height="8" rx="4" fill="#ec3f2c"/><circle cx="431" cy="238" r="6" fill="#0e1014" stroke="#4a515c"/>
-<text x="431" y="290" text-anchor="middle" font-size="12" fill="#9aa1ad">rear pod · 30 g</text>
-<rect x="70" y="170" width="300" height="160" rx="56" fill="url(#hb)" stroke="#454c57"/>
-<rect x="88" y="186" width="264" height="128" rx="46" fill="url(#hf)"/>
-<rect x="104" y="214" width="232" height="62" rx="28" fill="#0d0f13"/>
-<ellipse cx="160" cy="245" rx="38" ry="22" fill="#151922" stroke="#2c323c"/><ellipse cx="280" cy="245" rx="38" ry="22" fill="#151922" stroke="#2c323c"/>
-<circle cx="152" cy="238" r="7" fill="#2a3240"/><circle cx="272" cy="238" r="7" fill="#2a3240"/>
-<rect x="150" y="160" width="140" height="22" rx="11" fill="#e9e4dc" stroke="#cfc8bd"/>
-<circle class="breath" cx="220" cy="171" r="40" fill="url(#gl)"/>
-<rect x="204" y="164" width="32" height="14" rx="5" fill="#0e1014"/><g class="beat"><circle cx="214" cy="171" r="3.2" fill="#3cff8a"/><circle cx="226" cy="171" r="3.2" fill="#3cff8a"/></g>
-<text x="220" y="150" text-anchor="middle" font-size="12" fill="#ffb3a8">PPG + IMU face pad</text>
-<g class="float"><g transform="translate(40 30)"><rect width="200" height="70" rx="14" fill="#11141a" stroke="#2a303a"/><text x="16" y="26" font-size="12" fill="#9aa1ad">Heart rate</text><text x="16" y="54" font-size="26" font-weight="700" fill="#fff"><tspan id="hrv">72</tspan><tspan font-size="13" fill="#9aa1ad"> bpm</tspan></text><path class="trace" d="M100 44h14l6-16 8 28 6-18 5 6h14l5-12 7 22 6-12h20" fill="none" stroke="#ec3f2c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g>
-</g><g class="float" style="animation-delay:-3s"><g transform="translate(330 30)"><rect width="190" height="70" rx="14" fill="#11141a" stroke="#2a303a"/><text x="16" y="26" font-size="12" fill="#9aa1ad">Breathing rate</text><text x="16" y="54" font-size="26" font-weight="700" fill="#fff"><tspan id="brv">12</tspan><tspan font-size="13" fill="#9aa1ad"> br/min</tspan></text><path d="M108 46c8-18 16-18 24 0s16 18 24 0 12-14 20-6" fill="none" stroke="#7fb2ff" stroke-width="2.2" stroke-linecap="round"/></g></g>
+<ellipse cx="320" cy="440" rx="240" ry="16" fill="#000" opacity=".55"/>
+<g class="ex-strap"><path d="M150 236C150 92 500 86 506 236" fill="none" stroke="url(#g4)" stroke-width="24" stroke-linecap="round"/><path d="M162 232C166 108 492 104 494 232" fill="none" stroke="#ec3f2c" stroke-width="2" stroke-dasharray="6 7" opacity=".9"/></g>
+<g class="ex-pod" filter="url(#sh)"><rect x="470" y="200" width="86" height="110" rx="26" fill="url(#g2)" stroke="#59606c"/><rect x="494" y="228" width="38" height="8" rx="4" fill="#ec3f2c"/><circle cx="513" cy="272" r="8" fill="#0d0f13" stroke="#59606c"/><rect x="503" y="300" width="20" height="6" rx="3" fill="#0d0f13"/></g>
+<g filter="url(#sh)">
+<rect x="86" y="196" width="340" height="186" rx="66" fill="url(#g1)" stroke="#4a515c"/>
+<rect x="104" y="212" width="304" height="152" rx="56" fill="url(#g2)" opacity=".55"/>
+<rect x="124" y="244" width="264" height="74" rx="34" fill="#07080b"/>
+<ellipse cx="190" cy="281" rx="46" ry="26" fill="url(#lens)" stroke="#2c323c"/><ellipse cx="322" cy="281" rx="46" ry="26" fill="url(#lens)" stroke="#2c323c"/>
+<ellipse cx="178" cy="272" rx="12" ry="6" fill="#fff" opacity=".12"/><ellipse cx="310" cy="272" rx="12" ry="6" fill="#fff" opacity=".12"/>
+<circle cx="120" cy="226" r="5" fill="#0d0f13"/><circle cx="392" cy="226" r="5" fill="#0d0f13"/><circle cx="256" cy="350" r="4" fill="#0d0f13"/>
+</g>
+<g class="ex-face">
+<circle class="halo" cx="256" cy="189" r="56" fill="url(#glo)"/>
+<rect x="166" y="176" width="180" height="26" rx="13" fill="url(#g3)" stroke="#b8afa2"/>
+<rect x="236" y="181" width="40" height="16" rx="6" fill="#0d0f13"/>
+<g class="ledp"><circle cx="248" cy="189" r="3.6" fill="#45ff95"/><circle cx="264" cy="189" r="3.6" fill="#45ff95"/></g>
+</g>
+<g class="ex-lab" font-family="Geist,system-ui,sans-serif" font-size="13">
+<path d="M164 230L96 172H40" stroke="#ff8a78" fill="none"/><circle cx="164" cy="230" r="3" fill="#ff8a78"/>
+<text x="40" y="160" fill="#fff" font-weight="600">Face pad</text><text x="40" y="190" fill="#9aa1ad">PPG + IMU at forehead</text>
+<path d="M556 170L590 130H600" stroke="#ff8a78" fill="none"/><circle cx="556" cy="170" r="3" fill="#ff8a78"/>
+<text x="508" y="104" fill="#fff" font-weight="600">Rear pod · 30 g</text><text x="508" y="122" fill="#9aa1ad">MCU · BLE · battery</text>
+<path d="M330 66V36" stroke="#ff8a78" fill="none"/><circle cx="330" cy="66" r="3" fill="#ff8a78"/>
+<text x="250" y="28" fill="#fff" font-weight="600">Flex cable in strap</text>
+</g>
 </svg></div>
-<div class="specs"><div><b>±5 bpm</b><span>heart rate accuracy target</span></div><div><b>≤ 3 br/min</b><span>breathing rate error target</span></div><div><b>38 h</b><span>estimated battery (8 h required)</span></div><div><b>32 g</b><span>added mass (50 g limit)</span></div></div>
 </div>
+<div class="wave"><div class="rd">Heart rate<b><span id="hrv">72</span> <small>bpm</small></b></div><canvas id="ppg" aria-label="Simulated live PPG waveform" role="img"></canvas><div class="rd">Breathing<b><span id="brv">12</span> <small>br/min</small></b></div></div>
+<div class="specs2"><div><b>±5 bpm</b><span>heart rate accuracy target</span></div><div><b>≤ 3 br/min</b><span>breathing rate error target</span></div><div><b>38 h</b><span>estimated battery (8 h required)</span></div><div><b>32 g</b><span>added mass (50 g limit)</span></div></div>
+</div>
+<div class="vision"><p>Every VR session should know <span>how you feel.</span></p><small>Simulated waveform shown above for illustration · VitalSync is a course design project</small></div>
 
 <div class="ph-head"><span class="chip acc">Page (a)</span><span class="chip">Project Background / Introduction · 5 pts</span></div>
 <div class="task"><b>Task addressed:</b><ul><li>“Provide a brief description of this project …” → <a href="#bg-desc">Project description</a></li><li>“… and potential use cases.” → <a href="#bg-use">Use cases</a></li><li>Objective from the brief: measure heart rate and breathing rate and integrate with the VR headset from Homework 2, three-month project → <a href="#bg-scope">Scope and assumptions</a></li></ul></div>
@@ -158,17 +227,11 @@ html.js .gantt .bar{transform:scaleX(0);transform-origin:left;transition:transfo
 </div>
 
 <h2 id="bg-use">Use cases</h2>
-<table class="stack"><thead><tr><th>Use case</th><th>Who</th><th>What VitalSync adds</th></tr></thead><tbody>
-<tr><td>VR fitness (boxing, rhythm, cycling games)</td><td>Home users, gyms</td><td>Live HR zones and calories in the game HUD without a chest strap. Meta already shows strap HR in its Move overlay, which proves demand [3].</td></tr>
-<tr><td>Guided breathing and relaxation</td><td>Wellness and meditation apps</td><td>The scene follows the user's real breathing rate and slowly paces it down (biofeedback).</td></tr>
-<tr><td>VR teleoperation and robot data collection</td><td>Operators who wear Quest headsets for long shifts</td><td>Logs operator HR/BR with timestamps next to each recorded robot demonstration, so tired or stressed sessions can be flagged and breaks scheduled. This use case comes from Jayson's robotics internship, where Quest headsets are used to teleoperate robot arms for data collection.</td></tr>
-<tr><td>VR therapy and training (exposure therapy, firefighter or flight simulation)</td><td>Therapists, instructors</td><td>A supervisor sees arousal trends on a phone or tablet and can pause or adjust the scenario.</td></tr>
-<tr><td>VR research</td><td>University labs</td><td>Time-synced physiological data without extra wired equipment.</td></tr>
-</tbody></table>
+<div class="uc"><div class="card"><svg viewBox="0 0 40 40" style="color:var(--acc)" aria-hidden="true"><path d="M6 22h6l3-7 5 14 4-10 2 3h8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>VR fitness (boxing, rhythm, cycling games)</h3><div class="who">Home users, gyms</div><p>Live HR zones and calories in the game HUD without a chest strap. Meta already shows strap HR in its Move overlay, which proves demand [3].</p></div><div class="card"><svg viewBox="0 0 40 40" style="color:var(--acc)" aria-hidden="true"><path d="M4 20c4-8 8-8 12 0s8 8 12 0 6-6 8-3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><h3>Guided breathing and relaxation</h3><div class="who">Wellness and meditation apps</div><p>The scene follows the user's real breathing rate and slowly paces it down (biofeedback).</p></div><div class="card"><svg viewBox="0 0 40 40" style="color:var(--acc)" aria-hidden="true"><path d="M8 32h24M12 32V20l8-6 8 6M20 14V8m-4 0h8M26 22l6 4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>VR teleoperation and robot data collection</h3><div class="who">Operators who wear Quest headsets for long shifts</div><p>Logs operator HR/BR with timestamps next to each recorded robot demonstration, so tired or stressed sessions can be flagged and breaks scheduled. This use case comes from Jayson's robotics internship, where Quest headsets are used to teleoperate robot arms for data collection.</p></div><div class="card"><svg viewBox="0 0 40 40" style="color:var(--acc)" aria-hidden="true"><circle cx="14" cy="14" r="5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="27" cy="16" r="4" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M5 32c1-7 5-10 9-10s8 3 9 10M22 32c1-5 3-8 6-8s5 3 6 8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><h3>VR therapy and training (exposure therapy, firefighter or flight simulation)</h3><div class="who">Therapists, instructors</div><p>A supervisor sees arousal trends on a phone or tablet and can pause or adjust the scenario.</p></div><div class="card"><svg viewBox="0 0 40 40" style="color:var(--acc)" aria-hidden="true"><path d="M15 5h10M17 5v10l-8 15a3 3 0 0 0 3 4h16a3 3 0 0 0 3-4l-8-15V5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg><h3>VR research</h3><div class="who">University labs</div><p>Time-synced physiological data without extra wired equipment.</p></div></div>
 
 <h2 id="bg-scope">Scope and assumptions</h2>
 <ul>
-<li><b>Target headset:</b> Meta Quest 3 and 3S (Bluetooth 5.2, removable facial interface), the same target as our HW3 requirements.</li>
+<li><b>Target headset:</b> Meta Quest 3 and 3S (Bluetooth 5.2, removable facial interface), the same target as our headset requirements homework.</li>
 <li><b>Product class:</b> consumer wellness product for adults 18+. It is not a medical device and makes no diagnostic claims; medical standards are used only as engineering benchmarks.</li>
 <li><b>Project:</b> three months (13 weeks, Winter quarter 2027), two-person team. Deliverables: working prototype, verification and validation report, and this wiki.</li>
 <li><b>Process:</b> stakeholders → CONOPS → requirements → concept generation and selection → design → integration → verification and validation, with SRR, PDR, CDR and TRR gates (NASA SE Handbook and course lectures).</li>
@@ -341,7 +404,7 @@ html.js .gantt .bar{transform:scaleX(0);transform-origin:left;transition:transfo
 <div class="ph-head"><span class="chip acc">Page (f)</span><span class="chip">Requirements · 10 pts</span></div>
 <h1>Requirements and subsystem definition</h1>
 <div class="task"><b>Task addressed:</b><ul><li>“Develop the L0 and L1 requirements … source, mission, system/subsystem, functional and non-functional requirements” → <a href="#rq-l0">L0 and L1 requirements</a></li><li>“… and use-cases” → <a href="#rq-uc">Use cases</a></li><li>“Design the various subsystem (hardware and software) blocks … Provide a block diagram” → <a href="#rq-bd">Block diagram</a></li><li>“Describe the inputs, outputs, interfaces, and subsystem behaviors” → <a href="#rq-io">Subsystem I/O table</a></li><li>“Develop requirements for each subsystem … current/voltage … user interface” → <a href="#rq-ss">Subsystem requirements</a></li><li>“… include trade studies” → <a href="#rq-trade">Trade studies T1–T4</a></li></ul></div>
-<p>Conventions follow Lecture 2 and our HW3 requirements document: "shall" is mandatory, "should" is a goal. Type: F = functional, P = performance, I = interface, C = constraint, S = safety, H = human factors, E = environmental. Verification: T = test, A = analysis, I = inspection, D = demonstration. Every L1 traces to an L0, and every L0 traces to a source (stakeholder from page (e) or a regulation).</p>
+<p>Conventions follow Lecture 2 and our headset requirements homework: "shall" is mandatory, "should" is a goal. Type: F = functional, P = performance, I = interface, C = constraint, S = safety, H = human factors, E = environmental. Verification: T = test, A = analysis, I = inspection, D = demonstration. Every L1 traces to an L0, and every L0 traces to a source (stakeholder from page (e) or a regulation).</p>
 <h2 id="rq-l0">Mission statement (L0 source)</h2>
 <p>Provide VR users with continuous, accurate heart rate and breathing rate inside a Meta Quest headset, with no extra strap to wear, so VR applications can adapt to the user's physical state in real time.</p>
 <h2>L0 system requirements</h2>
@@ -359,7 +422,7 @@ html.js .gantt .bar{transform:scaleX(0);transform-origin:left;transition:transfo
 </tbody></table>
 <h2>L1 requirements</h2>
 <p><b>F / NF:</b> functional requirements (F) say what the system does; all other types are non-functional (performance, interface, constraint, safety, human factors, environmental), per Lecture 2.</p>
-<p>Numbers come from our HW3 analysis unless noted. Where HW3 set a wider target, we kept it so the two documents stay consistent.</p>
+<p>Numbers come from our headset homework analysis unless noted. Where that homework set a wider target, we kept it so the two documents stay consistent.</p>
 <table class="stack"><thead><tr><th>ID</th><th>Parent</th><th>Requirement</th><th>Type</th><th>F / NF</th><th>Verify</th></tr></thead><tbody id="l1"></tbody></table>
 <h2 id="rq-uc">Use cases</h2>
 <div class="grid2">
@@ -525,7 +588,7 @@ html.js .gantt .bar{transform:scaleX(0);transform-origin:left;transition:transfo
 <tr><td>A. Chest strap (datum)</td><td>ECG chest strap with respiratory sensing (like a Polar H10 class strap) pairing to the Quest</td></tr>
 <tr><td>B. FaceSense headset module</td><td>Forehead PPG + IMU in a replacement face pad, pod on rear strap</td></tr>
 <tr><td>C. Wrist band</td><td>PPG wristband, BR derived from wrist PPG</td></tr>
-<tr><td>D. Neck band</td><td>PPG and IMU in a neck band (our HW3 wear location option)</td></tr>
+<tr><td>D. Neck band</td><td>PPG and IMU in a neck band (a wear location option in our headset homework)</td></tr>
 <tr><td>E. Radar clip</td><td>60 GHz radar on the headset pointing down at the chest, no skin contact</td></tr>
 </tbody></table>
 <h2 id="se-pugh">Pugh matrix</h2>
@@ -533,7 +596,7 @@ html.js .gantt .bar{transform:scaleX(0);transform-origin:left;transition:transfo
 <div class="scroll"><table id="pugh"></table></div>
 <p><b>Result:</b> B is the only concept that beats the datum overall. Its weaknesses are accuracy and development risk, so we carry A and C into the utility analysis to see whether a weighted, quantitative view changes the answer (Lecture 4 warns that Pugh totals are guidance only and can depend on the datum).</p>
 <h2 id="se-util">Multi-attribute utility analysis</h2>
-<p>Attribute values are engineering estimates from literature, product data and our HW3 targets, to be replaced by measured values after the PDR prototype test. Each attribute is mapped to a 0–1 utility with the linear forms from the drone example in Lecture 4: larger-is-better U = (x − x<sub>min</sub>)/(x<sub>max</sub> − x<sub>min</sub>), smaller-is-better U = (x<sub>max</sub> − x)/(x<sub>max</sub> − x<sub>min</sub>). Weights come from the stakeholder analysis (users and app developers care most about accuracy and comfort).</p>
+<p>Attribute values are engineering estimates from literature, product data and our headset homework targets, to be replaced by measured values after the PDR prototype test. Each attribute is mapped to a 0–1 utility with the linear forms from the drone example in Lecture 4: larger-is-better U = (x − x<sub>min</sub>)/(x<sub>max</sub> − x<sub>min</sub>), smaller-is-better U = (x<sub>max</sub> − x)/(x<sub>max</sub> − x<sub>min</sub>). Weights come from the stakeholder analysis (users and app developers care most about accuracy and comfort).</p>
 <div class="scroll"><table id="util"></table></div>
 <div id="ubars"></div>
 <p><b>Result:</b> U<sub>total</sub> = 0.729 for B, 0.444 for C and 0.400 for A. FaceSense (B) is selected.</p>
@@ -1022,7 +1085,7 @@ const h1=document.querySelector('.hero h1');if(h1&&!reduce){let i=0;const wrap=n
 if(!reduce){const hr=document.getElementById('hrv'),br=document.getElementById('brv');let t=0;setInterval(()=>{t++;if(hr)hr.textContent=72+Math.round(3*Math.sin(t/3)+Math.sin(t*1.7));if(br&&t%3===0)br.textContent=12+Math.round(Math.sin(t/7))},1000)}
 /* spec counters */
 /* reveal */
-document.querySelectorAll('.page h2,.page h3,.page p,.page table,.page .card,.page .fig,.page .task,.tk,.lab,.page pre,.page ol,.page ul:not(.task ul),.gantt,.wbs-tree,.rm').forEach(e=>{if(!e.closest('.hero')&&!e.closest('.card')||e.classList.contains('card'))e.classList.add('rv')});
+document.querySelectorAll('.page h2,.page h3,.page p:not(.hx p):not(.vision p),.page table,.page .card,.page .fig,.page .task,.tk,.lab,.page pre,.page ol,.page ul:not(.task ul),.gantt,.wbs-tree,.rm').forEach(e=>{if(!e.closest('.hx')&&!e.closest('.vision')&&(!e.closest('.card')||e.classList.contains('card')))e.classList.add('rv')});
 document.querySelectorAll('.fig').forEach(f=>{f.classList.add('draw');f.querySelectorAll('path,rect,circle,ellipse,line').forEach(el=>{const st=el.getAttribute('stroke')||getComputedStyle(el).stroke;if(el.closest('defs')||el.closest('marker'))return;if(el.hasAttribute('stroke-dasharray')||el.closest('[stroke-dasharray]'))return;if(el.getAttribute('stroke')&&el.getAttribute('stroke')!=='none'||el.closest('g[stroke]')&&el.getAttribute('fill')!=='#ec3f2c'){el.setAttribute('pathLength','1');el.setAttribute('data-d','')}})});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08,rootMargin:'0px 0px -6% 0px'});
 document.querySelectorAll('.rv,.fig,.gantt').forEach(e=>io.observe(e));
@@ -1037,6 +1100,42 @@ function lab(){const wa=+wi.value;wo.textContent=wa.toFixed(2);const r=[0,0,0];A
 lb.innerHTML=N.map((n,i)=>`<div class="row"><span>${n}</span><div class="tr"><div style="width:${(r[i]*100).toFixed(1)}%;background:${i===b?'var(--acc)':'var(--ink)'}"></div></div><b>${r[i].toFixed(3)}</b></div>`).join('');
 lm.innerHTML=b===1?`<b>FaceSense wins</b> by ${(r[1]-Math.max(r[0],r[2])).toFixed(3)}. Our stakeholder baseline is 0.40.`:`<b>${N[b]} wins.</b> Accuracy now dominates the decision; this is why the chest strap stays our fallback.`}
 if(wi){wi.addEventListener('input',lab);lab()}
+}
+</script>
+<script>
+{
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* chapter banners */
+const R=(n)=>{let x=Math.sin(n*9301+49297)*233280;return x-Math.floor(x)};
+const P={
+grid:(W,H)=>{let o='';for(let i=0;i<46;i++){const x=W*.38+R(i)*W*.6,y=R(i+99)*H,x2=W*.38+R(i+7)*W*.6,y2=R(i+55)*H;if(Math.hypot(x-x2,y-y2)<220)o+=`<line x1="${x}" y1="${y}" x2="${x2}" y2="${y2}" stroke="#fff" stroke-opacity=".14"/>`;o+=`<circle cx="${x}" cy="${y}" r="${R(i+3)>.85?4:2}" fill="${R(i+3)>.85?'#ec3f2c':'#fff'}" fill-opacity="${R(i+3)>.85?1:.35}"/>`}return o},
+gantt:(W,H)=>{let o='';for(let i=0;i<9;i++){const y=24+i*26,x=W*.4+R(i)*W*.3,w=60+R(i+20)*W*.25;o+=`<rect x="${x}" y="${y}" width="${w}" height="12" rx="6" fill="${i%3==1?'#ec3f2c':'#fff'}" fill-opacity="${i%3==1?.85:.18}"/>`}for(let k=0;k<14;k++)o+=`<line x1="${W*.4+k*W*.045}" y1="0" x2="${W*.4+k*W*.045}" y2="${H}" stroke="#fff" stroke-opacity=".05"/>`;return o},
+orbit:(W,H)=>{const cx=W*.78,cy=H*.55;let o='';[60,110,165,225].forEach((r,j)=>{o+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#fff" stroke-opacity="${.18-j*.03}"/>`;for(let k=0;k<3+j;k++){const a=R(j*10+k)*6.28;o+=`<circle cx="${cx+r*Math.cos(a)}" cy="${cy+r*Math.sin(a)}" r="${j==0?6:4}" fill="${j==0?'#ec3f2c':'#fff'}" fill-opacity="${j==0?1:.5}"/>`}});return o+`<circle cx="${cx}" cy="${cy}" r="16" fill="#ec3f2c"/>`},
+circuit:(W,H)=>{let o='';for(let i=0;i<18;i++){let x=W*.35+R(i)*W*.6,y=R(i+40)*H;let d=`M${x} ${y}`;for(let k=0;k<4;k++){if(k%2)y+=(R(i*7+k)-.5)*120;else x+=(R(i*5+k)-.3)*140;d+=`L${x} ${y}`}o+=`<path d="${d}" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="1.4"/><circle cx="${x}" cy="${y}" r="3.5" fill="${i%5==0?'#ec3f2c':'#07080b'}" stroke="#fff" stroke-opacity=".5"/>`}o+=`<rect x="${W*.7}" y="${H*.3}" width="90" height="90" rx="8" fill="#11141a" stroke="#fff" stroke-opacity=".35"/><rect x="${W*.7+28}" y="${H*.3+28}" width="34" height="34" rx="4" fill="#ec3f2c" fill-opacity=".85"/>`;return o},
+iso:(W,H)=>{let o='';for(let i=-20;i<40;i++){o+=`<line x1="${W*.3+i*34}" y1="0" x2="${W*.3+i*34-H*1.7}" y2="${H}" stroke="#fff" stroke-opacity=".06"/><line x1="${W*.3+i*34}" y1="0" x2="${W*.3+i*34+H*1.7}" y2="${H}" stroke="#fff" stroke-opacity=".06"/>`}return o+`<rect x="${W*.62}" y="${H*.28}" width="${W*.24}" height="${H*.44}" rx="${H*.2}" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2"/><rect x="${W*.69}" y="${H*.2}" width="${W*.1}" height="14" rx="7" fill="#ec3f2c"/>`},
+bars:(W,H)=>{let o='';for(let i=0;i<5;i++)for(let j=0;j<8;j++){const v=R(i*8+j);o+=`<rect x="${W*.45+j*W*.065}" y="${30+i*36}" width="${W*.055}" height="26" rx="5" fill="${v>.78?'#ec3f2c':'#fff'}" fill-opacity="${v>.78?.85:.06+v*.18}"/>`}return o},
+pcb:(W,H)=>P.circuit(W,H)+P.bars(W,H).replace(/fill-opacity="0\.[0-9]+"/g,'fill-opacity=".04"'),
+wave:(W,H)=>{let d=`M${W*.3} ${H*.55}`;for(let x=W*.3;x<W;x+=4){const t=(x-W*.3)/70,ph=t%1;const y=H*.55-(Math.exp(-Math.pow((ph-.18)/.06,2))*60+Math.exp(-Math.pow((ph-.42)/.08,2))*18)+Math.sin(t/4)*10;d+=`L${x} ${y}`}return `<path d="${d}" fill="none" stroke="#ec3f2c" stroke-width="2.4"/><path d="${d}" fill="none" stroke="#ec3f2c" stroke-width="10" stroke-opacity=".15"/>`+[0,1,2,3,4].map(i=>`<line x1="${W*.3}" y1="${H*.2+i*H*.15}" x2="${W}" y2="${H*.2+i*H*.15}" stroke="#fff" stroke-opacity=".06"/>`).join('')},
+heat:(W,H)=>{let o='';for(let i=0;i<5;i++)for(let j=0;j<5;j++){const s=(5-i)*(j+1);o+=`<rect x="${W*.58+j*48}" y="${18+i*42}" width="42" height="36" rx="6" fill="${s>=12?'#ec3f2c':s>=6?'#e8a33a':'#3c8c5f'}" fill-opacity="${.25+s/40}"/>`}return o},
+contour:(W,H)=>{let o='';for(let k=0;k<12;k++){let d='';for(let x=W*.3;x<=W;x+=12){const y=H*.15+k*20+Math.sin(x/90+k*.6)*18+Math.cos(x/47)*6;d+=(d?'L':'M')+x+' '+y}o+=`<path d="${d}" fill="none" stroke="${k==6?'#ec3f2c':'#fff'}" stroke-opacity="${k==6?.9:.12}" stroke-width="${k==6?2:1.2}"/>`}return o},
+docs:(W,H)=>{let o='';for(let i=0;i<4;i++){const x=W*.56+i*46,y=30+i*14;o+=`<rect x="${x}" y="${y}" width="150" height="190" rx="10" fill="#11141a" stroke="#fff" stroke-opacity=".25"/>`;for(let l=0;l<7;l++)o+=`<rect x="${x+16}" y="${y+24+l*20}" width="${60+R(i*7+l)*60}" height="6" rx="3" fill="${l==0&&i==3?'#ec3f2c':'#fff'}" fill-opacity="${l==0&&i==3?1:.2}"/>`}return o}};
+const TH={team:'grid',charter:'grid',plan:'gantt',stakeholders:'orbit',requirements:'circuit',concept:'iso',selection:'bars',design:'pcb',test:'wave',failures:'heat',constraints:'contour',standards:'docs',references:'docs'};
+for(const id in TH){const sec=document.getElementById(id);if(!sec)continue;const ph=sec.querySelector('.ph-head'),h1=sec.querySelector('h1');if(!ph||!h1)continue;
+const bn=document.createElement('div');bn.className='bn';const W=1200,H=300;bn.innerHTML=`<svg class="pat" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">${P[TH[id]](W,H)}</svg>`;
+sec.insertBefore(bn,ph);bn.append(ph,h1)}
+const rh=document.querySelector('#references h1');if(rh&&!rh.closest('.bn')){const sec=document.getElementById('references');const bn=document.createElement('div');bn.className='bn';bn.innerHTML=`<svg class="pat" viewBox="0 0 1200 300" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">${P.docs(1200,300)}</svg>`;sec.insertBefore(bn,sec.firstChild);const ph=sec.querySelector('.ph-head');if(ph)bn.append(ph);bn.append(rh)}
+/* live PPG canvas */
+const cv=document.getElementById('ppg');
+if(cv){const ctx=cv.getContext('2d');let t0=performance.now(),w=0,h=0;
+const size=()=>{const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;w=r.width;h=r.height;cv.width=w*d;cv.height=h*d;ctx.setTransform(d,0,0,d,0,0)};
+const ro=new ResizeObserver(size);ro.observe(cv);size();
+const ppg=(tt)=>{const hr=72/60,br=12/60;const ph=(tt*hr)%1;const p=Math.exp(-Math.pow((ph-.16)/.055,2))+.32*Math.exp(-Math.pow((ph-.40)/.07,2));return p*(1+.18*Math.sin(2*Math.PI*br*tt))+.25*Math.sin(2*Math.PI*br*tt)};
+const draw=(now)=>{const tt=(now-t0)/1000;ctx.clearRect(0,0,w,h);const span=5;
+ctx.strokeStyle='rgba(255,255,255,.06)';ctx.lineWidth=1;for(let g=1;g<5;g++){ctx.beginPath();ctx.moveTo(0,h*g/5);ctx.lineTo(w,h*g/5);ctx.stroke()}
+const grad=ctx.createLinearGradient(0,0,w,0);grad.addColorStop(0,'rgba(236,63,44,0)');grad.addColorStop(.25,'rgba(236,63,44,.6)');grad.addColorStop(1,'#ff6a55');
+ctx.beginPath();for(let x=0;x<=w;x+=2){const s=tt-span*(1-x/w);const y=h*.78-ppg(s)*h*.55;x?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.strokeStyle=grad;ctx.lineWidth=2.2;ctx.shadowColor='rgba(236,63,44,.8)';ctx.shadowBlur=10;ctx.stroke();ctx.shadowBlur=0;
+const yE=h*.78-ppg(tt)*h*.55;ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(w-3,yE,3.5,0,7);ctx.fill();
+if(!reduce)requestAnimationFrame(draw)};requestAnimationFrame(draw)}
 }
 </script>
 </body>

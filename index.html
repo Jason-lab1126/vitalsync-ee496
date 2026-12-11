@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="en" class="js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VitalSync – EE 496 Project 2 System Synthesis</title>
+<meta name="claude:search" content="A project wiki for a university systems engineering capstone simulation: a heart rate and breathing rate sensing module that integrates with a VR headset. Each page covers one deliverable, from team charter, schedule and stakeholder analysis to requirements, concept selection, system design, test plan, risks, constraints and standards. It looks like a polished tech product site with a dark hero, a product render, ruled tables and line diagrams.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident product engineering, like a hardware company's product + docs site; exact, calm.
+   IDEA: the design review binder of a real wearable product: product hero up front, docs behind it.
+   PICTURE: product render of the headset module with a live pulse trace; engineering line diagrams inside.
+   COLOUR+TYPE: graphite night hero, white docs, one pulse-red accent; Geist with Geist Mono for IDs.
+   LAYOUT: sticky brand bar, left docs rail, wide page canvas; home page is a full-bleed hero then cards. */
+:root{color-scheme:light dark;--bg:light-dark(#f4f5f7,#0b0d11);--panel:light-dark(#ffffff,#13161c);--ink:light-dark(#0b0d12,#eef0f4);--mute:light-dark(#5b6170,#9aa1ad);--rule:light-dark(#e3e6eb,#252a33);--acc:#ec3f2c;--soft:light-dark(#f7f8fa,#181c23);--ok:light-dark(#16794a,#5fd39a);--night:#0b0d12}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Geist",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{line-height:1.08;text-wrap:balance;margin:0 0 .5em;letter-spacing:-.02em}h1{font-size:clamp(32px,4.2vw,50px);font-weight:700}h2{font-size:27px;font-weight:700;margin-top:1.8em;padding-top:.2em}h3{font-size:19px;font-weight:600;margin-top:1.5em}
+p,li{max-width:74ch}a{color:var(--acc);text-underline-offset:3px}.mute,small{color:var(--mute)}
+table{border-collapse:separate;border-spacing:0;width:100%;margin:14px 0 22px;font-size:14.5px;border:1px solid var(--rule);border-radius:10px;overflow:hidden;background:var(--panel)}th,td{border-bottom:1px solid var(--rule);padding:9px 12px;text-align:left;vertical-align:top}tr:last-child>td,tr:last-child>th{border-bottom:0}thead th{background:var(--soft);font-weight:600;font-size:13.5px;color:var(--mute)}td.n,th.n{text-align:right;white-space:nowrap}
+td:first-child{font-variant-numeric:tabular-nums}
+pre{overflow-x:auto;background:var(--night);color:#e8eaee;padding:16px 18px;border-radius:10px;font:13.5px/1.6 "Geist Mono",ui-monospace,monospace}.scroll{overflow-x:auto}code{overflow-wrap:anywhere;font-family:"Geist Mono",ui-monospace,monospace;font-size:.88em}html{scroll-padding-top:84px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media(max-width:600px){table{font-size:13px}.stack{border-radius:10px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:calc(8em + 12px);text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600;color:var(--mute)}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;padding:0 max(2.4vw,16px);height:62px;background:color-mix(in srgb,var(--night) 92%,transparent);backdrop-filter:blur(12px);color:#fff;border-bottom:1px solid #1f242c}
+.top .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;font-weight:700;font-size:18px;letter-spacing:-.01em}
+.top .aff{margin-left:auto;font-size:13.5px;color:#a9b0bc;text-align:right;line-height:1.3}.top .aff b{color:#fff;font-weight:600}
+.wrap{display:grid;grid-template-columns:262px minmax(0,1fr);max-width:1400px;margin:0 auto}
+nav.rail{position:sticky;top:62px;align-self:start;max-height:calc(100vh - 62px);overflow:auto;padding:22px 12px 22px max(1.6vw,12px)}
+nav.rail .grp{font-size:12px;color:var(--mute);font-weight:600;margin:14px 10px 6px}
+nav.rail a{display:flex;gap:10px;padding:8px 10px;border-radius:8px;text-decoration:none;color:var(--ink);font-size:14.5px;min-height:40px;align-items:center}
+nav.rail a i{font:500 12px "Geist Mono",monospace;color:var(--mute);width:22px;height:22px;border:1px solid var(--rule);border-radius:6px;display:grid;place-items:center;flex:none;font-style:normal}
+nav.rail a.on{background:var(--panel);box-shadow:0 1px 2px rgba(0,0,0,.06),inset 0 0 0 1px var(--rule);font-weight:600}nav.rail a.on i{background:var(--acc);border-color:var(--acc);color:#fff}
+nav.rail a:hover{background:var(--panel)}nav.rail a:focus-visible,.allbtn:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.page{background:var(--panel);margin:22px max(1.6vw,12px) 48px 0;padding:clamp(22px,3.6vw,56px);border:1px solid var(--rule);border-radius:16px;box-shadow:0 1px 3px rgba(10,12,20,.04)}
+section.pg{display:none}section.pg.show{display:block}
+body.all section.pg{display:block;border-bottom:1px solid var(--rule);padding-bottom:40px;margin-bottom:48px}
+.allbtn{margin:16px 10px 0;padding:10px 12px;border:1px solid var(--rule);background:var(--panel);color:var(--ink);border-radius:8px;font:inherit;font-size:14px;min-height:44px;cursor:pointer;width:calc(100% - 20px)}
+.ph-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:12px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:99px;font-size:12.5px;font-weight:600;border:1px solid var(--rule);color:var(--mute);white-space:nowrap}.chip.acc{background:var(--acc);border-color:var(--acc);color:#fff}
+.kicker{display:none}
+.task{border:1px solid var(--rule);background:var(--soft);padding:16px 18px 14px;margin:6px 0 30px;border-radius:12px;font-size:15px;position:relative}
+.task::before{content:"Rubric requirement → where it is answered";display:block;font-size:12.5px;font-weight:600;color:var(--acc);margin-bottom:8px}
+.task>b{display:none}.task ul{margin:6px 0 0;padding:0;list-style:none}.task li{position:relative;padding:5px 0 5px 28px;max-width:none}.task li::before{content:"";position:absolute;left:2px;top:9px;width:16px;height:16px;border-radius:50%;background:var(--ok) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.2l2.6 2.5L12 5.4' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+.task li a{font-weight:600;white-space:nowrap}
+.fig{margin:18px 0 8px;border:1px solid var(--rule);border-radius:12px;padding:14px;background:light-dark(#fbfbfc,#0f1217)}
+.fig svg{width:100%;height:auto;display:block}.cap{font-size:13.5px;color:var(--mute);margin:6px 0 20px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.card{border:1px solid var(--rule);border-radius:12px;padding:18px;background:var(--panel)}
+.pill{display:inline-block;padding:1px 8px;border-radius:99px;font-size:12.5px;border:1px solid var(--rule);white-space:nowrap}
+.plus{color:var(--ok);font-weight:800}.minus{color:var(--acc);font-weight:800}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}nav.rail{position:sticky;top:62px;z-index:5;display:flex;overflow-x:auto;max-height:none;padding:8px;background:var(--bg);border-bottom:1px solid var(--rule)}nav.rail a{flex:none;font-size:14px}nav.rail .grp,.allbtn{display:none}.page{margin:12px;border-radius:12px}.top .aff{display:none}}
+@media print{nav.rail,.top{display:none}section.pg{display:block!important}.wrap{display:block}}
+</style>
+<style>
+/* ---- motion layer ---- */
+.prog{position:fixed;top:0;left:0;height:3px;background:var(--acc);z-index:30;width:0;transition:width .1s linear}
+section.pg.show{animation:pgin .55s cubic-bezier(.2,.7,.2,1)}
+@keyframes pgin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+html.js .rv{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+html.js .rv.in{opacity:1;transform:none}
+html.js .fig.draw svg [data-d]{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.6s cubic-bezier(.4,0,.2,1)}
+html.js .fig.draw.in svg [data-d]{stroke-dashoffset:0}
+html.js .fig.draw svg text{opacity:0;transition:opacity .6s .9s}html.js .fig.draw.in svg text{opacity:1}
+html.js .gantt .bar{transform:scaleX(0);transform-origin:left;transition:transform .9s cubic-bezier(.2,.7,.2,1)}html.js .gantt.in .bar{transform:none}
+.hero h1 .w{display:inline-block;opacity:0;transform:translateY(.5em);animation:wup .8s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes wup{to{opacity:1;transform:none}}
+.breath{transform-origin:220px 171px;animation:breath 5s ease-in-out infinite}@keyframes breath{0%,100%{transform:scale(.75);opacity:.55}50%{transform:scale(1.35);opacity:1}}
+.beat{animation:beat .83s ease-out infinite}@keyframes beat{0%{opacity:1}60%{opacity:.35}100%{opacity:1}}
+.float{animation:flt 6s ease-in-out infinite}@keyframes flt{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.tk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px;margin:-10px 0 30px}
+.tk div{border:1px solid var(--rule);border-radius:12px;padding:14px 16px;background:linear-gradient(180deg,var(--panel),var(--soft))}
+.tk b{display:block;font-size:26px;font-weight:700;letter-spacing:-.02em;line-height:1.1;white-space:nowrap}.tk span{font-size:13px;color:var(--mute);line-height:1.35;display:block;margin-top:4px}
+.tkh{font-size:12.5px;font-weight:600;color:var(--mute);margin:0 0 18px}
+.lab{border:1px solid var(--rule);border-radius:12px;padding:18px;background:var(--soft);margin:10px 0 24px}
+.lab input[type=range]{width:100%;accent-color:var(--acc);height:28px}
+.lab .row{display:grid;grid-template-columns:120px minmax(0,1fr) 54px;gap:10px;align-items:center;margin:8px 0;font-size:14px}
+.lab .tr{background:var(--rule);height:14px;border-radius:7px;overflow:hidden}.lab .tr div{height:100%;border-radius:7px;transition:width .35s cubic-bezier(.2,.7,.2,1)}
+.lab output{font-weight:700}
+.step{cursor:default}
+@media (prefers-reduced-motion:reduce){html.js .rv,html.js .fig.draw svg text{opacity:1;transform:none}html.js .fig.draw svg [data-d]{stroke-dashoffset:0}.hero h1 .w{opacity:1;transform:none}html.js .gantt .bar{transform:none}}
+</style>
+<div class="prog" id="prog"></div>
+<header class="top"><a class="brand" href="#background"><svg width="30" height="30" viewBox="0 0 34 34" aria-hidden="true"><rect x="1.5" y="7" width="31" height="20" rx="9" fill="none" stroke="#fff" stroke-width="2.4"/><path d="M5 18h6l2.5-6 4 11 3-8 2 3h6.5" fill="none" stroke="#ec3f2c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>VitalSync</a>
+<div class="aff"><b>EE 496 · Project 2 – System Synthesis</b><br>University of Washington · Electrical &amp; Computer Engineering · Jayson Xu &amp; Eric Liu</div></header>
+<div class="wrap">
+<nav class="rail" id="rail" aria-label="Project pages"></nav>
+<main class="page" id="main">
+<!-- ============ (a) BACKGROUND / HOME ============ -->
+<style>
+.hero{margin:calc(-1*clamp(22px,3.6vw,56px)) calc(-1*clamp(22px,3.6vw,56px)) 34px;padding:clamp(28px,4.4vw,64px) clamp(22px,3.6vw,56px) 0;background:radial-gradient(120% 90% at 78% 35%,#3a1410 0%,#0b0d12 52%);color:#eef0f4;border-radius:16px 16px 0 0;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:center}
+.hero h1{font-size:clamp(34px,4.6vw,56px);color:#fff;margin-bottom:16px}.hero h1 span{color:#ff6a55}
+.hero p{color:#b8bfca;font-size:17px;margin:0 0 22px}
+.hero .eyb{font-size:13px;color:#ff8a78;font-weight:600;margin-bottom:14px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:34px}.hero .cta a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:99px;font-weight:600;font-size:15px;text-decoration:none}.hero .cta a.p{background:#ec3f2c;color:#fff}.hero .cta a.s{border:1px solid #39404b;color:#fff}
+.render{position:relative;align-self:end}.render svg{display:block;width:100%;height:auto}
+.specs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid #222832;margin:0 calc(-1*clamp(22px,3.6vw,56px));grid-column:1/-1}
+.specs div{padding:20px clamp(14px,2vw,28px);border-right:1px solid #222832}.specs div:last-child{border-right:0}
+.specs b{display:block;font-size:clamp(24px,2.6vw,34px);font-weight:700;color:#fff;letter-spacing:-.02em;white-space:nowrap}.specs span{font-size:13px;color:#9aa1ad}
+@keyframes trace{from{stroke-dashoffset:600}to{stroke-dashoffset:0}}.trace{stroke-dasharray:600;animation:trace 3.2s linear infinite}
+@media(max-width:820px){.hero{grid-template-columns:1fr}.specs{grid-template-columns:repeat(2,minmax(0,1fr))}.specs div:nth-child(2){border-right:0}.specs div:nth-child(-n+2){border-bottom:1px solid #222832}}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin:8px 0 10px}.three .card h3{margin-top:4px}.num{font:500 12px "Geist Mono",monospace;color:var(--acc)}
+.teamstrip{display:flex;flex-wrap:wrap;gap:14px;align-items:center}.av{width:56px;height:56px;border-radius:50%;object-fit:cover;background:var(--soft);display:grid;place-items:center;font-weight:700;color:var(--mute);border:1px solid var(--rule)}
+</style>
+<section class="pg" id="background">
+<div class="hero">
+<div>
+<div class="eyb">EE 496 Project 2 · Heart rate + breathing rate × Meta Quest</div>
+<h1>Your vitals, measured <span>inside the headset.</span></h1>
+<p>VitalSync is a clip-in sensing module for Meta Quest 3 / 3S. An optical sensor in the face pad reads heart rate and breathing rate from the forehead and streams them over Bluetooth to any VR app. There is no chest strap to put on.</p>
+<div class="cta"><a class="p" href="#concept">See the concept</a><a class="s" href="#requirements">Requirements</a><a class="s" href="#design">System design</a></div>
+</div>
+<div class="render"><svg viewBox="0 0 560 400" role="img" aria-label="Product render: Meta Quest headset with the VitalSync face pad glowing at the forehead, a flat cable along the strap to a small rear pod, and a live pulse trace">
+<defs>
+<linearGradient id="hb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b3039"/><stop offset="1" stop-color="#14171c"/></linearGradient>
+<linearGradient id="hf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a404a"/><stop offset="1" stop-color="#1b1f25"/></linearGradient>
+<radialGradient id="gl" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff5a44" stop-opacity=".9"/><stop offset="1" stop-color="#ff5a44" stop-opacity="0"/></radialGradient>
+<linearGradient id="st" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22262d"/><stop offset=".5" stop-color="#3a3f48"/><stop offset="1" stop-color="#22262d"/></linearGradient>
+</defs>
+<ellipse cx="280" cy="372" rx="230" ry="18" fill="#000" opacity=".45"/>
+<path d="M118 196C120 96 440 92 446 196" fill="none" stroke="url(#st)" stroke-width="22" stroke-linecap="round"/>
+<path d="M126 196C130 112 432 108 438 196" fill="none" stroke="#ec3f2c" stroke-width="2" stroke-dasharray="6 6" opacity=".9"/>
+<rect x="392" y="172" width="78" height="96" rx="24" fill="url(#hf)" stroke="#4a515c"/>
+<rect x="414" y="198" width="34" height="8" rx="4" fill="#ec3f2c"/><circle cx="431" cy="238" r="6" fill="#0e1014" stroke="#4a515c"/>
+<text x="431" y="290" text-anchor="middle" font-size="12" fill="#9aa1ad">rear pod · 30 g</text>
+<rect x="70" y="170" width="300" height="160" rx="56" fill="url(#hb)" stroke="#454c57"/>
+<rect x="88" y="186" width="264" height="128" rx="46" fill="url(#hf)"/>
+<rect x="104" y="214" width="232" height="62" rx="28" fill="#0d0f13"/>
+<ellipse cx="160" cy="245" rx="38" ry="22" fill="#151922" stroke="#2c323c"/><ellipse cx="280" cy="245" rx="38" ry="22" fill="#151922" stroke="#2c323c"/>
+<circle cx="152" cy="238" r="7" fill="#2a3240"/><circle cx="272" cy="238" r="7" fill="#2a3240"/>
+<rect x="150" y="160" width="140" height="22" rx="11" fill="#e9e4dc" stroke="#cfc8bd"/>
+<circle class="breath" cx="220" cy="171" r="40" fill="url(#gl)"/>
+<rect x="204" y="164" width="32" height="14" rx="5" fill="#0e1014"/><g class="beat"><circle cx="214" cy="171" r="3.2" fill="#3cff8a"/><circle cx="226" cy="171" r="3.2" fill="#3cff8a"/></g>
+<text x="220" y="150" text-anchor="middle" font-size="12" fill="#ffb3a8">PPG + IMU face pad</text>
+<g class="float"><g transform="translate(40 30)"><rect width="200" height="70" rx="14" fill="#11141a" stroke="#2a303a"/><text x="16" y="26" font-size="12" fill="#9aa1ad">Heart rate</text><text x="16" y="54" font-size="26" font-weight="700" fill="#fff"><tspan id="hrv">72</tspan><tspan font-size="13" fill="#9aa1ad"> bpm</tspan></text><path class="trace" d="M100 44h14l6-16 8 28 6-18 5 6h14l5-12 7 22 6-12h20" fill="none" stroke="#ec3f2c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g>
+</g><g class="float" style="animation-delay:-3s"><g transform="translate(330 30)"><rect width="190" height="70" rx="14" fill="#11141a" stroke="#2a303a"/><text x="16" y="26" font-size="12" fill="#9aa1ad">Breathing rate</text><text x="16" y="54" font-size="26" font-weight="700" fill="#fff"><tspan id="brv">12</tspan><tspan font-size="13" fill="#9aa1ad"> br/min</tspan></text><path d="M108 46c8-18 16-18 24 0s16 18 24 0 12-14 20-6" fill="none" stroke="#7fb2ff" stroke-width="2.2" stroke-linecap="round"/></g></g>
+</svg></div>
+<div class="specs"><div><b>±5 bpm</b><span>heart rate accuracy target</span></div><div><b>≤ 3 br/min</b><span>breathing rate error target</span></div><div><b>38 h</b><span>estimated battery (8 h required)</span></div><div><b>32 g</b><span>added mass (50 g limit)</span></div></div>
+</div>
+
+<div class="ph-head"><span class="chip acc">Page (a)</span><span class="chip">Project Background / Introduction · 5 pts</span></div>
+<div class="task"><b>Task addressed:</b><ul><li>“Provide a brief description of this project …” → <a href="#bg-desc">Project description</a></li><li>“… and potential use cases.” → <a href="#bg-use">Use cases</a></li><li>Objective from the brief: measure heart rate and breathing rate and integrate with the VR headset from Homework 2, three-month project → <a href="#bg-scope">Scope and assumptions</a></li></ul></div>
+
+<h2 id="bg-desc">Project description</h2>
+<p>VitalSync answers the brief: <i>design a system that measures the heart rate and breathing rate of a user and integrates with a VR headset</i>. We use the Meta Quest 3 / 3S, the headset from our earlier homework. A replacement facial interface holds an optical heart sensor (PPG) and a motion sensor (IMU) against the forehead. A thin flat cable runs inside the side strap to a 30 g pod on the back strap with the battery, processor and Bluetooth radio. The pod computes heart rate (HR) and breathing rate (BR) on the device and sends them straight to the headset, where any VR app can read them through our Unity plugin, and to a phone app for history and settings.</p>
+<p>The idea is simple: the user is already wearing the headset, so the sensor should live in it. Chest straps are accurate, but people forget them and do not want to put one on for a 20-minute session. Research has shown that a PPG sensor built into a VR headset over the forehead vessels can track heart rate against an ECG in good conditions [1], and that breathing rate can be estimated from forehead PPG in a VR mask [2]. VitalSync turns that research idea into a product, planned with the full systems engineering process from the course.</p>
+<div class="three">
+<div class="card"><div class="num">01 Sense</div><h3>Forehead PPG + IMU</h3><p class="mute" style="margin:0">Green-light optical sensor and 6-axis IMU in the face pad, held in place by the headset strap.</p></div>
+<div class="card"><div class="num">02 Compute</div><h3>On-device DSP</h3><p class="mute" style="margin:0">nRF52840 removes motion artifacts and fuses four breathing signals, with a confidence value on every reading.</p></div>
+<div class="card"><div class="num">03 Integrate</div><h3>Straight to the Quest</h3><p class="mute" style="margin:0">Standard Bluetooth Heart Rate Service plus a Vitals service and a Unity API, so games can react in real time.</p></div>
+</div>
+
+<h2 id="bg-use">Use cases</h2>
+<table class="stack"><thead><tr><th>Use case</th><th>Who</th><th>What VitalSync adds</th></tr></thead><tbody>
+<tr><td>VR fitness (boxing, rhythm, cycling games)</td><td>Home users, gyms</td><td>Live HR zones and calories in the game HUD without a chest strap. Meta already shows strap HR in its Move overlay, which proves demand [3].</td></tr>
+<tr><td>Guided breathing and relaxation</td><td>Wellness and meditation apps</td><td>The scene follows the user's real breathing rate and slowly paces it down (biofeedback).</td></tr>
+<tr><td>VR teleoperation and robot data collection</td><td>Operators who wear Quest headsets for long shifts</td><td>Logs operator HR/BR with timestamps next to each recorded robot demonstration, so tired or stressed sessions can be flagged and breaks scheduled. This use case comes from Jayson's robotics internship, where Quest headsets are used to teleoperate robot arms for data collection.</td></tr>
+<tr><td>VR therapy and training (exposure therapy, firefighter or flight simulation)</td><td>Therapists, instructors</td><td>A supervisor sees arousal trends on a phone or tablet and can pause or adjust the scenario.</td></tr>
+<tr><td>VR research</td><td>University labs</td><td>Time-synced physiological data without extra wired equipment.</td></tr>
+</tbody></table>
+
+<h2 id="bg-scope">Scope and assumptions</h2>
+<ul>
+<li><b>Target headset:</b> Meta Quest 3 and 3S (Bluetooth 5.2, removable facial interface), the same target as our HW3 requirements.</li>
+<li><b>Product class:</b> consumer wellness product for adults 18+. It is not a medical device and makes no diagnostic claims; medical standards are used only as engineering benchmarks.</li>
+<li><b>Project:</b> three months (13 weeks, Winter quarter 2027), two-person team. Deliverables: working prototype, verification and validation report, and this wiki.</li>
+<li><b>Process:</b> stakeholders → CONOPS → requirements → concept generation and selection → design → integration → verification and validation, with SRR, PDR, CDR and TRR gates (NASA SE Handbook and course lectures).</li>
+</ul>
+
+<h2>Team</h2>
+<div class="teamstrip"><img class="av" src="data:image/jpeg;base64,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" alt="Jayson Xu"><div><b>Jayson Xu</b><br><span class="mute">Team lead · systems · hardware & test</span></div><div class="av">EL</div><div><b>Eric Liu</b><br><span class="mute">Software & VR · documentation · budget</span></div><a href="#team" style="margin-left:auto">Team profiles →</a></div>
+
+<h2>Rubric map</h2>
+<p>Every page opens with a checklist that quotes the assignment and links each item to the section that answers it.</p>
+<table class="stack"><thead><tr><th>Rubric item</th><th>Page</th><th class="n">Points</th></tr></thead><tbody id="rubric"></tbody></table>
+</section>
+
+<!-- ============ (b) TEAM PROFILES ============ -->
+<style>.prof{display:grid;grid-template-columns:150px minmax(0,1fr);gap:22px;align-items:start}.ph{width:150px;height:150px;border-radius:14px;object-fit:cover;background:var(--soft);border:1px solid var(--rule);display:grid;place-items:center;font-size:40px;font-weight:700;color:var(--mute)}.roles{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px}.contact{font-size:14.5px;border-top:1px solid var(--rule);padding-top:10px;margin-top:10px}@media(max-width:520px){.prof{grid-template-columns:1fr}}</style>
+<section class="pg" id="team">
+<div class="ph-head"><span class="chip acc">Page (b)</span><span class="chip">Team Profiles · 5 pts</span></div>
+<h1>Team profiles</h1>
+<div class="task"><b>Task addressed:</b><ul><li>“The first customer facing document” → written for a customer or sponsor reading about the team</li><li>“Includes team member pictures” → <a href="#tp-cards">profile cards</a></li><li>“roles (manager, budget manager, software engineer etc.)” → <a href="#tp-cards">role tags</a> and <a href="#tp-raci">responsibility matrix</a></li><li>“and contact information” → <a href="#tp-cards">contact line on each card</a></li></ul></div>
+<p>VitalSync is built by two UW ECE students. We split the work along the hardware/software line and share the systems engineering, so every interface has one owner on each side.</p>
+<div class="grid2" id="tp-cards">
+<div class="card prof"><img class="ph" src="data:image/jpeg;base64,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" alt="Portrait of Jayson Xu"><div>
+<h3 style="margin-top:0;font-size:22px">Jayson (Zhijian) Xu</h3>
+<div class="roles"><span class="chip acc">Project Manager / Team Lead</span><span class="chip">Systems Engineer</span><span class="chip">Hardware &amp; Embedded Lead</span><span class="chip">Test Lead</span></div>
+<p style="margin:0">ECE senior focused on embedded systems, robotics and controls. Robotics-industry internship: CAN-bus board verification (about 39 test cases, finished a month early), lift-column testing, embedded firmware in Arduino C++ and STM32 C, I2C/SPI/UART, and error, pressure and load testing. Undergraduate robotics research at UW. Coursework in PCB design, TinyML/CNNs and statistics.</p>
+<div class="contact"><b>Contact:</b> UW email (add before submitting) · Seattle, WA (Pacific Time)</div></div></div>
+<div class="card prof"><div class="ph" role="img" aria-label="Photo placeholder for Eric Liu">EL</div><div>
+<h3 style="margin-top:0;font-size:22px">Eric Liu</h3>
+<div class="roles"><span class="chip acc">Software &amp; VR Integration Lead</span><span class="chip">Documentation Lead</span><span class="chip">Budget Manager</span></div>
+<p style="margin:0">ECE student and Jayson's teammate on Project 1, a system analysis of an agricultural IoT network. Owns the headset plugin, the VR demo app and the phone app; keeps this wiki and the budget sheet up to date; runs the logistics of the user study.</p>
+<div class="contact"><b>Contact:</b> UW email (add before submitting) · Taipei (UTC+8); team overlap 5–8 pm Pacific</div></div></div>
+</div>
+<h2 id="tp-raci">Responsibility matrix (RACI)</h2>
+<p>R = responsible, A = accountable, C = consulted, I = informed.</p>
+<div class="scroll"><table><thead><tr><th>Work package</th><th>Jayson</th><th>Eric</th></tr></thead><tbody>
+<tr><td>Schedule, reviews, risk register</td><td>A/R</td><td>C</td></tr>
+<tr><td>Stakeholders, CONOPS, requirements</td><td>A/R</td><td>R</td></tr>
+<tr><td>PCB, sensors, power, mechanical</td><td>A/R</td><td>C</td></tr>
+<tr><td>Firmware drivers, BLE services</td><td>A/R</td><td>C</td></tr>
+<tr><td>HR/BR algorithms</td><td>R</td><td>A/R</td></tr>
+<tr><td>Quest plugin, VR app, phone app</td><td>C</td><td>A/R</td></tr>
+<tr><td>Verification tests</td><td>A/R</td><td>R</td></tr>
+<tr><td>User validation study (incl. IRB paperwork)</td><td>R</td><td>A/R</td></tr>
+<tr><td>Budget and purchasing</td><td>C</td><td>A/R</td></tr>
+<tr><td>Wiki and final report</td><td>R</td><td>A/R</td></tr>
+</tbody></table></div>
+</section>
+<!-- ============ (c) TEAM CHARTER ============ -->
+<section class="pg" id="charter">
+<div class="ph-head"><span class="chip acc">Page (c)</span><span class="chip">Team Charter · 5 pts</span></div>
+<h1>Team charter</h1>
+<div class="task"><b>Task addressed:</b><ul><li>“team name and logo” → <a href="#ch-name">Team name and logo</a></li><li>“team rules” → <a href="#ch-rules">Team rules</a></li><li>“team member expectations” → <a href="#ch-exp">Member expectations</a></li><li>“a listing of areas of expertise and deficiencies” → <a href="#ch-gap">Expertise and deficiencies</a></li><li>“team member role assignments (team lead, documentation lead, testing lead, hardware engineer etc.)” → <a href="#ch-roles">Role assignments</a></li></ul></div>
+<div class="grid2">
+<div class="card"><h3 id="ch-name" style="margin-top:0">Team name and logo</h3>
+<svg viewBox="0 0 220 80" width="220" role="img" aria-label="VitalSync logo: rounded headset outline with a heartbeat line"><rect x="4" y="12" width="92" height="56" rx="26" fill="none" stroke="currentColor" stroke-width="5"/><path d="M14 42h16l7-16 11 30 8-22 6 8h20" fill="none" stroke="#ec3f2c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><text x="108" y="50" font-size="26" font-weight="800" fill="currentColor">VitalSync</text></svg>
+<p><b>VitalSync.</b> The outline is a headset lens and the line is a pulse. The name says what the product does: it keeps the virtual world in sync with the user's vital signs.</p></div>
+<div class="card"><h3 style="margin-top:0">Mission statement</h3><p>Deliver, in 13 weeks, a verified prototype that measures heart rate and breathing rate inside a Meta Quest headset, meets its L0/L1 requirements, and is backed by a clear record of how and why each design decision was made.</p></div>
+</div>
+<h2 id="ch-roles">Role assignments</h2>
+<table class="stack"><thead><tr><th>Role</th><th>Owner</th><th>Main duties</th></tr></thead><tbody>
+<tr><td>Team lead / project manager</td><td>Jayson</td><td>Runs weekly meeting, owns schedule, calls design reviews, final say on schedule trade-offs</td></tr>
+<tr><td>Systems engineer</td><td>Jayson</td><td>Requirements baseline, traceability matrix, interface control document, change control</td></tr>
+<tr><td>Hardware engineer</td><td>Jayson</td><td>Schematic, PCB layout, power, sensor front end, mechanical parts</td></tr>
+<tr><td>Testing lead</td><td>Jayson</td><td>Test plan, test procedures, discrepancy reports, Test Readiness Review</td></tr>
+<tr><td>Software engineer</td><td>Eric</td><td>Quest plugin, VR demo app, phone app, data logging</td></tr>
+<tr><td>Algorithm engineer</td><td>Eric (Jayson backup)</td><td>HR and BR signal processing, validation analysis</td></tr>
+<tr><td>Documentation lead</td><td>Eric</td><td>This wiki, meeting notes, final report, version control hygiene</td></tr>
+<tr><td>Budget manager</td><td>Eric</td><td>Budget sheet, purchase orders, receipts, budget status at each review</td></tr>
+</tbody></table>
+<h2 id="ch-rules">Team rules</h2>
+<ol>
+<li><b>Meetings.</b> One fixed weekly meeting (Sunday 6 pm Pacific / Monday 10 am Taipei, 45 min) plus a 10-minute async stand-up post every Wednesday. Notes go in the shared drive the same day.</li>
+<li><b>Response time.</b> Reply to team messages within 24 hours on weekdays. If you will be unavailable for more than two days, say so in advance.</li>
+<li><b>Deadlines.</b> Internal deadlines are 48 hours before the real one, so the other person can review. If a task will slip, tell the team as soon as you know, not on the due date.</li>
+<li><b>Decisions.</b> Technical decisions inside your own area are yours. Decisions that cross an interface or change a requirement need both members and are logged in the decision log with the reason. If we disagree, we run a quick Pugh comparison; if still tied, the area owner decides.</li>
+<li><b>Version control.</b> All code, CAD and documents live in one Git repository. No direct pushes to main; the other member reviews each pull request.</li>
+<li><b>Quality.</b> No requirement is marked "verified" without a test record. Everything shared with the teaching team is reviewed by both members.</li>
+<li><b>Respect and honesty.</b> Critique the design, not the person. Report mistakes early. Follow UW academic integrity rules and the course AI policy.</li>
+</ol>
+<h2 id="ch-exp">Member expectations</h2>
+<ul>
+<li>Each member puts in about 10–12 hours per week, logged roughly in the weekly notes.</li>
+<li>Come to meetings having read the agenda and updated your tasks on the board.</li>
+<li>Own your work packages from start to verified finish, including documentation.</li>
+<li>Help the other member when your own tasks are on track; pair-debug at integration points.</li>
+</ul>
+<h2 id="ch-gap">Expertise and deficiencies</h2>
+<table class="stack"><thead><tr><th>Area</th><th>Strength</th><th>Gap</th><th>Plan to close the gap</th></tr></thead><tbody>
+<tr><td>Embedded firmware, sensor buses</td><td>Strong (Jayson: STM32, Arduino, I2C/SPI/UART, CAN)</td><td>New to Nordic nRF Connect SDK / Zephyr</td><td>Week 1–2 tutorials on the nRF52840 DK before PCB arrives</td></tr>
+<tr><td>PCB design</td><td>Medium (course project experience)</td><td>No flex PCB or RF antenna layout experience</td><td>Use a pre-certified BLE module with integrated antenna; use rigid-flex vendor design rules; ask ECE lab staff for review</td></tr>
+<tr><td>Signal processing / ML</td><td>Medium (TinyML, statistics)</td><td>No prior biomedical signal work</td><td>Start from published PPG respiratory methods [4]; test offline on public PPG datasets first</td></tr>
+<tr><td>Unity / Quest development</td><td>Basic (Eric)</td><td>Android BLE inside Quest apps</td><td>Spike in week 3–4 to prove Quest-to-BLE data path early (highest software risk)</td></tr>
+<tr><td>Mechanical / industrial design</td><td>Basic (3D printing)</td><td>Soft-goods and comfort design</td><td>Buy spare Quest facial interfaces to modify; comfort test with classmates</td></tr>
+<tr><td>Human subjects testing, regulations</td><td>Weak</td><td>IRB process, privacy law</td><td>Contact UW Human Subjects Division in week 2; keep data anonymous</td></tr>
+</tbody></table>
+</section>
+
+<!-- ============ (d) PROJECT PLAN ============ -->
+<style>.gantt{min-width:760px;display:grid;grid-template-columns:230px repeat(13,minmax(0,1fr));font-size:13px;border:1px solid var(--rule)}.gantt div{border-bottom:1px solid var(--rule);padding:5px 6px;min-height:30px}.gantt .h{background:var(--soft);font-weight:700;text-align:center}.gantt .lab{border-right:1px solid var(--rule)}.gantt .bar{border-radius:3px;margin:4px 0;padding:0;min-height:20px;background:var(--ink)}.gantt .bar.e{background:var(--acc)}.gantt .bar.b{background:repeating-linear-gradient(45deg,var(--rule) 0 5px,transparent 5px 10px)}.gantt .ms{color:var(--acc);font-weight:800;text-align:center}
+.wbs-tree{min-width:900px;padding-top:4px}.wbs-root{display:flex;justify-content:center;position:relative;padding-bottom:22px}.wbs-root::after{content:"";position:absolute;bottom:0;left:50%;height:22px;border-left:2px solid var(--ink)}.wbs-top{background:var(--night);color:#fff;border-radius:10px;padding:10px 22px;text-align:center;font-weight:700}.wbs-top small{color:#aab}.wbs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;position:relative;padding-top:20px}.wbs::after{content:"";position:absolute;top:0;left:calc((100% - 60px)/14);right:calc((100% - 60px)/14);border-top:2px solid var(--ink)}.wbs>.card{position:relative}.wbs>.card::before{content:"";position:absolute;top:-21px;left:50%;height:20px;border-left:2px solid var(--ink)}.wbs .card{padding:10px}.wbs b{display:block;border-bottom:2px solid var(--acc);margin-bottom:6px;padding-bottom:4px;font-size:13.5px}.wbs ul{margin:0;padding-left:0;list-style:none;font-size:12.5px;line-height:1.45}.wbs li{padding:3px 0;border-bottom:1px dashed var(--rule)}</style>
+<section class="pg" id="plan">
+<div class="ph-head"><span class="chip acc">Page (d)</span><span class="chip">Project Plan · 5 pts</span></div>
+<h1>Project plan: scope (WBS) and time (Gantt)</h1>
+<div class="task"><b>Task addressed:</b><ul><li>“plan for the scope … presented in terms of a work breakdown structure (WBS)” → <a href="#pl-wbs">Work breakdown structure</a></li><li>“… and time dimensions … a Gantt chart (schedule)” → <a href="#pl-gantt">Gantt chart</a></li><li>Supporting detail: review gates and resources → <a href="#pl-gates">Milestones and budget</a></li></ul></div>
+<h2 id="pl-wbs">Work breakdown structure</h2>
+<p>Level 0 is the whole project, level 1 are the seven work areas, level 2 are work packages with one owner each. The WBS follows the 100% rule: everything we deliver sits in exactly one package.</p>
+<div class="scroll"><div class="wbs-tree"><div class="wbs-root"><div class="wbs-top">0 · VitalSync prototype<br><small>13 weeks · 2 engineers</small></div></div>
+<div class="wbs">
+<div class="card"><b>1 Project management</b><ul><li>1.1 Charter and roles</li><li>1.2 Schedule and tracking</li><li>1.3 Risk register</li><li>1.4 Reviews: SRR, PDR, CDR, TRR</li><li>1.5 Budget</li></ul></div>
+<div class="card"><b>2 Systems engineering</b><ul><li>2.1 Stakeholder analysis</li><li>2.2 CONOPS and use cases</li><li>2.3 L0/L1 requirements</li><li>2.4 Subsystem reqs and ICD</li><li>2.5 Trade studies (Pugh, utility)</li></ul></div>
+<div class="card"><b>3 Hardware</b><ul><li>3.1 Optical/IMU face-pad flex</li><li>3.2 Rear pod PCB</li><li>3.3 Battery and charging</li><li>3.4 Mechanical (face pad, pod, clip)</li><li>3.5 Fabrication and assembly</li></ul></div>
+<div class="card"><b>4 Firmware</b><ul><li>4.1 Sensor drivers</li><li>4.2 HR algorithm</li><li>4.3 BR algorithm</li><li>4.4 BLE services</li><li>4.5 Power mgmt, OTA update</li></ul></div>
+<div class="card"><b>5 Application software</b><ul><li>5.1 Quest Unity plugin</li><li>5.2 VR demo app</li><li>5.3 Phone companion app</li><li>5.4 Logging and export</li></ul></div>
+<div class="card"><b>6 Integration and test</b><ul><li>6.1 Unit tests</li><li>6.2 Subsystem verification</li><li>6.3 System integration</li><li>6.4 Validation user study</li><li>6.5 Test reports</li></ul></div>
+<div class="card"><b>7 Delivery</b><ul><li>7.1 Final demo</li><li>7.2 Wiki and report</li><li>7.3 Handoff package (code, CAD, BOM)</li></ul></div>
+</div>
+</div></div><p class="cap">Figure 2. Work breakdown structure (format after workbreakdownstructure.com).</p>
+<h2 id="pl-gantt">Gantt chart</h2>
+<p>Week 1 starts Monday January 4, 2027. Black bars are Jayson's, red bars are Eric's, hatched bars are shared or buffer. ◆ marks a review gate.</p>
+<div class="scroll"><div class="gantt" id="gantt"></div></div>
+<p class="cap">Figure 3. 13-week schedule. Critical path: PCB design → fabrication → integration → validation study.</p>
+<h2 id="pl-gates">Milestones and review gates</h2>
+<table class="stack"><thead><tr><th>Gate</th><th>Week</th><th>Exit criteria</th></tr></thead><tbody>
+<tr><td>SRR – System Requirements Review</td><td>End of week 2</td><td>Stakeholder needs, CONOPS and L0/L1 requirements baselined and accepted by the teaching team</td></tr>
+<tr><td>PDR – Preliminary Design Review</td><td>End of week 4</td><td>Concept selected with Pugh and utility analysis; block diagram and interfaces defined; Quest BLE spike passed</td></tr>
+<tr><td>CDR – Critical Design Review</td><td>End of week 7</td><td>Schematic and layout reviewed, power and mass budgets closed with margin, test procedures drafted; PCB ordered</td></tr>
+<tr><td>TRR – Test Readiness Review</td><td>Week 11</td><td>Integrated prototype runs 1 h without fault; test equipment calibrated; IRB approval in hand</td></tr>
+<tr><td>Final demo and acceptance</td><td>Week 13</td><td>Verification matrix complete; validation results reported; wiki and handoff package delivered</td></tr>
+</tbody></table>
+<h2>Budget (estimate)</h2>
+<p>Budget manager: Eric. Prices are planning estimates to be confirmed at purchase.</p>
+<table><thead><tr><th>Item</th><th class="n">Qty</th><th class="n">Est. cost</th></tr></thead><tbody>
+<tr><td>Nordic nRF52840 development kit</td><td class="n">1</td><td class="n">$50</td></tr>
+<tr><td>MAX86141 evaluation kit</td><td class="n">1</td><td class="n">$150</td></tr>
+<tr><td>Spare Quest 3 facial interfaces (to modify)</td><td class="n">2</td><td class="n">$60</td></tr>
+<tr><td>Rigid-flex PCB fab and assembly (5 boards, 2 spins)</td><td class="n">2</td><td class="n">$220</td></tr>
+<tr><td>Components, batteries, connectors</td><td class="n">—</td><td class="n">$90</td></tr>
+<tr><td>Reference ECG chest strap (Polar H10) and respiration belt</td><td class="n">1 each</td><td class="n">$190</td></tr>
+<tr><td>3D printing, foam, silicone, cables</td><td class="n">—</td><td class="n">$40</td></tr>
+<tr><td>Contingency (≈15%)</td><td class="n"></td><td class="n">$120</td></tr>
+<tr><th>Total</th><th></th><th class="n">$920</th></tr>
+</tbody></table>
+<p>The team already has access to a Meta Quest 3, a bench power supply, oscilloscope and Nordic Power Profiler through the UW ECE labs.</p>
+</section>
+
+<!-- ============ (e) STAKEHOLDERS ============ -->
+<section class="pg" id="stakeholders">
+<div class="ph-head"><span class="chip acc">Page (e)</span><span class="chip">Stakeholder Analysis · 10 pts</span></div>
+<h1>Stakeholder analysis</h1>
+<div class="task"><b>Task addressed:</b><ul><li>“Identify the stakeholders of this project, what are their stakes?” (table on page 4 of the HW1 toolkit) → <a href="#sh-id">Identification and stakes</a></li><li>Power/interest mapping (toolkit pages 5–6) → <a href="#sh-grid">Power/interest grid</a></li><li>“Provide the stakeholder management strategy for all of the stakeholders” (toolkit pages 5–6) → <a href="#sh-strat">Strategy for all 13 stakeholders</a></li></ul></div>
+<p>We used the stakeholder toolkit from Homework 1 and the stakeholder map idea from Lecture 1 (a stakeholder is "a group or individual that is affected by or has a stake in the product or project"). We list internal and external stakeholders, their stake, their power and interest, and their likely attitude, then place them on a power/interest grid to choose a strategy.</p>
+<h2 id="sh-id">1. Stakeholder identification and stakes</h2>
+<table class="stack"><thead><tr><th>#</th><th>Stakeholder</th><th>Type</th><th>Stake / interest in the project</th><th>Power</th><th>Interest</th><th>Attitude</th></tr></thead><tbody id="shTable"></tbody></table>
+<h2 id="sh-grid">2. Power / interest grid</h2>
+<div class="fig"><svg id="grid" viewBox="0 0 760 460" role="img" aria-label="Power interest grid with stakeholders placed in four quadrants"></svg></div>
+<p class="cap">Figure 4. Power/interest grid. Numbers match the table above.</p>
+<h2 id="sh-strat">3. Management strategy for every stakeholder</h2>
+<p>Quadrant rules from the toolkit: high power + high interest → <b>manage closely</b> (collaborate, involve in decisions); high power + low interest → <b>keep satisfied</b> (meet their constraints, short targeted updates); low power + high interest → <b>keep informed</b> (regular updates, use as testers and advocates); low power + low interest → <b>monitor</b> (minimal effort, watch for change).</p>
+<table class="stack"><thead><tr><th>#</th><th>Stakeholder</th><th>Strategy</th><th>What we need from them</th><th>How we engage</th><th>When / owner</th></tr></thead><tbody id="smTable"></tbody></table>
+<h2>4. Attitude shifts we expect and plan for</h2>
+<ul>
+<li><b>Operators (#5)</b> may move from neutral to opposed if they see VitalSync as surveillance. The fix is in the design: the user owns the data and must opt in before anything is shared with an employer (see Real World Constraints).</li>
+<li><b>Regulators (#8)</b> stay neutral only while we make wellness claims, not medical ones. Any change of marketing wording goes through a claims review.</li>
+<li><b>Meta (#3)</b> is neutral today. If a Horizon OS update restricts Bluetooth access for third-party apps, their power over us becomes critical, so this is tracked as a top risk.</li>
+</ul>
+</section>
+
+<!-- ============ (f) REQUIREMENTS ============ -->
+<section class="pg" id="requirements">
+<div class="ph-head"><span class="chip acc">Page (f)</span><span class="chip">Requirements · 10 pts</span></div>
+<h1>Requirements and subsystem definition</h1>
+<div class="task"><b>Task addressed:</b><ul><li>“Develop the L0 and L1 requirements … source, mission, system/subsystem, functional and non-functional requirements” → <a href="#rq-l0">L0 and L1 requirements</a></li><li>“… and use-cases” → <a href="#rq-uc">Use cases</a></li><li>“Design the various subsystem (hardware and software) blocks … Provide a block diagram” → <a href="#rq-bd">Block diagram</a></li><li>“Describe the inputs, outputs, interfaces, and subsystem behaviors” → <a href="#rq-io">Subsystem I/O table</a></li><li>“Develop requirements for each subsystem … current/voltage … user interface” → <a href="#rq-ss">Subsystem requirements</a></li><li>“… include trade studies” → <a href="#rq-trade">Trade studies T1–T4</a></li></ul></div>
+<p>Conventions follow Lecture 2 and our HW3 requirements document: "shall" is mandatory, "should" is a goal. Type: F = functional, P = performance, I = interface, C = constraint, S = safety, H = human factors, E = environmental. Verification: T = test, A = analysis, I = inspection, D = demonstration. Every L1 traces to an L0, and every L0 traces to a source (stakeholder from page (e) or a regulation).</p>
+<h2 id="rq-l0">Mission statement (L0 source)</h2>
+<p>Provide VR users with continuous, accurate heart rate and breathing rate inside a Meta Quest headset, with no extra strap to wear, so VR applications can adapt to the user's physical state in real time.</p>
+<h2>L0 system requirements</h2>
+<table class="stack"><thead><tr><th>ID</th><th>Requirement</th><th>Type</th><th>F / NF</th><th>Source</th><th>Verify</th></tr></thead><tbody>
+<tr><td>L0-1</td><td>The system shall measure the user's heart rate while the user wears a Meta Quest headset.</td><td>F</td><td>Functional</td><td>Mission; users (#1)</td><td>T</td></tr>
+<tr><td>L0-2</td><td>The system shall measure the user's breathing rate while the user wears the headset.</td><td>F</td><td>Functional</td><td>Mission; wellness apps (#4)</td><td>T</td></tr>
+<tr><td>L0-3</td><td>The system shall deliver HR and BR to applications running on the headset in real time.</td><td>I</td><td>Non&#8209;functional</td><td>Mission; Meta (#3), app devs (#4)</td><td>D, T</td></tr>
+<tr><td>L0-4</td><td>The system shall provide a smartphone app for setup, history and data control.</td><td>F</td><td>Functional</td><td>Users (#1), coaches (#6)</td><td>D</td></tr>
+<tr><td>L0-5</td><td>The system shall be comfortable to wear for a full VR session together with the headset.</td><td>H</td><td>Non&#8209;functional</td><td>Users (#1), operators (#5)</td><td>T</td></tr>
+<tr><td>L0-6</td><td>The system shall run on its own rechargeable battery for at least a full working session.</td><td>P</td><td>Non&#8209;functional</td><td>Operators (#5)</td><td>T</td></tr>
+<tr><td>L0-7</td><td>The system shall be safe for skin contact, RF exposure, light exposure and battery use.</td><td>S</td><td>Non&#8209;functional</td><td>Regulators (#8), users</td><td>T, A</td></tr>
+<tr><td>L0-8</td><td>The system shall protect the user's physiological data from unauthorized access and use.</td><td>C</td><td>Non&#8209;functional</td><td>Users, privacy advocates (#10), FTC (#8)</td><td>D, I</td></tr>
+<tr><td>L0-9</td><td>The system shall be usable by a first-time user without technical training.</td><td>H</td><td>Non&#8209;functional</td><td>Users (#1)</td><td>T</td></tr>
+<tr><td>L0-10</td><td>The system shall be producible at a cost that allows a consumer retail price of $79 or less.</td><td>C</td><td>Non&#8209;functional</td><td>Team/company (#11), market</td><td>A</td></tr>
+</tbody></table>
+<h2>L1 requirements</h2>
+<p><b>F / NF:</b> functional requirements (F) say what the system does; all other types are non-functional (performance, interface, constraint, safety, human factors, environmental), per Lecture 2.</p>
+<p>Numbers come from our HW3 analysis unless noted. Where HW3 set a wider target, we kept it so the two documents stay consistent.</p>
+<table class="stack"><thead><tr><th>ID</th><th>Parent</th><th>Requirement</th><th>Type</th><th>F / NF</th><th>Verify</th></tr></thead><tbody id="l1"></tbody></table>
+<h2 id="rq-uc">Use cases</h2>
+<div class="grid2">
+<div class="card"><h3 style="margin-top:0">UC-1 VR workout with HR zones</h3><p><b>Actor:</b> home user. <b>Pre:</b> pod charged and paired. <b>Flow:</b> user puts on headset → face pad contacts forehead → signal-quality check turns green (≤15 s) → game shows HR zone in HUD → app lowers intensity if HR stays above the user's zone 5 for 2 min → session summary to phone. <b>Drives:</b> L1-1.x, L1-3.x, L1-5.1.</p></div>
+<div class="card"><h3 style="margin-top:0">UC-2 Breathing biofeedback</h3><p><b>Actor:</b> meditation app user. <b>Flow:</b> app reads BR every 5 s → ocean scene waves follow the user's breath → pacer slowly guides toward 6 breaths/min → BR and HR trend saved. <b>Drives:</b> L1-2.x, L1-3.2.</p></div>
+<div class="card"><h3 style="margin-top:0">UC-3 Teleoperation shift logging</h3><p><b>Actor:</b> robot teleoperator; data collection lead. <b>Flow:</b> operator opts in → every demonstration file gets HR/BR with timestamps synced to the headset clock → logs exported after shift; device works 8 h. <b>Drives:</b> L1-3.4, L1-6.1, L1-8.2.</p></div>
+<div class="card"><h3 style="margin-top:0">UC-4 Supervised VR therapy</h3><p><b>Actor:</b> therapist, client. <b>Flow:</b> therapist sees live HR/BR on a phone next to the client → pauses the scene if arousal climbs too fast. <b>Drives:</b> L1-4.2, L1-8.1. <b>Misuse case:</b> an employer tries to read an operator's data without consent → blocked by L1-8.1/8.3.</p></div>
+</div>
+<h2 id="rq-bd">Subsystem block diagram</h2>
+<div class="scroll"><div class="fig" style="min-width:720px"><svg viewBox="0 0 980 560" role="img" aria-label="Block diagram of VitalSync subsystems and interfaces">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ec3f2c"/></marker></defs>
+<g font-size="14" fill="currentColor">
+<rect x="20" y="30" width="330" height="250" rx="6" fill="none" stroke="currentColor" stroke-dasharray="6 4"/><text x="32" y="52" font-weight="700">Face pad (front of headset)</text>
+<rect x="40" y="70" width="140" height="80" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><text x="52" y="95" font-weight="700">SS1 Optical</text><text x="52" y="115">2 green + 1 IR LED,</text><text x="52" y="133">2 PDs, MAX86141</text>
+<rect x="200" y="70" width="135" height="80" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><text x="212" y="95" font-weight="700">SS2 Motion</text><text x="212" y="115">BMI270 6-axis IMU</text><text x="212" y="133">co-located w/ PPG</text>
+<rect x="40" y="180" width="295" height="80" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><text x="52" y="205" font-weight="700">SS6a Mechanical: face interface</text><text x="52" y="225">foam + silicone skin cover, light shield,</text><text x="52" y="243">magnetic fit to Quest 3/3S frame</text>
+<rect x="420" y="30" width="300" height="370" rx="6" fill="none" stroke="currentColor" stroke-dasharray="6 4"/><text x="432" y="52" font-weight="700">Rear pod (back strap)</text>
+<rect x="440" y="70" width="260" height="100" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><text x="452" y="95" font-weight="700">SS3 Processing + firmware</text><text x="452" y="115">nRF52840 (Cortex-M4F, 64 MHz)</text><text x="452" y="133">HR + BR algorithms, signal quality,</text><text x="452" y="151">buffering, time sync</text>
+<rect x="440" y="185" width="260" height="70" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><text x="452" y="210" font-weight="700">SS4 Wireless</text><text x="452" y="230">BLE 5 radio, chip antenna,</text><text x="452" y="246">HRS + custom Vitals service</text>
+<rect x="440" y="270" width="260" height="70" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><text x="452" y="295" font-weight="700">SS5 Power</text><text x="452" y="315">150 mAh LiPo, USB-C charger,</text><text x="452" y="331">1.8/3.3 V rails, fuel gauge</text>
+<rect x="440" y="352" width="260" height="38" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><text x="452" y="376" font-weight="700">SS6b Pod enclosure + strap clip</text>
+<rect x="790" y="70" width="170" height="110" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><text x="802" y="95" font-weight="700">SS7 Headset SW</text><text x="802" y="115">Unity plugin (Android</text><text x="802" y="133">BLE bridge), VR app,</text><text x="802" y="151">logger</text>
+<rect x="790" y="250" width="170" height="100" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><text x="802" y="275" font-weight="700">SS8 Phone app</text><text x="802" y="295">pairing, history,</text><text x="802" y="313">privacy controls,</text><text x="802" y="331">firmware update</text>
+<rect x="20" y="430" width="330" height="100" rx="4" fill="none" stroke="currentColor"/><text x="32" y="455" font-weight="700">External: user</text><text x="32" y="475">forehead skin and blood volume,</text><text x="32" y="493">breathing, head motion, sweat, heat</text>
+<rect x="790" y="430" width="170" height="70" rx="4" fill="none" stroke="currentColor"/><text x="802" y="455" font-weight="700">External: USB-C</text><text x="802" y="475">5 V charger</text>
+</g>
+<g stroke="currentColor" stroke-width="2" fill="none">
+<path d="M110 430V280" marker-end="url(#ar)"/><path d="M180 110h20"/>
+<path d="M335 110h105" marker-end="url(#ar)"/><path d="M570 170v15"/><path d="M570 255v15"/>
+<path d="M790 465H570V402" stroke="#ec3f2c" marker-end="url(#arr)"/>
+<path d="M700 215h90V180" marker-end="url(#ar)"/><path d="M700 230h60v50h30" marker-end="url(#ar)"/>
+</g>
+<g font-size="12.5" fill="currentColor"><text x="346" y="100">SPI, I2C</text><text x="346" y="128">flat cable</text><text x="118" y="420">light, pressure</text><text x="718" y="208">BLE</text><text x="718" y="275">BLE</text><text x="640" y="458" fill="#ec3f2c">5 V energy (charging)</text></g>
+</svg></div></div>
+<p class="cap">Figure 5. Subsystem block diagram. Black arrows are information flow, red are energy flow; the face pad to pod link is also a physical connection (flat flex cable along the strap).</p>
+<h2 id="rq-io">Subsystem inputs, outputs, interfaces and behavior</h2>
+<table class="stack"><thead><tr><th>Subsystem</th><th>Inputs</th><th>Outputs</th><th>Interfaces</th><th>Behavior</th></tr></thead><tbody>
+<tr><td>SS1 Optical sensing</td><td>Reflected light from forehead tissue; LED drive settings</td><td>Raw PPG, 2 channels, 19-bit, 100 samples/s</td><td>SPI to MCU, 4.3 V LED supply, 1.8 V</td><td>Pulses green LEDs, subtracts ambient light, buffers samples in its FIFO, raises interrupt when 32 samples are ready</td></tr>
+<tr><td>SS2 Motion sensing</td><td>Head acceleration and rotation</td><td>3-axis accel + gyro, 100 Hz</td><td>I2C to MCU</td><td>Gives motion reference for artifact removal and breathing head motion</td></tr>
+<tr><td>SS3 Processing</td><td>PPG and IMU samples, time-sync messages, commands</td><td>HR (1 Hz), BR (every 5 s), signal quality, battery %</td><td>SPI, I2C, GPIO, radio</td><td>Filters, removes motion, estimates HR and BR with confidence; enters low power when face pad is not worn</td></tr>
+<tr><td>SS4 Wireless</td><td>Packets from SS3</td><td>BLE notifications</td><td>BLE 5 to headset and phone</td><td>Advertises, bonds with LE Secure Connections, keeps two links (headset + phone)</td></tr>
+<tr><td>SS5 Power</td><td>5 V USB-C</td><td>3.3 V and 1.8 V rails, 4.3 V LED rail, battery state</td><td>Energy to all boards, I2C fuel gauge</td><td>Charges at 0.5C, cuts charge above 45 °C cell temperature, reports battery to SS3</td></tr>
+<tr><td>SS6 Mechanical</td><td>Headset frame, strap</td><td>Sensor contact pressure, light shielding</td><td>Physical to headset and skin</td><td>Holds optical window against forehead with gentle, even pressure; pod clips to rear strap</td></tr>
+<tr><td>SS7 Headset software</td><td>BLE notifications</td><td>C# events for apps, on-screen HUD, log files</td><td>Android BLE API, Unity</td><td>Scans, connects, parses HRS and Vitals service, syncs clock, exposes simple API to games</td></tr>
+<tr><td>SS8 Phone app</td><td>BLE data, user settings</td><td>History, export, firmware image</td><td>BLE, phone storage</td><td>First-time pairing, consent settings, data delete, OTA update</td></tr>
+</tbody></table>
+<h2 id="rq-ss">Subsystem requirements</h2>
+<table class="stack"><thead><tr><th>ID</th><th>Subsystem</th><th>Requirement</th><th>Traces to</th></tr></thead><tbody id="ssr"></tbody></table>
+<h2 id="rq-trade">Trade studies</h2>
+<h3>T1. Heart rate sensing method</h3>
+<table class="stack"><thead><tr><th>Option</th><th>Accuracy</th><th>Fits inside headset?</th><th>Power</th><th>Decision</th></tr></thead><tbody>
+<tr><td>Green reflective PPG at forehead</td><td>Good at rest, needs motion correction during exercise [1]</td><td>Yes, in face pad</td><td>Low (&lt;1 mA)</td><td><b>Selected</b></td></tr>
+<tr><td>ECG with dry electrodes on face pad</td><td>Very poor: both electrodes on the head see a tiny cardiac signal</td><td>Yes</td><td>Low</td><td>Rejected</td></tr>
+<tr><td>Ballistocardiography from IMU only</td><td>Works only when perfectly still</td><td>Yes</td><td>Low</td><td>Kept as backup signal</td></tr>
+<tr><td>Camera PPG using headset's inside cameras</td><td>Unknown</td><td>No third-party access to those cameras</td><td>—</td><td>Rejected</td></tr>
+</tbody></table>
+<h3>T2. Breathing rate method</h3>
+<table class="stack"><thead><tr><th>Option</th><th>Expected error</th><th>Comfort</th><th>Decision</th></tr></thead><tbody>
+<tr><td>PPG-derived (amplitude, intensity, frequency modulation, fused)</td><td>RMSE ≈3 br/min reported with smart fusion [4]</td><td>No extra part</td><td><b>Selected, fused with IMU</b></td></tr>
+<tr><td>Head IMU breathing motion</td><td>Good when still, lost during movement</td><td>No extra part</td><td><b>Selected as second input</b></td></tr>
+<tr><td>Nasal thermistor under the lens</td><td>Very good</td><td>Part near the nose, hygiene issue, the face pad does not reach the nostrils</td><td>Rejected</td></tr>
+<tr><td>Chest respiratory belt</td><td>Very good</td><td>Defeats the "nothing extra to wear" goal</td><td>Used only as test reference</td></tr>
+</tbody></table>
+<h3>T3. Processor and radio</h3>
+<table class="stack"><thead><tr><th>Option</th><th>BLE</th><th>TX current at 0 dBm</th><th>Notes</th><th>Decision</th></tr></thead><tbody>
+<tr><td>Nordic nRF52840</td><td>BLE 5.3, 2 Mbps</td><td>4.8 mA [5]</td><td>Cortex-M4F with FPU for DSP, mature SDK, many certified modules</td><td><b>Selected</b></td></tr>
+<tr><td>ESP32-C3</td><td>BLE 5.0 + Wi-Fi</td><td>Much higher</td><td>Cheap, but too power hungry for 8 h in a small battery</td><td>Rejected</td></tr>
+<tr><td>STM32WB55</td><td>BLE 5.4</td><td>Similar</td><td>Familiar STM32 tools for Jayson, fewer small certified modules</td><td>Backup</td></tr>
+</tbody></table>
+<h3>T4. Link to headset</h3>
+<p>BLE directly to the Quest (selected) versus Wi-Fi (higher power, needs a network) versus a USB-C cable into the headset (would take the headset's only charging port). BLE is also how Meta's own heart-rate feature pairs straps today [3], and the Quest is Bluetooth 5.2.</p>
+</section>
+
+<!-- ============ (g) CONCEPT & CONOPS ============ -->
+<section class="pg" id="concept">
+<div class="ph-head"><span class="chip acc">Page (g)</span><span class="chip">Concept Definition, Sketch and CONOPS · 10 pts</span></div>
+<h1>Concept, sketch and concept of operations</h1>
+<div class="task"><b>Task addressed:</b><ul><li>“Concept Description” (Lecture 3: maps form to function, embodies working principles) → <a href="#co-desc">Concept description</a></li><li>“Sketch” → <a href="#co-sketch">Concept sketch</a></li><li>“CONOPS” (HW4 style; Lecture 1: how the system is used, not how it works) → <a href="#co-conops">CONOPS diagram and phases</a></li></ul></div>
+<h2 id="co-desc">Concept description</h2>
+<p><b>Concept: “FaceSense headset module.”</b> A replacement facial interface with a built-in optical heart sensor, connected by a flat cable to a battery-and-radio pod on the rear strap.</p>
+<table class="stack"><thead><tr><th>Function</th><th>Form (what does it)</th><th>Working principle</th></tr></thead><tbody>
+<tr><td>Sense heartbeat</td><td>Green LEDs + photodiodes at the forehead, behind a clear window in the face pad</td><td>Photoplethysmography: each heartbeat pushes more blood into the skin capillaries, which absorbs more green light; reflected light drops in time with the pulse</td></tr>
+<tr><td>Sense breathing</td><td>Same PPG signal + IMU</td><td>Breathing changes chest pressure, which changes the PPG baseline (intensity), pulse height (amplitude) and beat spacing (frequency). The head also rises slightly with each breath, seen by the IMU</td></tr>
+<tr><td>Reject motion</td><td>IMU next to the optical sensor</td><td>Motion makes a signal correlated with acceleration; an adaptive filter subtracts it</td></tr>
+<tr><td>Keep the sensor in contact</td><td>Foam face pad, headset strap tension</td><td>The headset is already strapped to the face, so the strap supplies steady contact pressure for free</td></tr>
+<tr><td>Process and send</td><td>nRF52840 MCU and BLE radio in the rear pod</td><td>On-device DSP, then low-energy radio notifications</td></tr>
+<tr><td>Power</td><td>150 mAh LiPo in the rear pod</td><td>Weight at the back balances the front-heavy headset</td></tr>
+<tr><td>Show and use the data</td><td>Unity plugin and apps on the Quest; phone app</td><td>Software reads the standard Heart Rate Service and our Vitals service</td></tr>
+</tbody></table>
+<h2 id="co-sketch">Concept sketch</h2>
+<div class="fig"><svg viewBox="0 0 880 380" role="img" aria-label="Concept sketch: exploded view of face pad with sensor window, flex cable and rear pod">
+<g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M40 120q10-60 160-62t160 62q4 50-30 80-20 16-50 6l-20-30q-60-20-120 0l-20 30q-30 10-50-6-34-30-30-80z"/>
+<path d="M70 140q-2-40 130-42t130 42" stroke-dasharray="5 5"/>
+<rect x="175" y="70" width="50" height="24" rx="6" stroke="#ec3f2c" stroke-width="2.6"/>
+<circle cx="190" cy="82" r="5" stroke="#ec3f2c"/><circle cx="210" cy="82" r="5" stroke="#ec3f2c"/>
+<path d="M225 82c120-10 220 10 300 60" stroke="#ec3f2c" stroke-dasharray="7 5"/>
+<rect x="520" y="120" width="120" height="80" rx="18"/><path d="M540 200v26h80v-26"/><rect x="560" y="140" width="40" height="22" rx="3"/>
+<path d="M640 160h20"/><rect x="660" y="150" width="20" height="20" rx="3"/>
+<path d="M700 60q40 130 0 260" stroke-dasharray="3 6"/>
+</g>
+<g font-size="14.5" fill="currentColor">
+<text x="40" y="26" font-weight="700">Replacement face interface (Quest 3 / 3S)</text>
+<text x="140" y="250">foam + washable silicone cover</text><path d="M200 235l0-25" stroke="currentColor"/>
+<text x="250" y="50" fill="#ec3f2c">optical window: 2 LEDs, 2 photodiodes + IMU on flex</text>
+<text x="375" y="178" fill="#ec3f2c">flat flex cable</text><text x="375" y="196" fill="#ec3f2c">inside side strap</text>
+<text x="520" y="105" font-weight="700">Rear pod (≈30 g)</text>
+<text x="490" y="250">battery 150 mAh · nRF52840 · BLE antenna</text>
+<text x="490" y="270">status LED · single button</text>
+<text x="650" y="196">USB-C</text>
+<text x="715" y="70">back strap</text>
+<text x="40" y="320">Exploded sketch, not to scale. Total added mass target ≤ 50 g (L1-5.1).</text>
+<text x="40" y="345">The face pad swaps in the same way as Meta's stock interface; no tools needed.</text>
+</g></svg></div>
+<p class="cap">Figure 6. Concept sketch of the FaceSense headset module.</p>
+<h2 id="co-conops">CONOPS diagram</h2>
+<div class="scroll"><div class="fig" style="min-width:720px"><svg viewBox="0 0 980 510" role="img" aria-label="CONOPS diagram with VitalSync in the center, user, VR app, phone app and coach around it, and a numbered operating sequence">
+<defs><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<g font-size="14" fill="currentColor">
+<rect x="390" y="140" width="200" height="110" rx="10" fill="none" stroke="#ec3f2c" stroke-width="3"/><text x="430" y="185" font-weight="800" font-size="18">VitalSync</text><text x="412" y="208">face pad + rear pod</text><text x="420" y="228">on Meta Quest 3</text>
+<circle cx="110" cy="195" r="26" fill="none" stroke="currentColor" stroke-width="2"/><path d="M110 221v50M80 300l30-29 30 29M75 240h70" stroke="currentColor" stroke-width="2" fill="none"/><text x="70" y="330" font-weight="700">User</text>
+<rect x="770" y="60" width="180" height="80" rx="6" fill="none" stroke="currentColor" stroke-width="2"/><text x="785" y="90" font-weight="700">VR app on headset</text><text x="785" y="112">game, meditation,</text><text x="785" y="128">teleoperation logger</text>
+<rect x="770" y="250" width="180" height="80" rx="6" fill="none" stroke="currentColor" stroke-width="2"/><text x="785" y="280" font-weight="700">Phone app</text><text x="785" y="302">history, settings,</text><text x="785" y="318">consent, updates</text>
+<rect x="390" y="20" width="200" height="60" rx="6" fill="none" stroke="currentColor" stroke-width="2"/><text x="405" y="46" font-weight="700">Coach / therapist /</text><text x="405" y="65">data lead (optional)</text>
+</g>
+<g stroke="currentColor" stroke-width="2" fill="none">
+<path d="M150 185h235" marker-end="url(#a2)"/><path d="M385 215H150" marker-end="url(#a2)"/>
+<path d="M590 165l175-60" marker-end="url(#a2)"/><path d="M765 125l-175 60" marker-end="url(#a2)"/>
+<path d="M590 225l175 50" marker-end="url(#a2)"/><path d="M860 140v105" marker-end="url(#a2)"/>
+<path d="M800 250C730 180 700 60 596 52" stroke-dasharray="4 4" marker-end="url(#a2)"/>
+</g>
+<g font-size="12.5" fill="currentColor">
+<text x="160" y="178">① put on headset, ⑥ clean + charge</text><text x="160" y="235">② fit check light, ⑤ break prompt</text>
+<text x="620" y="128">③ live HR/BR</text><text x="660" y="160">④ adapt content</text>
+<text x="640" y="262">⑦ sync session</text><text x="868" y="200">same user</text><text x="606" y="36">⑧ shared summary (opt-in)</text>
+</g>
+<g font-size="14" fill="currentColor"><text x="40" y="385" font-weight="700">Typical operation sequence</text>
+<text x="40" y="408">① User charges the pod and puts on the headset.  ② Pod wakes on skin contact; signal check turns green within 15 s.</text>
+<text x="40" y="428">③ HR every 1 s and BR every 5 s stream to the VR app.  ④ App adapts: HR zones, breathing pacer or logging.</text>
+<text x="40" y="448">⑤ If HR stays high or the signal is lost, the user gets a gentle prompt.  ⑥ Session ends: wipe silicone cover, plug in USB-C.</text>
+<text x="40" y="468">⑦ Phone syncs the session in the background.  ⑧ Only if the user opted in, a summary goes to the coach or therapist.</text></g>
+</svg></div></div>
+<p class="cap">Figure 7. CONOPS diagram in the style of the vending machine example from Lecture 1 (actors around the system, interactions on arrows, numbered typical sequence).</p>
+<h2>Operational phases</h2>
+<table class="stack"><thead><tr><th>Phase</th><th>What happens</th><th>Who acts</th><th>Requirements revealed</th></tr></thead><tbody>
+<tr><td>1. First setup</td><td>Swap stock face interface for VitalSync pad, clip pod to strap, pair with phone app, accept privacy settings, install Quest app</td><td>User</td><td>Setup ≤ 10 min, no tools (L1-9.1); consent step (L1-8.1)</td></tr>
+<tr><td>2. Start of session</td><td>Pod wakes when optical sensor detects skin; headset app auto-connects</td><td>User, system</td><td>Auto-reconnect ≤ 15 s (L1-3.3)</td></tr>
+<tr><td>3. In session</td><td>Continuous HR/BR, signal quality shown as a small icon; apps adapt</td><td>System, VR app</td><td>Latency ≤ 1 s (L1-3.2); quality flag (L1-1.4)</td></tr>
+<tr><td>4. Off-nominal</td><td>Poor contact or heavy motion: values held and marked low confidence. HR above safe zone: break prompt. Link lost: pod buffers data</td><td>System, user</td><td>Buffering 60 min (L1-3.4); no wrong value shown as good</td></tr>
+<tr><td>5. End of session</td><td>Summary on headset and phone; optional export or share</td><td>User</td><td>Data export, delete (L1-8.3)</td></tr>
+<tr><td>6. Care and charging</td><td>Wipe silicone cover, charge pod by USB-C, firmware update from phone</td><td>User</td><td>IPX4 sweat resistance; charge 0–80% ≤ 60 min</td></tr>
+</tbody></table>
+</section>
+
+<!-- ============ (h) PUGH & UTILITY ============ -->
+<section class="pg" id="selection">
+<div class="ph-head"><span class="chip acc">Page (h)</span><span class="chip">Pugh Matrix and Utility Analysis · 5 pts</span></div>
+<h1>Concept selection: Pugh matrix and utility analysis</h1>
+<div class="task"><b>Task addressed:</b><ul><li>“Pugh Matrix” (Lecture 4, scored against a datum) → <a href="#se-pugh">Pugh matrix</a></li><li>“Utility Analysis” (Lecture 4, weighted multi-attribute utility) → <a href="#se-util">Utility analysis</a></li><li>Robustness of the decision (Lecture 4 sensitivity analysis) → <a href="#se-sens">Sensitivity analysis</a></li></ul></div>
+<h2>Alternatives</h2>
+<p>Concepts came from a morphological matrix of four choices: where to sense (chest, wrist, neck, forehead, remote), HR method, BR method and link to headset.</p>
+<table class="stack"><thead><tr><th>Concept</th><th>Description</th></tr></thead><tbody>
+<tr><td>A. Chest strap (datum)</td><td>ECG chest strap with respiratory sensing (like a Polar H10 class strap) pairing to the Quest</td></tr>
+<tr><td>B. FaceSense headset module</td><td>Forehead PPG + IMU in a replacement face pad, pod on rear strap</td></tr>
+<tr><td>C. Wrist band</td><td>PPG wristband, BR derived from wrist PPG</td></tr>
+<tr><td>D. Neck band</td><td>PPG and IMU in a neck band (our HW3 wear location option)</td></tr>
+<tr><td>E. Radar clip</td><td>60 GHz radar on the headset pointing down at the chest, no skin contact</td></tr>
+</tbody></table>
+<h2 id="se-pugh">Pugh matrix</h2>
+<p>Datum = A (the best-known existing solution). + better, S same, − worse than the datum.</p>
+<div class="scroll"><table id="pugh"></table></div>
+<p><b>Result:</b> B is the only concept that beats the datum overall. Its weaknesses are accuracy and development risk, so we carry A and C into the utility analysis to see whether a weighted, quantitative view changes the answer (Lecture 4 warns that Pugh totals are guidance only and can depend on the datum).</p>
+<h2 id="se-util">Multi-attribute utility analysis</h2>
+<p>Attribute values are engineering estimates from literature, product data and our HW3 targets, to be replaced by measured values after the PDR prototype test. Each attribute is mapped to a 0–1 utility with the linear forms from the drone example in Lecture 4: larger-is-better U = (x − x<sub>min</sub>)/(x<sub>max</sub> − x<sub>min</sub>), smaller-is-better U = (x<sub>max</sub> − x)/(x<sub>max</sub> − x<sub>min</sub>). Weights come from the stakeholder analysis (users and app developers care most about accuracy and comfort).</p>
+<div class="scroll"><table id="util"></table></div>
+<div id="ubars"></div>
+<p><b>Result:</b> U<sub>total</sub> = 0.729 for B, 0.444 for C and 0.400 for A. FaceSense (B) is selected.</p>
+<h2 id="se-sens">Sensitivity analysis</h2>
+<p>As the lecture asks, “how robust is this answer?” We moved the combined weight on the two accuracy attributes (HR + BR) from 0.2 to 0.7 and scaled the other weights to keep the sum at 1.</p>
+<div class="scroll"><table id="sens"></table></div>
+<div class="lab" id="lab"><b>Try it: change how much the stakeholders care about accuracy</b>
+<p class="mute" style="margin:4px 0 8px;font-size:14px">Drag the slider. The other four attributes share the remaining weight in their original proportions.</p>
+<label for="wacc" style="font-size:14px">Weight on accuracy (HR + BR): <output id="wout">0.40</output></label>
+<input type="range" id="wacc" min="0.10" max="0.90" step="0.01" value="0.40">
+<div id="labbars"></div><p id="labmsg" style="margin:8px 0 0;font-size:14.5px"></p></div>
+<p>B stays the best choice until accuracy carries about 60% of the total weight; above that the chest strap wins. Our stakeholders put accuracy at 40%, well below the crossover, so the decision is robust. The analysis also tells us where to spend effort: if B's measured HR or BR error turns out worse than estimated, the margin shrinks quickly, which is why accuracy testing is front-loaded in the test plan and the chest strap stays a fallback.</p>
+</section>
+
+<!-- ============ (i) SYSTEM DESIGN ============ -->
+<section class="pg" id="design">
+<div class="ph-head"><span class="chip acc">Page (i)</span><span class="chip">System Design · 10 pts</span></div>
+<h1>System design: how each subsystem is built</h1>
+<div class="task"><b>Task addressed:</b><ul><li>“Describe how you will implement various subsystems” → <a href="#ds-hw">Subsystems 1–8 in detail</a></li><li>“this may require some research” → <a href="#ds-bom">Real parts, budgets and BOM</a></li><li>“opportunity for bonus creativity points” → <a href="#ds-creative">Creative features</a></li></ul></div>
+<h2 id="ds-hw">1. Optical front end (SS1)</h2>
+<ul>
+<li><b>AFE:</b> Analog Devices MAX86141, a dual-channel optical front end made for wearable heart-rate sensing, with 19-bit current ADCs, ambient light cancellation and a 128-word FIFO [6]. It runs from 1.8 V with a separate 3.1–5.5 V LED driver supply [7].</li>
+<li><b>Optics:</b> two 530 nm green LEDs and one 880 nm IR LED (IR used for skin-contact detection), two photodiodes 6 mm from the LEDs. Forehead placement sits over branches of the supratrochlear vessels, the same site used by Gnacek et al. [1]. Green light was more stable than IR in an earlier forehead VR headset study [8].</li>
+<li><b>Mechanics:</b> rigid-flex PCB with the optics on a 12 × 20 mm rigid island glued behind a clear polycarbonate window, surrounded by black foam to block headset display light.</li>
+<li><b>Settings:</b> 100 samples/s, 117 µs pulse width, LED current set by an automatic gain loop so the DC level stays at 40–60% of ADC range for all skin tones.</li>
+</ul>
+<h2>2. Motion sensing (SS2)</h2>
+<p>Bosch BMI270 6-axis IMU on the same flex island, 100 Hz, ±8 g and ±1000 °/s. It gives the motion reference for artifact removal and the head's breathing motion for BR.</p>
+<h2>3. Processing and firmware (SS3)</h2>
+<p>Nordic nRF52840 (64 MHz Cortex-M4F with FPU, 1 MB flash, 256 KB RAM) [5], using a pre-certified module with an integrated antenna so the prototype needs no custom RF layout. Firmware runs on Zephyr RTOS (nRF Connect SDK).</p>
+<h3>Heart rate pipeline</h3>
+<pre><code>PPG (100 Hz) ─► band-pass 0.5–4 Hz (4th-order Butterworth)
+             ─► NLMS adaptive filter using IMU accel as noise reference
+             ─► 8 s window, FFT peak + time-domain peak check
+             ─► signal quality index (template correlation, IR DC level)
+             ─► HR (bpm), confidence 0–100, update every 1 s</code></pre>
+<h3>Breathing rate pipeline (smart fusion)</h3>
+<pre><code>From each beat: baseline (RIIV), amplitude (RIAV), beat interval (RIFV)
+From IMU: head pitch angle, low-passed below 1 Hz
+Each of the 4 signals ─► resample 4 Hz ─► 32 s window ─► dominant frequency 0.07–1.0 Hz
+Fusion: if the estimates agree within ±2 br/min → report the mean
+        else if IMU motion is high → drop IMU, use PPG signals only
+        else → mark BR "low confidence" (shown greyed out, not hidden)
+Update every 5 s</code></pre>
+<p>This follows the multiparameter approach of Karlen et al., which reported that combining the three respiratory-induced variations lowered RMSE to about 3.0 br/min compared with single methods [4]. Adding the head IMU is our own extension for the VR setting, where the head is the sensor platform.</p>
+<h2>4. Wireless and data interface (SS4)</h2>
+<table class="stack"><thead><tr><th>Service</th><th>Characteristic</th><th>Data</th><th>Rate</th></tr></thead><tbody>
+<tr><td>Heart Rate Service 0x180D (Bluetooth SIG standard)</td><td>Heart Rate Measurement 0x2A37</td><td>HR (uint8), RR intervals</td><td>1 Hz notify</td></tr>
+<tr><td>VitalSync Vitals (custom 128-bit UUID)</td><td>Breathing Rate</td><td>BR ×10 (uint16), confidence (uint8)</td><td>every 5 s</td></tr>
+<tr><td></td><td>Signal Quality</td><td>HR SQI, contact flag, motion level</td><td>1 Hz</td></tr>
+<tr><td></td><td>Time Sync</td><td>Host writes its clock; device returns offset</td><td>on connect, every 60 s</td></tr>
+<tr><td></td><td>Raw Stream (research mode, off by default)</td><td>PPG + IMU packets</td><td>100 Hz batched</td></tr>
+<tr><td>Battery Service 0x180F</td><td>Battery Level</td><td>%</td><td>on change</td></tr>
+<tr><td>Device Information 0x180A</td><td>Firmware version, model</td><td>strings</td><td>read</td></tr>
+</tbody></table>
+<p>Using the standard Heart Rate Service means the device also works with Meta's built-in heart rate display and any fitness app that already supports BLE straps [3]. Bonding uses LE Secure Connections; connection interval 15–30 ms.</p>
+<h2>5. Power (SS5)</h2>
+<table><thead><tr><th>Load</th><th class="n">Average current</th></tr></thead><tbody>
+<tr><td>MAX86141 + LEDs (100 sps, 117 µs pulses)</td><td class="n">0.62 mA</td></tr>
+<tr><td>BMI270 accel + gyro, 100 Hz</td><td class="n">0.69 mA</td></tr>
+<tr><td>nRF52840 CPU (DSP, ≈25% duty)</td><td class="n">0.90 mA</td></tr>
+<tr><td>BLE links (headset + phone)</td><td class="n">0.55 mA</td></tr>
+<tr><td>Fuel gauge, LDO quiescent</td><td class="n">0.08 mA</td></tr>
+<tr><td>Status LED (average)</td><td class="n">0.05 mA</td></tr>
+<tr><th>Total at loads / from battery (87% converter efficiency)</th><th class="n">2.89 / 3.32 mA</th></tr>
+</tbody></table>
+<p>With a 150 mAh LiPo and 85% usable capacity, runtime ≈ 150 × 0.85 / 3.32 ≈ <b>38 h</b>, which meets the 8 h requirement (L1-6.1) with almost 5× margin. The margin lets us shrink the cell later or run raw-stream research mode. Charging: TI BQ24074 USB charger with power-path at 75 mA (0.5C), cell NTC thermistor stops charge above 45 °C; MAX17048 fuel gauge; TPS7A02 1.8 V LDO for the AFE.</p>
+<h2>6. Mechanical (SS6) and mass budget</h2>
+<table><thead><tr><th>Part</th><th class="n">Mass</th></tr></thead><tbody>
+<tr><td>Face pad additions (flex PCB, window, foam)</td><td class="n">6 g</td></tr><tr><td>Flat cable in strap sleeve</td><td class="n">3 g</td></tr><tr><td>Pod PCB with module</td><td class="n">5 g</td></tr><tr><td>Battery 150 mAh</td><td class="n">4 g</td></tr><tr><td>Pod enclosure (PC/ABS) + strap clip</td><td class="n">14 g</td></tr>
+<tr><th>Total (limit 50 g)</th><th class="n">32 g (36% margin)</th></tr></tbody></table>
+<h2>7. Headset software (SS7)</h2>
+<ul>
+<li><b>Plugin:</b> a small Android library (Java/Kotlin, packaged as .aar) wraps the Android BLE GATT API and is called from Unity C#. Unity has no built-in C# Bluetooth API, so this bridge is needed [9]. Developers have reported permission and scanning problems with BLE on Quest [10], so a working scan → connect → notify path is our week 3–4 spike and a PDR entry criterion.</li>
+<li><b>API for app developers:</b> <code>VitalSync.OnHeartRate(int bpm, int confidence)</code>, <code>VitalSync.OnBreathingRate(float brpm, int confidence)</code>, <code>VitalSync.Status</code>.</li>
+<li><b>Logger:</b> writes CSV with headset-clock timestamps next to each recorded session (teleoperation use case).</li>
+</ul>
+<h2>8. Phone app (SS8)</h2>
+<p>Flutter app for iOS and Android: pairing, consent screen, session history, CSV export, one-tap delete-all, firmware updates through Nordic's DFU library.</p>
+<h2 id="ds-creative">9. Creative features</h2>
+<div class="grid2">
+<div class="card"><h3 style="margin-top:0">Breath-synced worlds</h3><p>In the demo app "Tidal", ocean waves rise and fall with the user's real breathing, then slowly drift toward 6 breaths per minute, the slow pace used in heart rate variability biofeedback [11]. The user feels they control the scene, not the other way around.</p></div>
+<div class="card"><h3 style="margin-top:0">Motion-aware honesty</h3><p>When the IMU shows heavy motion (boxing games), BR is greyed out instead of guessed, and HR uses motion-compensated tracking. The HUD shows a confidence ring, so no number is shown as more certain than it is.</p></div>
+<div class="card"><h3 style="margin-top:0">Comfort break prompts</h3><p>If HR stays high and breathing gets irregular for several minutes while the user is not moving much, the headset offers a short break. We will test whether this pattern lines up with users' own reports of discomfort or motion sickness in the validation study.</p></div>
+<div class="card"><h3 style="margin-top:0">Teleoperation quality tags</h3><p>For robot data collection, each demonstration file gets an "operator state" tag, so a dataset curator can filter out demos recorded when the operator was overloaded.</p></div>
+</div>
+<h2>Interface control summary (N² view)</h2>
+<div class="scroll"><table><thead><tr><th>From \ To</th><th>SS1 Optical</th><th>SS2 IMU</th><th>SS3 MCU</th><th>SS4 BLE</th><th>SS5 Power</th><th>SS7 Headset SW</th><th>SS8 Phone</th></tr></thead><tbody>
+<tr><th>SS1</th><td>—</td><td></td><td>PPG data (SPI), INT</td><td></td><td></td><td></td><td></td></tr>
+<tr><th>SS2</th><td></td><td>—</td><td>Motion data (I2C)</td><td></td><td></td><td></td><td></td></tr>
+<tr><th>SS3</th><td>Config, LED current</td><td>Config</td><td>—</td><td>HR, BR, SQI packets</td><td>Charge enable</td><td></td><td></td></tr>
+<tr><th>SS4</th><td></td><td></td><td>Commands, time sync</td><td>—</td><td></td><td>Notifications</td><td>Notifications</td></tr>
+<tr><th>SS5</th><td>1.8 V, 4.3 V</td><td>1.8 V</td><td>3.3 V, battery %</td><td>3.3 V</td><td>—</td><td></td><td></td></tr>
+<tr><th>SS7</th><td></td><td></td><td></td><td>Writes, clock</td><td></td><td>—</td><td></td></tr>
+<tr><th>SS8</th><td></td><td></td><td></td><td>Settings, firmware</td><td></td><td></td><td>—</td></tr>
+</tbody></table></div>
+<h2 id="ds-bom">Bill of materials (per unit at 1k volume, estimate)</h2>
+<table><thead><tr><th>Item</th><th class="n">Cost</th></tr></thead><tbody>
+<tr><td>nRF52840 module</td><td class="n">$7.50</td></tr><tr><td>MAX86141</td><td class="n">$4.50</td></tr><tr><td>BMI270</td><td class="n">$2.20</td></tr><tr><td>LEDs, photodiodes</td><td class="n">$1.60</td></tr><tr><td>Charger, LDO, fuel gauge, passives</td><td class="n">$3.40</td></tr><tr><td>150 mAh LiPo with protection</td><td class="n">$2.00</td></tr><tr><td>Rigid-flex PCB + pod PCB</td><td class="n">$4.80</td></tr><tr><td>Face pad, silicone cover, enclosure, cable</td><td class="n">$6.50</td></tr><tr><td>Assembly and test</td><td class="n">$3.50</td></tr>
+<tr><th>Total BOM</th><th class="n">$36.00</th></tr></tbody></table>
+<p>At a typical 2.2× BOM-to-retail ratio the product lands near $79, meeting L0-10.</p>
+</section>
+
+<!-- ============ (j) TEST PLAN ============ -->
+<section class="pg" id="test">
+<div class="ph-head"><span class="chip acc">Page (j)</span><span class="chip">Test Plan · 10 pts</span></div>
+<h1>Test plan</h1>
+<div class="task"><b>Task addressed:</b><ul><li>“A plan for evaluating the functionality of the prototype” → <a href="#ts-levels">Test levels and equipment</a></li><li>“… to verify that all performance objectives and specifications have been met” → <a href="#ts-vm">Verification matrix</a></li><li>Validation with real users (Lecture 7: verification vs validation) → <a href="#ts-val">Validation study and discrepancies</a></li></ul></div>
+<p>Following Lecture 7: <b>verification</b> asks “was the product built right?” (each requirement met, mostly bench tests) and <b>validation</b> asks “was the right product built?” (real users, real VR sessions). We test bottom-up so problems show up at the cheapest level, and we “test as you fly”: final tests use a real Quest 3 running real VR content.</p>
+<h2 id="ts-levels">Test levels</h2>
+<table class="stack"><thead><tr><th>Level</th><th>What</th><th>When</th><th>Exit criteria</th></tr></thead><tbody>
+<tr><td>1. Unit</td><td>Firmware functions (filters, parsers) with recorded data; plugin unit tests</td><td>Weeks 4–9</td><td>All unit tests pass in CI</td></tr>
+<tr><td>2. Subsystem</td><td>Optical, IMU, power, BLE, mechanical, each against its SS requirements</td><td>Weeks 8–10</td><td>Each SS requirement has a passing record</td></tr>
+<tr><td>3. Integration</td><td>Face pad + pod + headset app end to end; incremental integration as in Lecture 6</td><td>Weeks 9–11</td><td>1 h continuous run, no dropouts, TRR passed</td></tr>
+<tr><td>4. System verification</td><td>All L0/L1 requirements, matrix below</td><td>Weeks 11–12</td><td>All "shall" requirements pass or have an approved waiver</td></tr>
+<tr><td>5. Validation</td><td>User study, 20 adults in real VR sessions</td><td>Weeks 11–12</td><td>Stakeholder needs met (accuracy, comfort, usability)</td></tr>
+</tbody></table>
+<h2>Test equipment</h2>
+<ul>
+<li>Reference HR: Polar H10 ECG chest strap; reference BR: respiration belt (both logged with the same clock through the phone app).</li>
+<li>Paced breathing: on-screen metronome at 6, 10, 15, 20 and 30 br/min.</li>
+<li>Power: Nordic Power Profiler Kit II; bench supply; USB-C power meter.</li>
+<li>RF: nRF Sniffer for BLE (packet loss, latency); second phone as interferer.</li>
+<li>Thermal: thermocouples on skin-contact surfaces; environmental chamber in UW lab (0–40 °C).</li>
+<li>Mechanical: scale (0.1 g), drop rig 1.0 m onto tile, spray rig for IPX4.</li>
+</ul>
+<h2 id="ts-vm">Verification matrix</h2>
+<table class="stack"><thead><tr><th>Req</th><th>Method</th><th>Procedure</th><th>Pass criteria</th></tr></thead><tbody id="vm"></tbody></table>
+<h2 id="ts-val">Validation study protocol</h2>
+<ol>
+<li><b>Approval:</b> submit to UW Human Subjects Division before week 9; informed consent; anonymous IDs only.</li>
+<li><b>Participants:</b> 20 adults with a spread of skin tones recorded on the Monk Skin Tone scale (at least 5 in the darker third), with and without glasses, varied head sizes.</li>
+<li><b>Session (35 min):</b> 5 min seated rest → 8 min paced breathing at 6/10/15/20 br/min → 10 min VR fitness game → 5 min guided breathing in "Tidal" → 5 min recovery → 2 min questionnaire.</li>
+<li><b>Measures:</b> HR mean absolute error and Bland-Altman limits of agreement vs ECG (target within ±5 bpm, the same bound used in CTA-2065 style evaluations [12]); BR RMSE vs belt (target ≤ 3 br/min overall, ≤ 2 at rest); percentage of time with a valid reading; comfort and usability (System Usability Scale ≥ 75).</li>
+<li><b>Equity check:</b> report errors separately by skin tone group. Optical sensors have shown worse accuracy on darker skin [13]; if any group misses the target, it is a failed requirement, not a footnote.</li>
+</ol>
+<h2>Discrepancy handling</h2>
+<p>Every failure gets a discrepancy report: ID, requirement, observed vs expected, root cause, fix, retest result. Fixes that change a requirement go through change control (both members agree, logged). Test Readiness Review (week 11) checks that equipment is calibrated, procedures are written and the prototype configuration is frozen before formal testing.</p>
+</section>
+
+<!-- ============ (k) FAILURE MODES ============ -->
+<style>.rm{display:grid;grid-template-columns:28px repeat(5,minmax(0,1fr));gap:3px;font-size:12px;min-width:520px}.rm div{min-height:58px;border-radius:3px;padding:4px}.rm .ax{background:none;display:grid;place-items:center;font-weight:700;color:var(--mute);min-height:auto}.g{background:light-dark(#dfe9d8,#22331f)}.y{background:light-dark(#f3e6bd,#3a3218)}.r{background:light-dark(#f2c7bd,#4a201a)}</style>
+<section class="pg" id="failures">
+<div class="ph-head"><span class="chip acc">Page (k)</span><span class="chip">Failure Modes and Mitigation · 10 pts</span></div>
+<h1>Failure modes and mitigation strategies</h1>
+<div class="task"><b>Task addressed:</b><ul><li>“Identify different failure modes … throughout the duration of your project … (company changes requirements, fails to give code access on time)” → <a href="#fm-proj">Project risks R1–R9 + risk matrix</a></li><li>Technical failure modes of the product (Lecture 7 FMEA) → <a href="#fm-fmea">FMEA</a></li><li>“Identify different team issues … and how might they be mitigated” → <a href="#fm-team">Team issues</a></li><li>“When will you solve it internally and when will you approach higher ups (the teaching team)?” → <a href="#fm-esc">Escalation ladder</a></li></ul></div>
+<h2 id="fm-proj">1. Project risks (schedule, scope, resources)</h2>
+<p>Scored with the 5 × 5 likelihood/consequence matrix from Lecture 7. Each risk has an owner and is reviewed at the weekly meeting and at every gate.</p>
+<table class="stack"><thead><tr><th>ID</th><th>Risk (if … then …)</th><th>L</th><th>C</th><th>Mitigation</th><th>Owner</th></tr></thead><tbody id="risks"></tbody></table>
+<h3>Risk matrix</h3>
+<div class="scroll"><div class="rm" id="rm"></div></div>
+<p class="cap">Figure 8. Risk IDs placed by likelihood (rows, 5 = very likely) and consequence (columns, 5 = severe).</p>
+<h2 id="fm-fmea">2. Technical failure modes (FMEA)</h2>
+<p>Following the FMEA steps in Lecture 7: severity (S), occurrence (O) and detection (D) on a 1–10 scale, RPN = S × O × D. Actions target the top RPNs first.</p>
+<table class="stack"><thead><tr><th>Item / function</th><th>Failure mode</th><th>Effect</th><th>Cause</th><th>S</th><th>O</th><th>D</th><th>RPN</th><th>Action</th></tr></thead><tbody id="fmea"></tbody></table>
+<h2 id="fm-team">3. Team issues and escalation</h2>
+<table class="stack"><thead><tr><th>Team issue</th><th>Prevention</th><th>Internal fix</th><th>Escalate to teaching team when …</th></tr></thead><tbody>
+<tr><td>Missed internal deadlines</td><td>48 h internal buffer, weekly task board</td><td>Re-plan together, swap or split tasks</td><td>The same person misses two deadlines in a row and it threatens a graded deliverable</td></tr>
+<tr><td>Unequal workload</td><td>RACI, hours noted weekly</td><td>Rebalance at weekly meeting</td><td>Imbalance continues after one rebalance and one written reminder</td></tr>
+<tr><td>Communication gap (15–16 h time difference)</td><td>Fixed overlap window, async stand-up, shared notes</td><td>Move meeting time, use recorded walkthrough videos</td><td>A member is unreachable for more than 5 days without notice</td></tr>
+<tr><td>Technical disagreement</td><td>Decision rules in charter</td><td>Pugh comparison, area owner decides, logged</td><td>Disagreement blocks progress for more than a week, or concerns safety or ethics</td></tr>
+<tr><td>Illness or emergency</td><td>Documentation so work can be picked up</td><td>Other member covers critical-path items</td><td>Immediately if it affects a deadline (to ask for an extension or scope change)</td></tr>
+<tr><td>Academic integrity concern</td><td>Clear AI-use and citation rules in charter</td><td>—</td><td>Immediately; we do not handle integrity issues internally</td></tr>
+<tr><td>Harassment or disrespect</td><td>Respect rule in charter</td><td>—</td><td>Immediately</td></tr>
+</tbody></table>
+<h3 id="fm-esc">Escalation ladder</h3>
+<ol>
+<li><b>Level 1, one-on-one (within 48 h):</b> raise it directly and privately, focus on the work, agree a fix.</li>
+<li><b>Level 2, team meeting:</b> write the issue and agreed actions in the meeting notes with a date to check.</li>
+<li><b>Level 3, teaching team:</b> if levels 1–2 fail within a week, or right away for integrity, safety, harassment or anything that will make us miss a graded deadline. We bring the notes, the task board history and a proposed solution, not just the complaint.</li>
+</ol>
+</section>
+
+<!-- ============ (l) REAL WORLD CONSTRAINTS ============ -->
+<section class="pg" id="constraints">
+<div class="ph-head"><span class="chip acc">Page (l)</span><span class="chip">Real World Constraints · 10 pts</span></div>
+<h1>Real world constraints</h1>
+<div class="task"><b>Task addressed:</b><ul><li>Positive/negative environmental effects and solutions → <a href="#rw-env">Environmental</a></li><li>Positive/negative ethical effects and solutions → <a href="#rw-eth">Ethical</a></li><li>Safety concerns and solutions → <a href="#rw-safe">Safety</a></li><li>“Can these … be avoided through more mindful choices during the design process? If so, how?” → <a href="#rw-mind">Mindful design choices</a></li><li>“What concerns might users have when using this product?” → <a href="#rw-user">User concerns</a></li></ul></div>
+<h2 id="rw-env">Environmental effects</h2>
+<table class="stack"><thead><tr><th>Effect</th><th>+/−</th><th>Solution</th></tr></thead><tbody>
+<tr><td>Replaces a separate chest strap or watch for VR users, so fewer devices are bought</td><td class="plus">+</td><td>Keep the standard Heart Rate Service so the module can also replace a strap for other fitness apps</td></tr>
+<tr><td>Adds a lithium battery and electronics that become e-waste</td><td class="minus">−</td><td>Small 150 mAh cell, pod opens with screws (no glue) so the battery can be replaced; take-back program; label for battery recycling</td></tr>
+<tr><td>Hazardous materials in electronics</td><td class="minus">−</td><td>RoHS-compliant parts, halogen-free PCB, REACH-compliant silicone</td></tr>
+<tr><td>Face pads wear out and are thrown away</td><td class="minus">−</td><td>Silicone cover is washable and sold separately; the sensor flex can move to a new foam pad</td></tr>
+<tr><td>Energy use</td><td class="plus">+</td><td>≈3 mA average draw; one charge per week of normal use</td></tr>
+<tr><td>Packaging</td><td class="minus">−</td><td>Recycled paper pulp tray, no plastic blister</td></tr>
+</tbody></table>
+<h2 id="rw-eth">Ethical effects</h2>
+<table class="stack"><thead><tr><th>Effect</th><th>+/−</th><th>Solution</th></tr></thead><tbody>
+<tr><td>Helps people exercise safely and learn to relax; supports VR therapy</td><td class="plus">+</td><td>Publish accuracy results openly so users can trust the numbers</td></tr>
+<tr><td>Workplace surveillance: an employer could monitor operators' stress without real consent</td><td class="minus">−</td><td>Data belongs to the wearer; sharing needs per-person opt-in that can be revoked; the employer view shows only session-level summaries, never live raw data; no use for performance reviews in our terms of use</td></tr>
+<tr><td>Accuracy bias across skin tones: optical sensors can be less accurate on darker skin [13]</td><td class="minus">−</td><td>Automatic LED gain, diverse test group, results reported per skin-tone group as a pass/fail requirement</td></tr>
+<tr><td>Health data could be sold or leaked</td><td class="minus">−</td><td>Encrypted BLE, data stored on the user's devices by default, no ad tracking, follow an IEEE 7002 privacy process [14]</td></tr>
+<tr><td>Overclaiming: users treat a wellness device as a medical monitor</td><td class="minus">−</td><td>Clear "not a medical device" labeling; no alerts that look like medical diagnoses; claims reviewed against FDA wellness guidance</td></tr>
+<tr><td>Games manipulating emotions using biometric data</td><td class="minus">−</td><td>Developer terms forbid using vitals for ad targeting or to push in-app purchases</td></tr>
+</tbody></table>
+<h2 id="rw-safe">Safety concerns</h2>
+<table class="stack"><thead><tr><th>Hazard</th><th>Solution</th></tr></thead><tbody>
+<tr><td>Skin burns from warm electronics</td><td>Hot parts are in the rear pod, not the face pad; skin-contact surfaces ≤ 43 °C at 40 °C ambient (L1-7.1); firmware thermal cutoff</td></tr>
+<tr><td>Lithium battery fire or swelling</td><td>Protected cell, NTC charge cutoff, charging current 0.5C, cell meets IEC 62133-2; battery in rear pod away from face</td></tr>
+<tr><td>LED light near the eyes</td><td>LEDs face the forehead skin, shielded by opaque foam; low radiance class checked against IEC 62471</td></tr>
+<tr><td>RF exposure on the head</td><td>0 dBm transmit power; SAR well under the FCC 1.6 W/kg limit for head-worn devices</td></tr>
+<tr><td>Skin irritation, hygiene when headsets are shared</td><td>Biocompatible medical-grade silicone (ISO 10993 tested), removable cover for each user</td></tr>
+<tr><td>Cable snagging during active play</td><td>Cable inside strap sleeve, magnetic breakaway connector at the pod</td></tr>
+<tr><td>Over-exertion during VR fitness</td><td>HR zone prompts; break suggestion if HR stays near the user's maximum</td></tr>
+</tbody></table>
+<h2 id="rw-mind">Could these be avoided by more mindful design choices?</h2>
+<p>Yes, and most of the solutions above are design decisions made early, not fixes added later:</p>
+<ul>
+<li><b>Privacy by design:</b> local processing on the device means raw signals never leave it unless the user turns on research mode. The cheapest data to protect is data we never collect.</li>
+<li><b>Put hazards in the right place:</b> placing the battery, charger and radio in the rear pod keeps heat and the battery away from the face and improves headset balance at the same time.</li>
+<li><b>Test the people you want to serve:</b> writing skin-tone performance into the test plan forces the design (LED gain loop, optics spacing) to work for everyone before launch.</li>
+<li><b>Design for repair:</b> screws instead of glue and a replaceable cover extend product life.</li>
+<li><b>Honest interfaces:</b> showing confidence and greying out uncertain values avoids misleading users.</li>
+</ul>
+<h2 id="rw-user">Concerns users might have</h2>
+<ul>
+<li>"Who can see my heart rate and stress data?" → clear privacy screen, local storage, opt-in sharing, delete-all button.</li>
+<li>"Is it accurate during intense games?" → confidence ring, published accuracy results.</li>
+<li>"Will it be uncomfortable or sweaty?" → soft silicone, ≤ 50 g, washable cover, comfort tested in the user study.</li>
+<li>"Will it work with my glasses or face shape?" → glasses spacer kept compatible, fit tested across head sizes.</li>
+<li>"Does it drain the headset battery?" → it has its own battery; BLE adds little load on the headset.</li>
+<li>"Is it safe to have electronics and a battery on my head?" → safety measures above, certification plan on the next page.</li>
+</ul>
+</section>
+
+<!-- ============ (m) STANDARDS ============ -->
+<section class="pg" id="standards">
+<div class="ph-head"><span class="chip acc">Page (m)</span><span class="chip">Engineering Standards · 5 pts</span></div>
+<h1>Engineering standards</h1>
+<div class="task"><b>Task addressed:</b><ul><li>“Identify and cite some engineering standards (IEEE or other) that will apply to this project” → <a href="#st-tab">18 standards, with how each applies</a></li><li>Citations → <a href="#references">References page</a></li></ul></div>
+<table class="stack" id="st-tab"><thead><tr><th>Standard</th><th>Scope</th><th>How it applies to VitalSync</th></tr></thead><tbody>
+<tr><td>ISO/IEC/IEEE 15288 [15]</td><td>System life cycle processes</td><td>Our process (stakeholders → requirements → design → V&amp;V) and review gates follow it; listed in Lecture 1</td></tr>
+<tr><td>ISO/IEC/IEEE 29148</td><td>Requirements engineering</td><td>Format and quality rules for our L0/L1 "shall" statements</td></tr>
+<tr><td>IEEE 1012</td><td>System, software and hardware verification and validation</td><td>Structure of the test plan and verification matrix</td></tr>
+<tr><td>ISO/IEC/IEEE 29119</td><td>Software testing</td><td>Firmware, plugin and app test documentation</td></tr>
+<tr><td>IEEE 11073-10441 [16]</td><td>Personal health device communication: cardiovascular fitness and activity monitor</td><td>Data model and terms for HR/fitness data, so data can be shared with health platforms</td></tr>
+<tr><td>Bluetooth Core Specification 5.x and Heart Rate Profile/Service</td><td>BLE radio and the standard HR GATT service</td><td>SS4 data interface, compatibility with Quest and fitness apps</td></tr>
+<tr><td>IEEE 7002-2022 [14]</td><td>Data privacy process</td><td>Privacy risk assessment and controls for physiological data</td></tr>
+<tr><td>IEEE 1725-2021 [17]</td><td>Rechargeable Li-ion batteries for mobile phones</td><td>Design analysis guidance for our single-cell battery pack and charge control</td></tr>
+<tr><td>IEC 62133-2</td><td>Safety of portable lithium cells and batteries</td><td>Battery cell and pack certification</td></tr>
+<tr><td>IEC 62368-1</td><td>Safety of audio/video, information and communication technology equipment</td><td>Overall consumer electronics safety (electrical, thermal)</td></tr>
+<tr><td>IEC 62471 [18]</td><td>Photobiological safety of lamps and lamp systems (incl. LEDs)</td><td>LED exposure near the eyes</td></tr>
+<tr><td>IEC 60601-1 (benchmark)</td><td>Medical electrical equipment safety</td><td>Used as a benchmark for skin-contact temperature (≤ 43 °C), not claimed</td></tr>
+<tr><td>ISO 10993-5 and -10</td><td>Biocompatibility: cytotoxicity, skin sensitization</td><td>Face pad silicone and foam selection</td></tr>
+<tr><td>IEC 60529</td><td>Ingress protection (IP code)</td><td>IPX4 sweat and splash resistance of pod and pad</td></tr>
+<tr><td>ANSI/CTA-2065</td><td>Physical activity monitoring for heart rate</td><td>Test method and accuracy target for HR during activity [12]</td></tr>
+<tr><td>FCC 47 CFR Part 15 and §2.1093</td><td>Unintentional/intentional radiators; RF exposure for portable devices</td><td>Radio certification (pre-certified module) and SAR</td></tr>
+<tr><td>RoHS (EU 2011/65/EU), REACH</td><td>Restricted substances</td><td>Component and material selection</td></tr>
+<tr><td>IPC-2221 / IPC-2223</td><td>Printed board design, flexible boards</td><td>Pod PCB and rigid-flex sensor board layout rules</td></tr>
+</tbody></table>
+</section>
+
+<!-- ============ REFERENCES ============ -->
+<section class="pg" id="references">
+<div class="ph-head"><span class="chip acc">References</span></div>
+<h1>References</h1>
+<ol style="font-size:15px">
+<li>M. Gnacek et al., “Heart rate detection from the supratrochlear vessels using a virtual reality headset integrated PPG sensor,” in <i>Companion Pub. 2020 Int. Conf. Multimodal Interaction (ICMI ’20 Companion)</i>, 2020, pp. 210–214, doi: 10.1145/3395035.3425323.</li>
+<li>“Breathing rate estimation from head-worn photoplethysmography sensor data using machine learning,” <i>Sensors</i>, vol. 22, no. 6, art. 2079, 2022, doi: 10.3390/s22062079.</li>
+<li>Meta, “Track your fitness stats on Meta Quest with heart rate monitoring and Android integration,” Meta Newsroom. [Online]. Available: https://about.fb.com/news/</li>
+<li>W. Karlen, S. Raman, J. M. Ansermino, and G. A. Dumont, “Multiparameter respiratory rate estimation from the photoplethysmogram,” <i>IEEE Trans. Biomed. Eng.</i>, vol. 60, no. 7, pp. 1946–1953, Jul. 2013, doi: 10.1109/TBME.2013.2246160.</li>
+<li>Nordic Semiconductor, “nRF52840 Product Specification,” Key features. [Online]. Available: https://docs.nordicsemi.com/bundle/ps_nrf52840/</li>
+<li>Analog Devices, “MAX86141: Best-in-class optical pulse oximeter and heart-rate sensor for wearable health,” product page. [Online]. Available: https://www.analog.com/en/products/max86141.html</li>
+<li>Analog Devices (Maxim Integrated), “MAX86140/MAX86141 data sheet.” [Online].</li>
+<li>Abstract, “A novel photoplethysmograph embedded in a head-mounted virtual reality headset,” <i>Trans. Japanese Soc. Medical and Biological Eng.</i>, vol. 55 Annual, 2017, p. 472.</li>
+<li>Unity Discussions, “Can I connect a Bluetooth device to Quest 2,” 2022. [Online]. Available: https://discussions.unity.com/t/can-i-connecting-a-bluetooth-device-to-quest-2/900727</li>
+<li>Meta Community Forums, “Bluetooth scan and permissions (BLE) and the CompanionDeviceManager,” 2021–2023. [Online]. Available: https://communityforums.atmeta.com/</li>
+<li>P. M. Lehrer and R. Gevirtz, “Heart rate variability biofeedback: how and why does it work?” <i>Frontiers in Psychology</i>, vol. 5, art. 756, 2014.</li>
+<li>Consumer Technology Association, <i>Physical Activity Monitoring for Heart Rate</i>, ANSI/CTA-2065, 2018.</li>
+<li>“Impact of skin pigmentation on pulse oximetry blood oxygenation and wearable pulse rate accuracy: systematic review and meta-analysis,” <i>J. Med. Internet Res.</i>, 2024, doi: 10.2196/62769.</li>
+<li><i>IEEE Standard for Data Privacy Process</i>, IEEE Std 7002-2022, 2022.</li>
+<li><i>Systems and Software Engineering — System Life Cycle Processes</i>, ISO/IEC/IEEE 15288.</li>
+<li><i>Health Informatics — Device Interoperability — Part 10441: Cardiovascular Fitness and Activity Monitor</i>, IEEE Std 11073-10441-2025.</li>
+<li><i>IEEE Standard for Rechargeable Batteries for Mobile Phones</i>, IEEE Std 1725-2021.</li>
+<li><i>Photobiological Safety of Lamps and Lamp Systems</i>, IEC 62471:2006.</li>
+<li>P. Buchanan, <i>Engineering Entrepreneurial Systems and Design</i>, lectures 1–7 (Stakeholder Analysis, Requirements, Concept Generation, Concept Selection, Design Definition, Interface Management, V&amp;V and Risk), Univ. of Washington, 2026.</li>
+<li>NASA, <i>NASA Systems Engineering Handbook</i>, NASA/SP-2007-6105 Rev 1, 2007.</li>
+</ol>
+</section>
+
+</main></div>
+
+<script>
+{
+const pages=[['background','a','Background'],['team','b','Team Profiles'],['charter','c','Team Charter'],['plan','d','Project Plan'],['stakeholders','e','Stakeholder Analysis'],['requirements','f','Requirements'],['concept','g','Concept & CONOPS'],['selection','h','Pugh & Utility'],['design','i','System Design'],['test','j','Test Plan'],['failures','k','Failure Modes'],['constraints','l','Real World Constraints'],['standards','m','Engineering Standards'],['references','','References']];
+const pts={a:5,b:5,c:5,d:5,e:10,f:10,g:10,h:5,i:10,j:10,k:10,l:10,m:5};
+const rail=document.getElementById('rail');
+const grp={background:'Overview',charter:'Management',stakeholders:'Systems engineering',design:'Design and evaluation',references:'Sources'};rail.innerHTML=pages.map(p=>(grp[p[0]]?`<div class="grp">${grp[p[0]]}</div>`:'')+`<a href="#${p[0]}" data-p="${p[0]}"><i>${p[1]||'≡'}</i>${p[2]}</a>`).join('')+'<button class="allbtn" id="allbtn">Show all pages on one page</button>';
+document.getElementById('rubric').innerHTML=pages.filter(p=>p[1]).map(p=>`<tr><td>(${p[1]}) ${p[2]}</td><td><a href="#${p[0]}">${p[2]} page</a></td><td class="n">${pts[p[1]]}</td></tr>`).join('');
+function show(){let h=location.hash.slice(1),sub=null;if(!pages.some(p=>p[0]===h)){const el=h&&document.getElementById(h);const sec=el&&el.closest('section.pg');if(sec){sub=el;h=sec.id}else h='background'}document.querySelectorAll('section.pg').forEach(s=>s.classList.toggle('show',s.id===h));rail.querySelectorAll('a').forEach(a=>a.classList.toggle('on',a.dataset.p===h));if(sub){requestAnimationFrame(()=>sub.scrollIntoView())}else if(!document.body.classList.contains('all'))window.scrollTo(0,0)}
+addEventListener('hashchange',show);show();
+document.getElementById('allbtn').onclick=e=>{const on=document.body.classList.toggle('all');e.target.textContent=on?'Show one page at a time':'Show all pages on one page'};
+
+/* stakeholders */
+const SH=[
+[1,'VR end users (fitness, wellness, gaming)','External – customer','Accurate HR/BR, comfort, privacy, low price, works with their games','H','H','Supportive'],
+[2,'Teaching team (course instructor / "client")','External – customer/sponsor','Sound SE process, on-time deliverables, quality of design rationale','H','H','Supportive'],
+[3,'Meta (Quest platform owner)','External – platform','Bluetooth API access rules, store policy, headset brand and safety','H','L','Neutral'],
+[4,'VR app developers (fitness and meditation studios)','External – partner','Easy SDK, stable data format, reliable values to build features on','M','H','Supportive'],
+[5,'Teleoperators and their employers (robot data collection)','External – user/customer','Operators: comfort, no surveillance. Employers: better data quality, fewer bad demos','M','H','Mixed'],
+[6,'Therapists, coaches, VR researchers','External – user','Trustworthy trends, export, consent handling','L','H','Supportive'],
+[7,'Component suppliers and PCB fab (Analog Devices, Nordic, fab house)','External – vendor','Clear specs and orders; lead times','M','L','Neutral'],
+[8,'Regulators (FCC, FDA wellness policy, FTC privacy and claims)','External – regulatory','Radio compliance, safe product, honest health and privacy claims','H','L','Neutral'],
+[9,'UW ECE department and Human Subjects Division (IRB)','Internal – organization','Lab safety, ethical human testing, use of facilities','H','L','Neutral'],
+[10,'Privacy advocates and the public','External – non-market','Health data not misused or leaked','L','M','Skeptical'],
+[11,'Project team (Jayson, Eric)','Internal – technical team','Clear tasks, learning, good grade, workload balance','H','H','Supportive'],
+[12,'Competitors (strap and watch makers)','External – market','Market share in VR fitness','M','L','Opposed'],
+[13,'Waste and recycling handlers / environment','External – non-market','Safe battery disposal, less e-waste','L','L','Neutral']];
+document.getElementById('shTable').innerHTML=SH.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td><td>${r[5]}</td><td>${r[6]}</td></tr>`).join('');
+const quad=(p,i)=>p==='H'&&i==='H'?'Manage closely':p==='H'?'Keep satisfied':i!=='L'&&p!=='H'?(p==='M'&&i==='L'?'Monitor':'Keep informed'):p==='M'&&i==='L'?'Monitor':'Monitor';
+const SM={1:['Comfort and accuracy feedback; beta testers','Beta program in user study, short surveys, publish accuracy results','Weeks 6, 11–12 · Eric'],
+2:['Approval at gates, clarification of scope','Gate reviews, weekly progress in office hours, written change requests','Every gate · Jayson'],
+3:['Stable BLE access; store approval later','Follow developer docs and policy, test on latest Horizon OS each week, file bug reports early','Weekly check · Eric'],
+4:['Early feedback on SDK API','Share SDK draft at PDR, sample Unity project, changelog','Weeks 4, 8, 12 · Eric'],
+5:['Use-case details; trust of operators','Interview operators, show privacy controls, opt-in only, summary-level sharing','Weeks 1–2, 10 · Jayson'],
+6:['Feature needs for supervision and export','Short interviews, demo of phone dashboard','Weeks 2, 10 · Eric'],
+7:['On-time parts and boards','Order long-lead parts at CDR minus 1 week, keep second source','As needed · Eric'],
+8:['Compliance','Use pre-certified radio module; wellness-only claims; compliance checklist at CDR','CDR, final · Jayson'],
+9:['Lab access; IRB approval for user study','Submit IRB in week 2, follow lab safety training','Weeks 2–9 · Eric'],
+10:['Public trust','Publish privacy approach on this site; no data selling','Final · Eric'],
+11:['Commitment and balanced workload','Charter, RACI, weekly meeting, task board','Weekly · Jayson'],
+12:['—','Track features and pricing so our value stays clear','Monthly · Jayson'],
+13:['—','Design for battery removal, recycling labels','CDR · Jayson']};
+document.getElementById('smTable').innerHTML=SH.map(r=>{const p=r[4],i=r[5];let s=p==='H'&&i==='H'?'Manage closely':p==='H'?'Keep satisfied':(i==='H'||i==='M')?'Keep informed':'Monitor';if(p==='M'&&i==='H')s='Keep informed (close to manage closely)';const m=SM[r[0]];return `<tr><td>${r[0]}</td><td>${r[1]}</td><td><b>${s}</b></td><td>${m[0]}</td><td>${m[1]}</td><td>${m[2]}</td></tr>`}).join('');
+/* grid */
+const pos={1:[600,90],2:[660,130],3:[160,95],4:[560,245],5:[640,215],6:[560,375],7:[230,260],8:[230,130],9:[150,175],10:[470,345],11:[700,170],12:[300,225],13:[170,385]};
+let g='<g font-size="15" fill="currentColor"><rect x="60" y="20" width="680" height="400" fill="none" stroke="currentColor"/><path d="M400 20v400M60 220h680" stroke="currentColor" stroke-dasharray="5 4"/>';
+g+='<text x="80" y="45" font-weight="700">Keep satisfied</text><text x="590" y="45" font-weight="700" fill="#ec3f2c">Manage closely</text><text x="80" y="410" font-weight="700">Monitor</text><text x="600" y="410" font-weight="700">Keep informed</text>';
+g+='<text x="330" y="452">Interest →</text><text x="20" y="250" transform="rotate(-90 20 250)">Power →</text>';
+for(const k in pos){const [x,y]=pos[k];g+=`<circle cx="${x}" cy="${y}" r="15" fill="var(--panel)" stroke="currentColor" stroke-width="2"/><text x="${x}" y="${y+5}" text-anchor="middle" font-weight="700" font-size="13">${k}</text>`}
+document.getElementById('grid').innerHTML=g+'</g>';
+
+/* L1 */
+const L1=[
+['L1-1.1','L0-1','HR range shall cover 30 to 220 bpm; values outside are flagged, not clipped.','P','T'],
+['L1-1.2','L0-1','HR error shall be within ±5 bpm or ±5% of reference ECG (larger of the two) for at least 90% of valid readings at rest and during VR exercise.','P','T'],
+['L1-1.3','L0-1','HR shall update at least once per second; first valid HR within 15 s of putting on the headset.','P','T'],
+['L1-1.4','L0-1','Each HR value shall carry a confidence value 0–100.','F','D'],
+['L1-2.1','L0-2','BR range shall cover 4 to 60 br/min.','P','T'],
+['L1-2.2','L0-2','BR error shall be ≤ 2 br/min RMSE at rest and should be ≤ 3 br/min RMSE during light movement, vs. respiration belt.','P','T'],
+['L1-2.3','L0-2','BR shall update at least every 5 s from a window of no more than 32 s.','P','T'],
+['L1-3.1','L0-3','The device shall connect directly to Meta Quest 3 and 3S over Bluetooth LE 5, with no phone relay.','I','D'],
+['L1-3.2','L0-3','New HR/BR values shall reach the headset app within 1 s for 95% of values.','P','T'],
+['L1-3.3','L0-3','After a dropped link, the device shall reconnect automatically within 15 s.','P','T'],
+['L1-3.4','L0-3','Timestamps shall be synced to the headset clock within 10 ms; the device shall buffer 60 min of data while disconnected.','P','T'],
+['L1-3.5','L0-3','HR shall be exposed through the standard Bluetooth Heart Rate Service; BR through a documented custom service and Unity API.','I','I'],
+['L1-4.1','L0-4','The phone app shall run on iOS 16+ and Android 12+.','I','D'],
+['L1-4.2','L0-4','The phone app shall show live values and session history and export CSV.','F','D'],
+['L1-5.1','L0-5','Total added mass shall be ≤ 50 g; the pod should mount at the back of the head.','C','I'],
+['L1-5.2','L0-5','At least 80% of test users shall rate comfort ≥ 4/5 after a 30-minute session.','H','T'],
+['L1-5.3','L0-5','The face pad shall not reduce lens spacing range or block the headset\'s tracking cameras or sensors.','C','I'],
+['L1-6.1','L0-6','Battery life shall be ≥ 8 h with all sensors and both links active.','P','T'],
+['L1-6.2','L0-6','The pod shall charge via USB-C, 0–80% in ≤ 60 min.','P','T'],
+['L1-7.1','L0-7','Skin-contact surfaces shall stay ≤ 43 °C during operation at 40 °C ambient.','S','T'],
+['L1-7.2','L0-7','SAR shall not exceed 1.6 W/kg averaged over 1 g of tissue (FCC 47 CFR 2.1093).','S','A, T'],
+['L1-7.3','L0-7','The battery shall meet IEC 62133-2; charging shall stop above 45 °C cell temperature.','S','T, I'],
+['L1-7.4','L0-7','Skin-contact materials shall pass ISO 10993-5/-10 biocompatibility.','S','I'],
+['L1-7.5','L0-7','Pod and face pad shall meet IPX4 (IEC 60529).','E','T'],
+['L1-8.1','L0-8','Pairing shall need user confirmation; data sharing with any third party shall need explicit, revocable opt-in.','C','D'],
+['L1-8.2','L0-8','All BLE traffic shall use LE Secure Connections encryption.','C','T'],
+['L1-8.3','L0-8','The user shall be able to export and permanently delete all stored data from the phone app.','F','D'],
+['L1-9.1','L0-9','A first-time user shall complete setup in ≤ 10 min using only the quick-start card.','H','T'],
+['L1-9.2','L0-9','System Usability Scale score shall be ≥ 75 in the user study.','H','T'],
+['L1-10.1','L0-10','Bill of materials shall be ≤ $40 at 1,000 units.','C','A']];
+document.getElementById('l1').innerHTML=L1.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[3]==='F'?'Functional':'Non&#8209;functional'}</td><td>${r[4]}</td></tr>`).join('');
+const SSR=[
+['SS1-1','Optical','Shall sample PPG at 100 sps with ≥ 19-bit resolution and ≥ 70 dB ambient light rejection at 120 Hz.','L1-1.2'],
+['SS1-2','Optical (electrical)','LED supply 4.3 V (allowed 3.1–5.5 V), peak LED current ≤ 50 mA; AFE supply 1.8 V ± 5%; average optical-path current ≤ 1 mA.','L1-6.1'],
+['SS1-3','Optical','Automatic LED gain shall keep DC level at 40–60% of ADC range for Monk skin tones 1–10.','L1-1.2'],
+['SS2-1','Motion','IMU shall sample at 100 Hz, ±8 g and ±1000 °/s, mounted within 10 mm of the optical sensor.','L1-1.2, L1-2.2'],
+['SS3-1','Processing','HR algorithm shall run in ≤ 20 ms CPU time per 1 s update.','L1-1.3, L1-6.1'],
+['SS3-2','Processing','Firmware shall enter sleep (≤ 50 µA) within 60 s of loss of skin contact.','L1-6.1'],
+['SS3-3','Processing','Firmware shall support signed over-the-air updates with rollback.','L1-8.2'],
+['SS4-1','Wireless','Shall keep two simultaneous connections (headset + phone) with ≤ 1% packet loss at 3 m.','L1-3.1, L1-3.2'],
+['SS4-2','Wireless','Transmit power 0 dBm default, max +4 dBm.','L1-7.2'],
+['SS5-1','Power (electrical)','Rails: 3.3 V ± 3% at ≤ 30 mA; 1.8 V ± 5% at ≤ 10 mA; LED rail 4.3 V ± 5% at ≤ 60 mA peak; battery 3.0–4.2 V; USB-C input 5 V ± 5%, ≤ 500 mA.','L1-6.1'],
+['SS5-2','Power','Charge current 75 mA (0.5C), NTC cutoff 0–45 °C, fuel gauge error ≤ 5%.','L1-6.2, L1-7.3'],
+['SS6-1','Mechanical','Sensor contact force 0.3–1.0 N under normal strap tension; light leak ≤ 1% of LED signal.','L1-1.2, L1-5.2'],
+['SS6-2','Mechanical','Pod survives 1.0 m drop onto tile, 6 faces; cable survives 5,000 bend cycles.','L1-5.1'],
+['SS7-1','Headset SW','Plugin shall deliver values to Unity within 50 ms of BLE receipt and use ≤ 2% CPU on Quest 3.','L1-3.2'],
+['SS7-2','Headset SW','Plugin shall request only the Bluetooth permissions needed and work on the current Horizon OS.','L1-3.1'],
+['SS7-3','Headset SW (UI)','The VR HUD widget shall show HR and BR in ≥ 24 px equivalent text, refresh ≤ 1 s, and grey out values with confidence < 50.','L1-1.4, L1-3.2'],
+['SS7-4','Headset SW (UI)','Connection, battery and fit status shall be visible in the HUD and in a Quest system-style panel in ≤ 2 interactions.','L1-9.1'],
+['SS8-1','Phone app','App shall store data locally, encrypted at rest, and delete all on request within 5 s.','L1-8.3'],
+['SS8-2','Phone app (UI)','First-run flow shall pair, show the privacy and consent screen and run a fit check in ≤ 6 screens; all text WCAG 2.1 AA contrast.','L1-8.1, L1-9.1'],
+['SS8-3','Phone app (UI)','History screen shall plot HR and BR per session with zoom, and export CSV in one tap.','L1-4.2']];
+document.getElementById('ssr').innerHTML=SSR.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('');
+
+/* Pugh */
+const crit=['HR accuracy during motion','BR accuracy','Comfort / nothing extra to wear','Setup time','Integration with headset','Hygiene when shared','Battery / power','Unit cost','Development risk (3 months)','Privacy / safety'];
+const P={A:['D','D','D','D','D','D','D','D','D','D'],B:['-','-','+','+','+','+','S','S','-','S'],C:['-','-','+','+','S','S','S','S','S','S'],D:['-','-','-','S','S','S','S','S','-','S'],E:['-','-','+','+','+','+','-','-','-','-']};
+let ph='<thead><tr><th>Criterion</th><th>A Chest strap</th><th>B FaceSense</th><th>C Wrist</th><th>D Neck</th><th>E Radar</th></tr></thead><tbody>';
+const sym=v=>v==='+'?'<span class="plus">+</span>':v==='-'?'<span class="minus">−</span>':v==='D'?'datum':'S';
+crit.forEach((c,i)=>{ph+=`<tr><td>${c}</td>${'ABCDE'.split('').map(k=>`<td>${sym(P[k][i])}</td>`).join('')}</tr>`});
+const cnt=(k,s)=>P[k].filter(v=>v===s).length;
+ph+=`<tr><th>Σ +</th>${'ABCDE'.split('').map(k=>`<td>${k==='A'?'—':cnt(k,'+')}</td>`).join('')}</tr><tr><th>Σ −</th>${'ABCDE'.split('').map(k=>`<td>${k==='A'?'—':cnt(k,'-')}</td>`).join('')}</tr><tr><th>Σ S</th>${'ABCDE'.split('').map(k=>`<td>${k==='A'?'—':cnt(k,'S')}</td>`).join('')}</tr><tr><th>Net (+ − −)</th>${'ABCDE'.split('').map(k=>`<td><b>${k==='A'?'0':cnt(k,'+')-cnt(k,'-')}</b></td>`).join('')}</tr></tbody>`;
+document.getElementById('pugh').innerHTML=ph;
+
+/* utility */
+const N=['A Chest strap','B FaceSense','C Wrist band'];
+const AT=[['HR MAE in VR exercise (bpm)',[1.5,4,6],0,.20],['BR RMSE (br/min)',[1,3,3.5],0,.20],['Comfort rating (1–10)',[5,8,7],1,.20],['Setup time (s)',[60,10,20],0,.15],['Unit cost (USD)',[45,38,40],0,.15],['Extra worn mass (g)',[60,30,35],0,.10]];
+const U=v=>{const[x,lib]=v;const lo=Math.min(...x),hi=Math.max(...x);return x.map(a=>lib?(a-lo)/(hi-lo):(hi-a)/(hi-lo))};
+let ut='<thead><tr><th>Attribute</th><th>Better</th><th class="n">Weight</th>'+N.map(n=>`<th class="n">${n}<br><small>value → U</small></th>`).join('')+'</tr></thead><tbody>';
+const tot=[0,0,0];
+AT.forEach(a=>{const u=U([a[1],a[2]]);u.forEach((x,i)=>tot[i]+=x*a[3]);ut+=`<tr><td>${a[0]}</td><td>${a[2]?'larger':'smaller'}</td><td class="n">${a[3].toFixed(2)}</td>${a[1].map((v,i)=>`<td class="n">${v} → ${u[i].toFixed(2)}</td>`).join('')}</tr>`});
+ut+=`<tr><th colspan="3">U<sub>total</sub> = Σ w<sub>i</sub>·U<sub>i</sub></th>${tot.map(t=>`<th class="n">${t.toFixed(3)}</th>`).join('')}</tr></tbody>`;
+document.getElementById('util').innerHTML=ut;
+document.getElementById('ubars').innerHTML=N.map((n,i)=>`<div style="display:grid;grid-template-columns:130px minmax(0,1fr) 50px;gap:8px;align-items:center;margin:6px 0;font-size:14px"><span>${n}</span><div style="background:var(--soft);height:18px;border-radius:3px"><div style="width:${tot[i]*100}%;height:100%;border-radius:3px;background:${i===1?'var(--acc)':'var(--ink)'}"></div></div><b>${tot[i].toFixed(2)}</b></div>`).join('');
+let st='<thead><tr><th class="n">Weight on accuracy (HR + BR)</th>'+N.map(n=>`<th class="n">${n}</th>`).join('')+'<th>Best</th></tr></thead><tbody>';
+[.2,.3,.4,.5,.55,.6,.7].forEach(wa=>{const r=[0,0,0];AT.forEach((a,j)=>{const w=j<2?wa/2:a[3]/.6*(1-wa);U([a[1],a[2]]).forEach((x,i)=>r[i]+=w*x)});const b=r.indexOf(Math.max(...r));st+=`<tr${Math.abs(wa-.4)<1e-9?' style="font-weight:700"':''}><td class="n">${wa.toFixed(2)}${Math.abs(wa-.4)<1e-9?' (baseline)':''}</td>${r.map(x=>`<td class="n">${x.toFixed(3)}</td>`).join('')}<td>${N[b]}</td></tr>`});
+document.getElementById('sens').innerHTML=st+'</tbody>';
+
+/* gantt */
+const GT=[['1.1 Charter, roles, plan',1,1,'b'],['2.1–2.2 Stakeholders, CONOPS',1,2,'b'],['2.3 L0/L1 requirements',1,3,'k'],['SRR',2,0,'m'],['5.1 Quest BLE spike',3,2,'e'],['4.1 Drivers on dev kits',3,4,'k'],['2.5 Trade studies, concept select',3,2,'b'],['PDR',4,0,'m'],['3.1–3.3 Schematic + PCB layout',4,3,'k'],['4.2–4.3 HR/BR algorithms',4,6,'e'],['3.4 Mechanical CAD + prints',5,3,'e'],['4.4 BLE services',5,3,'k'],['5.1 Quest plugin',5,4,'e'],['CDR (order PCBs)',7,0,'m'],['3.5 PCB fab + assembly',7,2,'k'],['5.2 VR demo app "Tidal"',7,4,'e'],['5.3 Phone app',8,3,'e'],['IRB submission & approval',2,8,'b'],['6.2 Subsystem verification',8,3,'k'],['6.3 System integration',9,3,'b'],['TRR',11,0,'m'],['6.4 Validation user study',11,2,'b'],['7.2 Wiki + report',11,3,'e'],['Schedule buffer',12,2,'x'],['Final demo',13,0,'m']];
+let gh='<div class="h lab">Task</div>'+Array.from({length:13},(_,i)=>`<div class="h">W${i+1}</div>`).join('');
+GT.forEach(t=>{gh+=`<div class="lab">${t[0]}</div>`;for(let w=1;w<=13;w++){if(t[2]===0){gh+=`<div class="${w===t[1]?'ms':''}">${w===t[1]?'◆':''}</div>`}else if(w===t[1]){gh+=`<div style="grid-column:span ${t[2]}"><div class="bar ${t[3]==='e'?'e':t[3]==='b'||t[3]==='x'?'b':''}" title="${t[0]}"></div></div>`;w+=t[2]-1}else gh+='<div></div>'}});
+document.getElementById('gantt').innerHTML=gh;
+
+/* verification matrix */
+const VM=[['L1-1.2','T','20 subjects, ECG reference, rest + paced breathing + VR game; align by timestamp','≥ 90% of valid HR within ±5 bpm / 5%; Bland-Altman reported'],
+['L1-1.3','T','Put on headset 20 times, time to first valid HR','Median ≤ 10 s, max ≤ 15 s'],
+['L1-2.2','T','Paced breathing 6–30 br/min vs. respiration belt; repeat during light head motion','RMSE ≤ 2 at rest, ≤ 3 moving'],
+['L1-3.1','D','Pair to Quest 3 and Quest 3S with phone switched off','HR shown in demo app and Meta HR overlay'],
+['L1-3.2','T','Toggle GPIO at value computation; log receive time in plugin with shared clock; 10,000 samples','95th percentile ≤ 1 s'],
+['L1-3.3','T','Walk out of range / disable BT for 30 s, 50 trials','Reconnect ≤ 15 s in all trials'],
+['L1-3.4','T','Disconnect 60 min, reconnect, compare record counts','No gaps; clock offset ≤ 10 ms'],
+['L1-5.1','I','Weigh all added parts','≤ 50 g'],
+['L1-5.2','T','Comfort questionnaire after 30 min in study','≥ 80% rate ≥ 4/5'],
+['L1-6.1','T','Full charge, run streaming to headset + phone until shutdown; PPK2 current log','≥ 8 h (predicted 38 h)'],
+['L1-6.2','T','Charge from cutoff with USB-C meter','80% in ≤ 60 min'],
+['L1-7.1','T','Thermocouples on contact surfaces, 2 h at 40 °C chamber while charging and streaming','≤ 43 °C'],
+['L1-7.2','A, T','Module SAR/exemption data + conducted power measurement','Below FCC limit'],
+['L1-7.5','T','IPX4 spray test 10 min, then functional test','No water inside, all functions OK'],
+['L1-8.2','T','BLE sniffer capture during session','No plaintext payload'],
+['L1-8.3','D','Export and delete-all in app; read back device memory','Data gone in ≤ 5 s'],
+['L1-9.1','T','10 first-time users with quick-start card only','≥ 9 of 10 finish in ≤ 10 min'],
+['L1-10.1','A','Priced BOM at 1k units from distributor quotes','≤ $40']];
+document.getElementById('vm').innerHTML=VM.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('');
+
+/* risks */
+const RK=[['R1','Customer/teaching team changes requirements mid-way (e.g. adds SpO₂ or a different headset), then design and schedule are disrupted',3,4,'Baseline at SRR; change control with impact on cost/schedule shown before accepting; modular design (AFE already supports SpO₂, BLE works with any headset)','Jayson'],
+['R2','A Horizon OS update blocks or changes BLE access for apps, then headset integration fails',3,5,'Week 3–4 spike; keep standard HR Service so Meta\'s own overlay still works; phone-relay fallback over Wi-Fi; pin test headset OS version','Eric'],
+['R3','Code/SDK access or dev kits arrive late, then firmware start slips',3,3,'Order kits in week 1; start algorithms offline on public PPG datasets; use nRF52840 DK which is in stock widely','Eric'],
+['R4','PCB fab or a key part (MAX86141) has long lead time, then hardware misses CDR+2 weeks',2,4,'Order at CDR minus 1 week; buy spare parts; second source AFE (MAXM86146 module); evaluation-kit fallback','Jayson'],
+['R5','Forehead PPG accuracy during VR exercise is worse than estimated, then concept B fails L1-1.2',3,4,'Early accuracy test on eval kit (week 5); motion filter; sensitivity analysis shows when to fall back to chest strap pairing','Eric'],
+['R6','IRB approval is delayed, then validation study cannot run',2,4,'Submit in week 2; minimal-risk protocol; fallback: verification tests on team members only, reported as limitation','Eric'],
+['R7','Team member unavailable for 1–2 weeks (illness, time zone, travel), then critical path stalls',2,3,'Documentation, cross-training on each other\'s code, 2-week buffer','Jayson'],
+['R8','Budget overrun, then parts cannot be bought',2,2,'15% contingency, track weekly, use lab equipment','Eric'],
+['R9','Data loss (repo or test data), then rework',1,4,'Git with remote backup, raw test data copied to shared drive daily','Eric']];
+document.getElementById('risks').innerHTML=RK.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td><td>${r[5]}</td></tr>`).join('');
+let rm='';for(let L=5;L>=1;L--){rm+=`<div class="ax">${L}</div>`;for(let C=1;C<=5;C++){const s=L*C;const cls=s>=12?'r':s>=6?'y':'g';rm+=`<div class="${cls}">${RK.filter(r=>r[2]===L&&r[3]===C).map(r=>`<b>${r[0]}</b>`).join(' ')}</div>`}}
+rm+='<div class="ax"></div>'+[1,2,3,4,5].map(c=>`<div class="ax">${c}</div>`).join('');
+document.getElementById('rm').innerHTML=rm;
+const FM=[['Optical sensing','Poor skin contact / light leak','No HR or wrong HR','Hair, face shape, loose strap',7,5,3,'Contact detection via IR DC level; fit guide; foam shape tests with 10 head shapes'],
+['HR algorithm','Locks onto motion cadence instead of pulse','Wrong HR shown as valid during games',"Arm swings in step with HR",8,4,5,'IMU-referenced NLMS filter; reject peaks matching accel frequency; confidence flag'],
+['BR algorithm','Estimates disagree','Missing or wrong BR','Talking, irregular breathing, motion',5,6,3,'Fusion rule; show low confidence instead of guessing'],
+['Battery','Overheating / swelling','Burn or fire risk','Charger fault, damaged cell',10,1,3,'Protected cell, NTC cutoff, IEC 62133-2 cell, thermal test'],
+['BLE link','Dropouts with two connections','Gaps in data','2.4 GHz interference, headset Wi-Fi',5,4,2,'60 min buffer, retransmit, adaptive connection interval'],
+['Flex cable','Conductor cracks at strap hinge','Intermittent data loss','Repeated bending',6,3,4,'Strain relief, bend radius ≥ 10× thickness, 5,000-cycle test, CRC on bus'],
+['Firmware update','Update interrupted','Device bricked',"Battery dies during DFU",6,2,2,'Dual-bank bootloader with rollback, require ≥ 30% battery'],
+['Face pad','Skin irritation','User stops using product','Sweat + material sensitivity',6,2,4,'ISO 10993 silicone, washable cover, hygiene instructions']];
+document.getElementById('fmea').innerHTML=FM.sort((a,b)=>b[4]*b[5]*b[6]-a[4]*a[5]*a[6]).map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td><td>${r[5]}</td><td>${r[6]}</td><td><b>${r[4]*r[5]*r[6]}</b></td><td>${r[7]}</td></tr>`).join('');
+}
+</script>
+<script>
+{
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* key takeaways */
+const TK={team:[['2','engineers, hardware + software split'],['8','roles covered, incl. manager and budget'],['10','work packages in the RACI']],
+charter:[['7','team rules with decision procedure'],['6','skill gaps, each with a plan'],['8','role assignments']],
+plan:[['32','work packages in 7 areas'],['13 wk','schedule, Jan 4 – Apr 2, 2027'],['5','review gates SRR → final'],['$920','budget incl. 15% reserve']],
+stakeholders:[['13','stakeholders with stakes'],['4','strategy quadrants applied'],['3','attitude shifts planned for']],
+requirements:[['10 / 30','L0 / L1 requirements'],['20','subsystem requirements'],['8','subsystems, block diagram'],['4 + 4','trade studies + use cases']],
+concept:[['7','function → form mappings'],['8-step','CONOPS sequence'],['6','operational phases']],
+selection:[['5 × 10','concepts × Pugh criteria'],['0.729','utility of FaceSense (next 0.444)'],['60%','accuracy weight before the choice flips']],
+design:[['8','subsystems, real parts'],['38 h','battery estimate vs 8 h required'],['32 g','mass vs 50 g limit'],['$36','BOM at 1k units']],
+test:[['5','test levels, unit → validation'],['18','rows in verification matrix'],['N = 20','validation study, skin-tone balanced']],
+failures:[['9','project risks on a 5×5 matrix'],['8','FMEA failure modes with RPN'],['3','escalation levels to teaching team']],
+constraints:[['6 / 6','environmental / ethical effects'],['7','safety hazards controlled'],['6','user concerns answered']],
+standards:[['18','standards and regulations'],['6','IEEE / ISO-IEEE standards'],['∀','each tied to a design element']]};
+for(const id in TK){const sec=document.getElementById(id);const t=sec&&sec.querySelector('.task');if(!t)continue;const d=document.createElement('div');d.className='tk';d.innerHTML=TK[id].map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');t.after(d);const h=document.createElement('p');h.className='tkh';h.textContent='At a glance';t.after(h)}
+/* hero headline words */
+const h1=document.querySelector('.hero h1');if(h1&&!reduce){let i=0;const wrap=n=>{for(const c of [...n.childNodes]){if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(w=>{if(!w.trim()){f.append(w);return}const sp=document.createElement('span');sp.className='w';sp.style.animationDelay=(0.08*i++)+'s';sp.textContent=w;f.append(sp)});c.replaceWith(f)}else wrap(c)}};wrap(h1)}
+/* live hero numbers */
+if(!reduce){const hr=document.getElementById('hrv'),br=document.getElementById('brv');let t=0;setInterval(()=>{t++;if(hr)hr.textContent=72+Math.round(3*Math.sin(t/3)+Math.sin(t*1.7));if(br&&t%3===0)br.textContent=12+Math.round(Math.sin(t/7))},1000)}
+/* spec counters */
+/* reveal */
+document.querySelectorAll('.page h2,.page h3,.page p,.page table,.page .card,.page .fig,.page .task,.tk,.lab,.page pre,.page ol,.page ul:not(.task ul),.gantt,.wbs-tree,.rm').forEach(e=>{if(!e.closest('.hero')&&!e.closest('.card')||e.classList.contains('card'))e.classList.add('rv')});
+document.querySelectorAll('.fig').forEach(f=>{f.classList.add('draw');f.querySelectorAll('path,rect,circle,ellipse,line').forEach(el=>{const st=el.getAttribute('stroke')||getComputedStyle(el).stroke;if(el.closest('defs')||el.closest('marker'))return;if(el.hasAttribute('stroke-dasharray')||el.closest('[stroke-dasharray]'))return;if(el.getAttribute('stroke')&&el.getAttribute('stroke')!=='none'||el.closest('g[stroke]')&&el.getAttribute('fill')!=='#ec3f2c'){el.setAttribute('pathLength','1');el.setAttribute('data-d','')}})});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08,rootMargin:'0px 0px -6% 0px'});
+document.querySelectorAll('.rv,.fig,.gantt').forEach(e=>io.observe(e));
+/* progress bar */
+const pb=document.getElementById('prog');addEventListener('scroll',()=>{const h=document.documentElement;pb.style.width=(100*h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight))+'%'},{passive:true});
+/* sensitivity lab */
+const N=['A Chest strap','B FaceSense','C Wrist band'];
+const AT=[[[1.5,4,6],0,.20],[[1,3,3.5],0,.20],[[5,8,7],1,.20],[[60,10,20],0,.15],[[45,38,40],0,.15],[[60,30,35],0,.10]];
+const U=(x,lib)=>{const lo=Math.min(...x),hi=Math.max(...x);return x.map(a=>lib?(a-lo)/(hi-lo):(hi-a)/(hi-lo))};
+const wi=document.getElementById('wacc'),wo=document.getElementById('wout'),lb=document.getElementById('labbars'),lm=document.getElementById('labmsg');
+function lab(){const wa=+wi.value;wo.textContent=wa.toFixed(2);const r=[0,0,0];AT.forEach((a,j)=>{const w=j<2?wa/2:a[2]/.6*(1-wa);U(a[0],a[1]).forEach((x,i)=>r[i]+=w*x)});const b=r.indexOf(Math.max(...r));
+lb.innerHTML=N.map((n,i)=>`<div class="row"><span>${n}</span><div class="tr"><div style="width:${(r[i]*100).toFixed(1)}%;background:${i===b?'var(--acc)':'var(--ink)'}"></div></div><b>${r[i].toFixed(3)}</b></div>`).join('');
+lm.innerHTML=b===1?`<b>FaceSense wins</b> by ${(r[1]-Math.max(r[0],r[2])).toFixed(3)}. Our stakeholder baseline is 0.40.`:`<b>${N[b]} wins.</b> Accuracy now dominates the decision; this is why the chest strap stays our fallback.`}
+if(wi){wi.addEventListener('input',lab);lab()}
+}
+</script>
+</body>
+</html>

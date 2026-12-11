@@ -228,14 +228,14 @@ table tbody tr:hover td{background:light-dark(#fafbfc,#161a21)}
 </div>
 
 <h2 id="bg-use">Use cases</h2>
-<div class="uc"><div class="card"><svg viewBox="0 0 40 40" style="color:var(--acc)" aria-hidden="true"><path d="M6 22h6l3-7 5 14 4-10 2 3h8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>VR fitness (boxing, rhythm, cycling games)</h3><div class="who">Home users, gyms</div><p>Live HR zones and calories in the game HUD without a chest strap. Meta already shows strap HR in its Move overlay, which proves demand [3].</p></div><div class="card"><svg viewBox="0 0 40 40" style="color:var(--acc)" aria-hidden="true"><path d="M4 20c4-8 8-8 12 0s8 8 12 0 6-6 8-3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><h3>Guided breathing and relaxation</h3><div class="who">Wellness and meditation apps</div><p>The scene follows the user's real breathing rate and slowly paces it down (biofeedback).</p></div><div class="card"><svg viewBox="0 0 40 40" style="color:var(--acc)" aria-hidden="true"><path d="M8 32h24M12 32V20l8-6 8 6M20 14V8m-4 0h8M26 22l6 4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>VR teleoperation and robot data collection</h3><div class="who">Operators who wear Quest headsets for long shifts</div><p>Logs operator HR/BR with timestamps next to each recorded robot demonstration, so tired or stressed sessions can be flagged and breaks scheduled. This use case comes from Jayson's robotics internship, where Quest headsets are used to teleoperate robot arms for data collection.</p></div><div class="card"><svg viewBox="0 0 40 40" style="color:var(--acc)" aria-hidden="true"><circle cx="14" cy="14" r="5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="27" cy="16" r="4" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M5 32c1-7 5-10 9-10s8 3 9 10M22 32c1-5 3-8 6-8s5 3 6 8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><h3>VR therapy and training (exposure therapy, firefighter or flight simulation)</h3><div class="who">Therapists, instructors</div><p>A supervisor sees arousal trends on a phone or tablet and can pause or adjust the scenario.</p></div><div class="card"><svg viewBox="0 0 40 40" style="color:var(--acc)" aria-hidden="true"><path d="M15 5h10M17 5v10l-8 15a3 3 0 0 0 3 4h16a3 3 0 0 0 3-4l-8-15V5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg><h3>VR research</h3><div class="who">University labs</div><p>Time-synced physiological data without extra wired equipment.</p></div></div>
+<div class="uc"><div class="card"><svg viewBox="0 0 40 40" style="color:var(--acc)" aria-hidden="true"><path d="M6 22h6l3-7 5 14 4-10 2 3h8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>VR fitness (boxing, rhythm, cycling games)</h3><div class="who">Home users, gyms</div><p>Live HR zones and calories in the game HUD without a chest strap. Meta called heart-rate tracking one of the most-requested Quest fitness features when it added pairing for Bluetooth chest straps in 2023 [3]; the Move app that showed it was discontinued in 2025 [4], so there is still no strap-free option.</p></div><div class="card"><svg viewBox="0 0 40 40" style="color:var(--acc)" aria-hidden="true"><path d="M4 20c4-8 8-8 12 0s8 8 12 0 6-6 8-3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><h3>Guided breathing and relaxation</h3><div class="who">Wellness and meditation apps</div><p>The scene follows the user's real breathing rate and slowly paces it down (biofeedback).</p></div><div class="card"><svg viewBox="0 0 40 40" style="color:var(--acc)" aria-hidden="true"><path d="M8 32h24M12 32V20l8-6 8 6M20 14V8m-4 0h8M26 22l6 4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>VR teleoperation and robot data collection</h3><div class="who">Operators who wear Quest headsets for long shifts</div><p>Logs operator HR/BR with timestamps next to each recorded robot demonstration, so tired or stressed sessions can be flagged and breaks scheduled. This use case comes from Jayson's robotics internship, where Quest headsets are used to teleoperate robot arms for data collection.</p></div><div class="card"><svg viewBox="0 0 40 40" style="color:var(--acc)" aria-hidden="true"><circle cx="14" cy="14" r="5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="27" cy="16" r="4" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M5 32c1-7 5-10 9-10s8 3 9 10M22 32c1-5 3-8 6-8s5 3 6 8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><h3>VR therapy and training (exposure therapy, firefighter or flight simulation)</h3><div class="who">Therapists, instructors</div><p>A supervisor sees arousal trends on a phone or tablet and can pause or adjust the scenario.</p></div><div class="card"><svg viewBox="0 0 40 40" style="color:var(--acc)" aria-hidden="true"><path d="M15 5h10M17 5v10l-8 15a3 3 0 0 0 3 4h16a3 3 0 0 0 3-4l-8-15V5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg><h3>VR research</h3><div class="who">University labs</div><p>Time-synced physiological data without extra wired equipment.</p></div></div>
 
 <h2 id="bg-scope">Scope and assumptions</h2>
 <ul>
-<li><b>Target headset:</b> Meta Quest 3 and 3S (Bluetooth 5.2, removable facial interface), the same target as our headset requirements homework.</li>
+<li><b>Target headset:</b> Meta Quest 3 and 3S (Bluetooth 5.2, removable facial interface) [5], [6], the same target as our headset requirements homework.</li>
 <li><b>Product class:</b> consumer wellness product for adults 18+. It is not a medical device and makes no diagnostic claims; medical standards are used only as engineering benchmarks.</li>
 <li><b>Project:</b> three months (13 weeks, Winter quarter 2027), two-person team. Deliverables: working prototype, verification and validation report, and this wiki.</li>
-<li><b>Process:</b> stakeholders → CONOPS → requirements → concept generation and selection → design → integration → verification and validation, with SRR, PDR, CDR and TRR gates (NASA SE Handbook and course lectures).</li>
+<li><b>Process:</b> stakeholders → CONOPS → requirements → concept generation and selection → design → integration → verification and validation, with SRR, PDR, CDR and TRR gates [7], [8].</li>
 </ul>
 
 <h2>Team</h2>
@@ -323,7 +323,7 @@ table tbody tr:hover td{background:light-dark(#fafbfc,#161a21)}
 <table class="stack"><thead><tr><th>Area</th><th>Strength</th><th>Gap</th><th>Plan to close the gap</th></tr></thead><tbody>
 <tr><td>Embedded firmware, sensor buses</td><td>Strong (Jayson: STM32, Arduino, I2C/SPI/UART, CAN)</td><td>New to Nordic nRF Connect SDK / Zephyr</td><td>Week 1–2 tutorials on the nRF52840 DK before PCB arrives</td></tr>
 <tr><td>PCB design</td><td>Medium (course project experience)</td><td>No flex PCB or RF antenna layout experience</td><td>Use a pre-certified BLE module with integrated antenna; use rigid-flex vendor design rules; ask ECE lab staff for review</td></tr>
-<tr><td>Signal processing / ML</td><td>Medium (TinyML, statistics)</td><td>No prior biomedical signal work</td><td>Start from published PPG respiratory methods [4]; test offline on public PPG datasets first</td></tr>
+<tr><td>Signal processing / ML</td><td>Medium (TinyML, statistics)</td><td>No prior biomedical signal work</td><td>Start from published PPG respiratory methods [9]; test offline on public PPG datasets first</td></tr>
 <tr><td>Unity / Quest development</td><td>Basic (Eric)</td><td>Android BLE inside Quest apps</td><td>Spike in week 3–4 to prove Quest-to-BLE data path early (highest software risk)</td></tr>
 <tr><td>Mechanical / industrial design</td><td>Basic (3D printing)</td><td>Soft-goods and comfort design</td><td>Buy spare Quest facial interfaces to modify; comfort test with classmates</td></tr>
 <tr><td>Human subjects testing, regulations</td><td>Weak</td><td>IRB process, privacy law</td><td>Contact UW Human Subjects Division in week 2; keep data anonymous</td></tr>
@@ -349,7 +349,7 @@ table tbody tr:hover td{background:light-dark(#fafbfc,#161a21)}
 <div class="card"><b>6 Integration and test</b><ul><li>6.1 Unit tests</li><li>6.2 Subsystem verification</li><li>6.3 System integration</li><li>6.4 Validation user study</li><li>6.5 Test reports</li></ul></div>
 <div class="card"><b>7 Delivery</b><ul><li>7.1 Final demo</li><li>7.2 Wiki and report</li><li>7.3 Handoff package (code, CAD, BOM)</li></ul></div>
 </div>
-</div></div><p class="cap">Figure 2. Work breakdown structure (format after workbreakdownstructure.com).</p>
+</div></div><p class="cap">Figure 2. Work breakdown structure (format after [10]).</p>
 <h2 id="pl-gantt">Gantt chart</h2>
 <p>Week 1 starts Monday January 4, 2027. Black bars are Jayson's, red bars are Eric's, hatched bars are shared or buffer. ◆ marks a review gate.</p>
 <div class="scroll"><div class="gantt" id="gantt"></div></div>
@@ -482,19 +482,19 @@ table tbody tr:hover td{background:light-dark(#fafbfc,#161a21)}
 </tbody></table>
 <h3>T2. Breathing rate method</h3>
 <table class="stack"><thead><tr><th>Option</th><th>Expected error</th><th>Comfort</th><th>Decision</th></tr></thead><tbody>
-<tr><td>PPG-derived (amplitude, intensity, frequency modulation, fused)</td><td>RMSE ≈3 br/min reported with smart fusion [4]</td><td>No extra part</td><td><b>Selected, fused with IMU</b></td></tr>
+<tr><td>PPG-derived (amplitude, intensity, frequency modulation, fused)</td><td>RMSE ≈3 br/min reported with smart fusion [9]</td><td>No extra part</td><td><b>Selected, fused with IMU</b></td></tr>
 <tr><td>Head IMU breathing motion</td><td>Good when still, lost during movement</td><td>No extra part</td><td><b>Selected as second input</b></td></tr>
 <tr><td>Nasal thermistor under the lens</td><td>Very good</td><td>Part near the nose, hygiene issue, the face pad does not reach the nostrils</td><td>Rejected</td></tr>
 <tr><td>Chest respiratory belt</td><td>Very good</td><td>Defeats the "nothing extra to wear" goal</td><td>Used only as test reference</td></tr>
 </tbody></table>
 <h3>T3. Processor and radio</h3>
 <table class="stack"><thead><tr><th>Option</th><th>BLE</th><th>TX current at 0 dBm</th><th>Notes</th><th>Decision</th></tr></thead><tbody>
-<tr><td>Nordic nRF52840</td><td>BLE 5.3, 2 Mbps</td><td>4.8 mA [5]</td><td>Cortex-M4F with FPU for DSP, mature SDK, many certified modules</td><td><b>Selected</b></td></tr>
+<tr><td>Nordic nRF52840</td><td>BLE 5.3, 2 Mbps [11]</td><td>4.8 mA [12]</td><td>Cortex-M4F with FPU for DSP, mature SDK, many certified modules</td><td><b>Selected</b></td></tr>
 <tr><td>ESP32-C3</td><td>BLE 5.0 + Wi-Fi</td><td>Much higher</td><td>Cheap, but too power hungry for 8 h in a small battery</td><td>Rejected</td></tr>
 <tr><td>STM32WB55</td><td>BLE 5.4</td><td>Similar</td><td>Familiar STM32 tools for Jayson, fewer small certified modules</td><td>Backup</td></tr>
 </tbody></table>
 <h3>T4. Link to headset</h3>
-<p>BLE directly to the Quest (selected) versus Wi-Fi (higher power, needs a network) versus a USB-C cable into the headset (would take the headset's only charging port). BLE is also how Meta's own heart-rate feature pairs straps today [3], and the Quest is Bluetooth 5.2.</p>
+<p>BLE directly to the Quest (selected) versus Wi-Fi (higher power, needs a network) versus a USB-C cable into the headset (would take the headset's only charging port). BLE is also how Quest headsets paired third-party heart-rate straps [3], and both Quest 3 and 3S have Bluetooth 5.2 [5].</p>
 </section>
 
 <!-- ============ (g) CONCEPT & CONOPS ============ -->
@@ -606,7 +606,7 @@ table tbody tr:hover td{background:light-dark(#fafbfc,#161a21)}
 <div class="scroll"><table id="pugh"></table></div>
 <p><b>Result:</b> B is the only concept that beats the datum overall. Its weaknesses are accuracy and development risk, so we carry A and C into the utility analysis to see whether a weighted, quantitative view changes the answer (Lecture 4 warns that Pugh totals are guidance only and can depend on the datum).</p>
 <h2 id="se-util">Multi-attribute utility analysis</h2>
-<p>Attribute values are engineering estimates from literature, product data and our headset homework targets, to be replaced by measured values after the PDR prototype test. Each attribute is mapped to a 0–1 utility with the linear forms from the drone example in Lecture 4: larger-is-better U = (x − x<sub>min</sub>)/(x<sub>max</sub> − x<sub>min</sub>), smaller-is-better U = (x<sub>max</sub> − x)/(x<sub>max</sub> − x<sub>min</sub>). Weights come from the stakeholder analysis (users and app developers care most about accuracy and comfort).</p>
+<p>Attribute values are engineering estimates from literature, product data and our headset homework targets, to be replaced by measured values after the PDR prototype test. Each attribute is mapped to a 0–1 utility with the linear forms from the drone example in Lecture 4 [8]: larger-is-better U = (x − x<sub>min</sub>)/(x<sub>max</sub> − x<sub>min</sub>), smaller-is-better U = (x<sub>max</sub> − x)/(x<sub>max</sub> − x<sub>min</sub>). Weights come from the stakeholder analysis (users and app developers care most about accuracy and comfort).</p>
 <div class="scroll"><table id="util"></table></div>
 <div id="ubars"></div>
 <p><b>Result:</b> U<sub>total</sub> = 0.729 for B, 0.444 for C and 0.400 for A. FaceSense (B) is selected.</p>
@@ -649,12 +649,12 @@ table tbody tr:hover td{background:light-dark(#fafbfc,#161a21)}
 <tr><td>Rear pod size</td><td>46 × 34 × 14 mm</td><td>Fits a 402030 cell + 0.8 mm PCB + 1.5 mm walls; narrower than the Quest back strap pad</td></tr>
 <tr><td>Sensor window</td><td>14 × 22 mm, 18 mm above nose bridge</td><td>Covers the supratrochlear vessel area for both small and large faces</td></tr>
 <tr><td>Flex cable</td><td>280 mm, 6-conductor polyimide FPC, 0.2 mm thick, magnetic breakaway at pod</td><td>Length of the Quest 3 side strap path plus 15% slack for strap adjustment</td></tr>
-<tr><td>Total added mass</td><td>32 g (face pad parts 6 g, cable 3 g, pod 23 g)</td><td>L1-5.1 limit is 50 g; about 6% of the 515 g headset</td></tr>
+<tr><td>Total added mass</td><td>32 g (face pad parts 6 g, cable 3 g, pod 23 g)</td><td>L1-5.1 limit is 50 g; about 6% of the 515 g headset [6]</td></tr>
 <tr><td>Pod enclosure</td><td>PC/ABS, UL94 V-0 flame rating, matte charcoal; glass-filled nylon strap clip</td><td>Flame-rated plastic next to a lithium cell; nylon clip survives repeated flexing</td></tr>
 <tr><td>Face pad</td><td>PU foam core, medical-grade silicone cover (Shore 30A, removable, washable), optical polycarbonate window, black light-barrier foam ring</td><td>Silicone wipes clean between users; soft durometer for comfort; foam ring blocks display light</td></tr>
 <tr><td>Sensors</td><td>2 × 530 nm green LED, 1 × 880 nm IR LED, 2 photodiodes, BMI270 6-axis IMU</td><td>See trade study T1 and Section 1–2 below</td></tr>
 <tr><td>Outputs</td><td>HR every 1 s, BR every 5 s, each with confidence 0–100</td><td>L1-1.3, L1-2.3, L1-1.4</td></tr>
-<tr><td>Wireless</td><td>Bluetooth LE 5, standard Heart Rate Service + VitalSync Vitals service, 2 simultaneous links</td><td>Works with Meta's own HR display and with our app at the same time</td></tr>
+<tr><td>Wireless</td><td>Bluetooth LE 5, standard Heart Rate Service + VitalSync Vitals service, 2 simultaneous links</td><td>Works with any app that reads standard BLE heart-rate straps, and with our app at the same time</td></tr>
 <tr><td>Battery and charging</td><td>150 mAh LiPo (402030), USB-C 5 V, 0–80% in ≈ 48 min, full ≈ 75 min</td><td>≈ 38 h runtime vs 8 h required (L1-6.1, L1-6.2)</td></tr>
 <tr><td>Water resistance</td><td>IPX4 (sweat and splash)</td><td>Active VR games make users sweat; not meant for submersion</td></tr>
 <tr><td>Operating / storage temperature</td><td>0–40 °C / −20 to 60 °C</td><td>Indoor use; storage covers a car or winter shipping</td></tr>
@@ -664,15 +664,15 @@ table tbody tr:hover td{background:light-dark(#fafbfc,#161a21)}
 </tbody></table>
 <h2 id="ds-hw">1. Optical front end (SS1)</h2>
 <ul>
-<li><b>AFE:</b> Analog Devices MAX86141, a dual-channel optical front end made for wearable heart-rate sensing, with 19-bit current ADCs, ambient light cancellation and a 128-word FIFO [6]. It runs from 1.8 V with a separate 3.1–5.5 V LED driver supply [7].</li>
-<li><b>Optics:</b> two 530 nm green LEDs and one 880 nm IR LED (IR used for skin-contact detection), two photodiodes 6 mm from the LEDs. Forehead placement sits over branches of the supratrochlear vessels, the same site used by Gnacek et al. [1]. Green light was more stable than IR in an earlier forehead VR headset study [8].</li>
+<li><b>AFE:</b> Analog Devices MAX86141, a dual-channel optical front end made for wearable heart-rate sensing, with 19-bit current ADCs, ambient light cancellation and a 128-word FIFO [13]. It runs from 1.8 V with a separate 3.1–5.5 V LED driver supply [14].</li>
+<li><b>Optics:</b> two 530 nm green LEDs and one 880 nm IR LED (IR used for skin-contact detection), two photodiodes 6 mm from the LEDs. Forehead placement sits over branches of the supratrochlear vessels, the same site used by Gnacek et al. [1]. Green light was more stable than IR in an earlier forehead VR headset study [15].</li>
 <li><b>Mechanics:</b> rigid-flex PCB with the optics on a 12 × 20 mm rigid island glued behind a clear polycarbonate window, surrounded by black foam to block headset display light.</li>
 <li><b>Settings:</b> 100 samples/s, 117 µs pulse width, LED current set by an automatic gain loop so the DC level stays at 40–60% of ADC range for all skin tones.</li>
 </ul>
 <h2>2. Motion sensing (SS2)</h2>
-<p>Bosch BMI270 6-axis IMU on the same flex island, 100 Hz, ±8 g and ±1000 °/s. It gives the motion reference for artifact removal and the head's breathing motion for BR.</p>
+<p>Bosch BMI270 6-axis IMU [16] on the same flex island, 100 Hz, ±8 g and ±1000 °/s. It gives the motion reference for artifact removal and the head's breathing motion for BR.</p>
 <h2>3. Processing and firmware (SS3)</h2>
-<p>Nordic nRF52840 (64 MHz Cortex-M4F with FPU, 1 MB flash, 256 KB RAM) [5], using a pre-certified module with an integrated antenna so the prototype needs no custom RF layout. Firmware runs on Zephyr RTOS (nRF Connect SDK).</p>
+<p>Nordic nRF52840 (64 MHz Cortex-M4F with FPU, 1 MB flash, 256 KB RAM) [12], using a pre-certified module with an integrated antenna so the prototype needs no custom RF layout. Firmware runs on Zephyr RTOS (nRF Connect SDK).</p>
 <h3>Heart rate pipeline</h3>
 <pre><code>PPG (100 Hz) ─► band-pass 0.5–4 Hz (4th-order Butterworth)
              ─► NLMS adaptive filter using IMU accel as noise reference
@@ -687,7 +687,7 @@ Fusion: if the estimates agree within ±2 br/min → report the mean
         else if IMU motion is high → drop IMU, use PPG signals only
         else → mark BR "low confidence" (shown greyed out, not hidden)
 Update every 5 s</code></pre>
-<p>This follows the multiparameter approach of Karlen et al., which reported that combining the three respiratory-induced variations lowered RMSE to about 3.0 br/min compared with single methods [4]. Adding the head IMU is our own extension for the VR setting, where the head is the sensor platform.</p>
+<p>This follows the multiparameter approach of Karlen et al., which reported that combining the three respiratory-induced variations lowered RMSE to about 3.0 br/min compared with single methods [9]. Adding the head IMU is our own extension for the VR setting, where the head is the sensor platform.</p>
 <h2>4. Wireless and data interface (SS4)</h2>
 <table class="stack"><thead><tr><th>Service</th><th>Characteristic</th><th>Data</th><th>Rate</th></tr></thead><tbody>
 <tr><td>Heart Rate Service 0x180D (Bluetooth SIG standard)</td><td>Heart Rate Measurement 0x2A37</td><td>HR (uint8), RR intervals</td><td>1 Hz notify</td></tr>
@@ -698,11 +698,11 @@ Update every 5 s</code></pre>
 <tr><td>Battery Service 0x180F</td><td>Battery Level</td><td>%</td><td>on change</td></tr>
 <tr><td>Device Information 0x180A</td><td>Firmware version, model</td><td>strings</td><td>read</td></tr>
 </tbody></table>
-<p>Using the standard Heart Rate Service means the device also works with Meta's built-in heart rate display and any fitness app that already supports BLE straps [3]. Bonding uses LE Secure Connections; connection interval 15–30 ms.</p>
+<p>Using the standard Heart Rate Service [17] means the device also works with any fitness app that already supports BLE heart-rate straps [3]. Bonding uses LE Secure Connections; connection interval 15–30 ms.</p>
 <h2>5. Power (SS5)</h2>
 <table><thead><tr><th>Load</th><th class="n">Average current</th></tr></thead><tbody>
 <tr><td>MAX86141 + LEDs (100 sps, 117 µs pulses)</td><td class="n">0.62 mA</td></tr>
-<tr><td>BMI270 accel + gyro, 100 Hz</td><td class="n">0.69 mA</td></tr>
+<tr><td>BMI270 accel + gyro, 100 Hz (≤ 685 µA typ. [16])</td><td class="n">0.69 mA</td></tr>
 <tr><td>nRF52840 CPU (DSP, ≈25% duty)</td><td class="n">0.90 mA</td></tr>
 <tr><td>BLE links (headset + phone)</td><td class="n">0.55 mA</td></tr>
 <tr><td>Fuel gauge, LDO quiescent</td><td class="n">0.08 mA</td></tr>
@@ -716,7 +716,7 @@ Update every 5 s</code></pre>
 <tr><th>Total (limit 50 g)</th><th class="n">32 g (36% margin)</th></tr></tbody></table>
 <h2>7. Headset software (SS7)</h2>
 <ul>
-<li><b>Plugin:</b> a small Android library (Java/Kotlin, packaged as .aar) wraps the Android BLE GATT API and is called from Unity C#. Unity has no built-in C# Bluetooth API, so this bridge is needed [9]. Developers have reported permission and scanning problems with BLE on Quest [10], so a working scan → connect → notify path is our week 3–4 spike and a PDR entry criterion.</li>
+<li><b>Plugin:</b> a small Android library (Java/Kotlin, packaged as .aar) wraps the Android BLE GATT API and is called from Unity C#. Unity has no built-in C# Bluetooth API, so this bridge is needed [18]; it must declare the Android 12+ Bluetooth runtime permissions [19]. Developers have reported that a Quest OS update suddenly blocked third-party Bluetooth access until the user enabled it in privacy settings [20], so a working scan → connect → notify path is our week 3–4 spike and a PDR entry criterion.</li>
 <li><b>API for app developers:</b> <code>VitalSync.OnHeartRate(int bpm, int confidence)</code>, <code>VitalSync.OnBreathingRate(float brpm, int confidence)</code>, <code>VitalSync.Status</code>.</li>
 <li><b>Logger:</b> writes CSV with headset-clock timestamps next to each recorded session (teleoperation use case).</li>
 </ul>
@@ -724,7 +724,7 @@ Update every 5 s</code></pre>
 <p>Flutter app for iOS and Android: pairing, consent screen, session history, CSV export, one-tap delete-all, firmware updates through Nordic's DFU library.</p>
 <h2 id="ds-creative">9. Creative features</h2>
 <div class="grid2">
-<div class="card"><h3 style="margin-top:0">Breath-synced worlds</h3><p>In the demo app "Tidal", ocean waves rise and fall with the user's real breathing, then slowly drift toward 6 breaths per minute, the slow pace used in heart rate variability biofeedback [11]. The user feels they control the scene, not the other way around.</p></div>
+<div class="card"><h3 style="margin-top:0">Breath-synced worlds</h3><p>In the demo app "Tidal", ocean waves rise and fall with the user's real breathing, then slowly drift toward 6 breaths per minute, the slow pace used in heart rate variability biofeedback [21]. The user feels they control the scene, not the other way around.</p></div>
 <div class="card"><h3 style="margin-top:0">Motion-aware honesty</h3><p>When the IMU shows heavy motion (boxing games), BR is greyed out instead of guessed, and HR uses motion-compensated tracking. The HUD shows a confidence ring, so no number is shown as more certain than it is.</p></div>
 <div class="card"><h3 style="margin-top:0">Comfort break prompts</h3><p>If HR stays high and breathing gets irregular for several minutes while the user is not moving much, the headset offers a short break. We will test whether this pattern lines up with users' own reports of discomfort or motion sickness in the validation study.</p></div>
 <div class="card"><h3 style="margin-top:0">Teleoperation quality tags</h3><p>For robot data collection, each demonstration file gets an "operator state" tag, so a dataset curator can filter out demos recorded when the operator was overloaded.</p></div>
@@ -744,7 +744,7 @@ Update every 5 s</code></pre>
 <table class="stack"><thead><tr><th>#</th><th>Question</th><th>What we first assumed</th><th>What we changed to</th><th>Why</th></tr></thead><tbody>
 <tr><td>D1</td><td>Where do the electronics go?</td><td>Everything (battery, MCU, radio) inside the face pad, one part, no cable</td><td>Only the optics and IMU in the face pad; battery, MCU and radio in a rear pod</td><td>The Quest 3 is already front-heavy, and the battery and charger are the warmest parts. Putting them at the back balances the headset and keeps heat and the lithium cell away from the face (L1-5.1, L1-7.1). The cost is one flex cable, which we handle with a breakaway connector.</td></tr>
 <tr><td>D2</td><td>How do we measure breathing?</td><td>A small thermistor near the nose to sense warm exhaled air</td><td>Breathing derived from the PPG signal, fused with head motion from the IMU</td><td>When we looked at where the face pad actually touches the face, it stops at the nose bridge and never reaches the nostrils. A thermistor there would also be a hygiene problem. The PPG method needs no extra part (trade study T2).</td></tr>
-<tr><td>D3</td><td>Custom data format or a standard one?</td><td>One custom Bluetooth service for everything</td><td>Standard Heart Rate Service for HR, custom service only for BR and quality</td><td>Using the standard service means Meta's own heart-rate overlay and existing fitness apps work with no extra code from them (L1-3.5).</td></tr>
+<tr><td>D3</td><td>Custom data format or a standard one?</td><td>One custom Bluetooth service for everything</td><td>Standard Heart Rate Service for HR, custom service only for BR and quality</td><td>Using the standard service means existing fitness apps that already read BLE heart-rate straps work with no extra code from them (L1-3.5).</td></tr>
 <tr><td>D4</td><td>Charge current</td><td>75 mA (0.5C), the gentlest common setting</td><td>150 mA (1C), within the cell's rated charge rate</td><td>While writing the spec sheet we checked L1-6.2: 80% of 150 mAh is 120 mAh, and at 75 mA that takes about 1.6 h, which fails the 60 min requirement. At 150 mA it is about 48 min. We kept the NTC 45 °C cutoff so faster charging does not add thermal risk.</td></tr>
 <tr><td>D5</td><td>What do we show when the signal is bad?</td><td>Always show the last good number</td><td>Show the number with a confidence ring; grey out BR during heavy motion</td><td>A stale number that looks valid is worse than an honest "low confidence", especially in a therapy or teleoperation log (L1-1.4, FMEA row on motion artifacts).</td></tr>
 <tr><td>D6</td><td>Which processor?</td><td>STM32WB55, since Jayson already knows STM32 tools well</td><td>nRF52840</td><td>Our own familiarity pointed to STM32, but small pre-certified modules with antennas and the BLE tooling were stronger for nRF52840. A pre-certified module removes RF layout and FCC work we could not finish in 13 weeks (trade study T3).</td></tr>
@@ -784,10 +784,10 @@ Update every 5 s</code></pre>
 <h2 id="ts-val">Validation study protocol</h2>
 <ol>
 <li><b>Approval:</b> submit to UW Human Subjects Division before week 9; informed consent; anonymous IDs only.</li>
-<li><b>Participants:</b> 20 adults with a spread of skin tones recorded on the Monk Skin Tone scale (at least 5 in the darker third), with and without glasses, varied head sizes.</li>
+<li><b>Participants:</b> 20 adults with a spread of skin tones recorded on the Monk Skin Tone scale [22] (at least 5 in the darker third), with and without glasses, varied head sizes.</li>
 <li><b>Session (35 min):</b> 5 min seated rest → 8 min paced breathing at 6/10/15/20 br/min → 10 min VR fitness game → 5 min guided breathing in "Tidal" → 5 min recovery → 2 min questionnaire.</li>
-<li><b>Measures:</b> HR mean absolute error and Bland-Altman limits of agreement vs ECG (target within ±5 bpm, the same bound used in CTA-2065 style evaluations [12]); BR RMSE vs belt (target ≤ 3 br/min overall, ≤ 2 at rest); percentage of time with a valid reading; comfort and usability (System Usability Scale ≥ 75).</li>
-<li><b>Equity check:</b> report errors separately by skin tone group. Optical sensors have shown worse accuracy on darker skin [13]; if any group misses the target, it is a failed requirement, not a footnote.</li>
+<li><b>Measures:</b> HR mean absolute error and Bland-Altman limits of agreement vs ECG (target: within ±5 bpm or ±5%, our L1-1.2; activity protocol follows ANSI/CTA-2065-A [23]); BR RMSE vs belt (target ≤ 3 br/min overall, ≤ 2 at rest); percentage of time with a valid reading; comfort and usability (System Usability Scale [24] ≥ 75).</li>
+<li><b>Equity check:</b> report errors separately by skin tone group. Pulse oximeters, which use the same optical principle, missed low oxygen levels about three times more often in Black patients [25]. For wearable pulse rate, a 2024 meta-analysis found no significant bias by skin tone, but wide error limits in every group [26]. Because the evidence is mixed, we measure it ourselves: if any group misses the target, it is a failed requirement, not a footnote.</li>
 </ol>
 <h2>Discrepancy handling</h2>
 <p>Every failure gets a discrepancy report: ID, requirement, observed vs expected, root cause, fix, retest result. Fixes that change a requirement go through change control (both members agree, logged). Test Readiness Review (week 11) checks that equipment is calibrated, procedures are written and the prototype configuration is frozen before formal testing.</p>
@@ -844,18 +844,18 @@ Update every 5 s</code></pre>
 <table class="stack"><thead><tr><th>Effect</th><th>+/−</th><th>Solution</th></tr></thead><tbody>
 <tr><td>Helps people exercise safely and learn to relax; supports VR therapy</td><td class="plus">+</td><td>Publish accuracy results openly so users can trust the numbers</td></tr>
 <tr><td>Workplace surveillance: an employer could monitor operators' stress without real consent</td><td class="minus">−</td><td>Data belongs to the wearer; sharing needs per-person opt-in that can be revoked; the employer view shows only session-level summaries, never live raw data; no use for performance reviews in our terms of use</td></tr>
-<tr><td>Accuracy bias across skin tones: optical sensors can be less accurate on darker skin [13]</td><td class="minus">−</td><td>Automatic LED gain, diverse test group, results reported per skin-tone group as a pass/fail requirement</td></tr>
-<tr><td>Health data could be sold or leaked</td><td class="minus">−</td><td>Encrypted BLE, data stored on the user's devices by default, no ad tracking, follow an IEEE 7002 privacy process [14]</td></tr>
+<tr><td>Accuracy bias across skin tones: optical pulse oximeters have shown racial bias [25]; for wearable pulse rate the evidence is mixed [26]</td><td class="minus">−</td><td>Automatic LED gain, diverse test group, results reported per skin-tone group as a pass/fail requirement</td></tr>
+<tr><td>Health data could be sold or leaked</td><td class="minus">−</td><td>Encrypted BLE, data stored on the user's devices by default, no ad tracking, follow an IEEE 7002 privacy process [27]</td></tr>
 <tr><td>Overclaiming: users treat a wellness device as a medical monitor</td><td class="minus">−</td><td>Clear "not a medical device" labeling; no alerts that look like medical diagnoses; claims reviewed against FDA wellness guidance</td></tr>
 <tr><td>Games manipulating emotions using biometric data</td><td class="minus">−</td><td>Developer terms forbid using vitals for ad targeting or to push in-app purchases</td></tr>
 </tbody></table>
 <h2 id="rw-safe">Safety concerns</h2>
 <table class="stack"><thead><tr><th>Hazard</th><th>Solution</th></tr></thead><tbody>
-<tr><td>Skin burns from warm electronics</td><td>Hot parts are in the rear pod, not the face pad; skin-contact surfaces ≤ 43 °C at 40 °C ambient (L1-7.1); firmware thermal cutoff</td></tr>
-<tr><td>Lithium battery fire or swelling</td><td>Protected cell, NTC charge cutoff, charging current limited to the cell's rated 1C, cell meets IEC 62133-2; battery in rear pod away from face</td></tr>
-<tr><td>LED light near the eyes</td><td>LEDs face the forehead skin, shielded by opaque foam; low radiance class checked against IEC 62471</td></tr>
-<tr><td>RF exposure on the head</td><td>0 dBm transmit power; SAR well under the FCC 1.6 W/kg limit for head-worn devices</td></tr>
-<tr><td>Skin irritation, hygiene when headsets are shared</td><td>Biocompatible medical-grade silicone (ISO 10993 tested), removable cover for each user</td></tr>
+<tr><td>Skin burns from warm electronics</td><td>Hot parts are in the rear pod, not the face pad; skin-contact surfaces ≤ 43 °C at 40 °C ambient (L1-7.1), the IEC 60601-1 limit used as a benchmark [28]; firmware thermal cutoff</td></tr>
+<tr><td>Lithium battery fire or swelling</td><td>Protected cell, NTC charge cutoff, charging current limited to the cell's rated 1C, cell meets IEC 62133-2 [29]; battery in rear pod away from face</td></tr>
+<tr><td>LED light near the eyes</td><td>LEDs face the forehead skin, shielded by opaque foam; low radiance class checked against IEC 62471 [30]</td></tr>
+<tr><td>RF exposure on the head</td><td>0 dBm transmit power; SAR well under the FCC 1.6 W/kg limit [31]</td></tr>
+<tr><td>Skin irritation, hygiene when headsets are shared</td><td>Biocompatible medical-grade silicone (ISO 10993-5/-10 tested [32], [33]), removable cover for each user</td></tr>
 <tr><td>Cable snagging during active play</td><td>Cable inside strap sleeve, magnetic breakaway connector at the pod</td></tr>
 <tr><td>Over-exertion during VR fitness</td><td>HR zone prompts; break suggestion if HR stays near the user's maximum</td></tr>
 </tbody></table>
@@ -885,24 +885,24 @@ Update every 5 s</code></pre>
 <h1>Engineering standards</h1>
 <div class="task"><b>Task addressed:</b><ul><li>“Identify and cite some engineering standards (IEEE or other) that will apply to this project” → <a href="#st-tab">18 standards, with how each applies</a></li><li>Citations → <a href="#references">References page</a></li></ul></div>
 <table class="stack" id="st-tab"><thead><tr><th>Standard</th><th>Scope</th><th>How it applies to VitalSync</th></tr></thead><tbody>
-<tr><td>ISO/IEC/IEEE 15288 [15]</td><td>System life cycle processes</td><td>Our process (stakeholders → requirements → design → V&amp;V) and review gates follow it; listed in Lecture 1</td></tr>
-<tr><td>ISO/IEC/IEEE 29148</td><td>Requirements engineering</td><td>Format and quality rules for our L0/L1 "shall" statements</td></tr>
-<tr><td>IEEE 1012</td><td>System, software and hardware verification and validation</td><td>Structure of the test plan and verification matrix</td></tr>
-<tr><td>ISO/IEC/IEEE 29119</td><td>Software testing</td><td>Firmware, plugin and app test documentation</td></tr>
-<tr><td>IEEE 11073-10441 [16]</td><td>Personal health device communication: cardiovascular fitness and activity monitor</td><td>Data model and terms for HR/fitness data, so data can be shared with health platforms</td></tr>
-<tr><td>Bluetooth Core Specification 5.x and Heart Rate Profile/Service</td><td>BLE radio and the standard HR GATT service</td><td>SS4 data interface, compatibility with Quest and fitness apps</td></tr>
-<tr><td>IEEE 7002-2022 [14]</td><td>Data privacy process</td><td>Privacy risk assessment and controls for physiological data</td></tr>
-<tr><td>IEEE 1725-2021 [17]</td><td>Rechargeable Li-ion batteries for mobile phones</td><td>Design analysis guidance for our single-cell battery pack and charge control</td></tr>
-<tr><td>IEC 62133-2</td><td>Safety of portable lithium cells and batteries</td><td>Battery cell and pack certification</td></tr>
-<tr><td>IEC 62368-1</td><td>Safety of audio/video, information and communication technology equipment</td><td>Overall consumer electronics safety (electrical, thermal)</td></tr>
-<tr><td>IEC 62471 [18]</td><td>Photobiological safety of lamps and lamp systems (incl. LEDs)</td><td>LED exposure near the eyes</td></tr>
-<tr><td>IEC 60601-1 (benchmark)</td><td>Medical electrical equipment safety</td><td>Used as a benchmark for skin-contact temperature (≤ 43 °C), not claimed</td></tr>
-<tr><td>ISO 10993-5 and -10</td><td>Biocompatibility: cytotoxicity, skin sensitization</td><td>Face pad silicone and foam selection</td></tr>
-<tr><td>IEC 60529</td><td>Ingress protection (IP code)</td><td>IPX4 sweat and splash resistance of pod and pad</td></tr>
-<tr><td>ANSI/CTA-2065</td><td>Physical activity monitoring for heart rate</td><td>Test method and accuracy target for HR during activity [12]</td></tr>
-<tr><td>FCC 47 CFR Part 15 and §2.1093</td><td>Unintentional/intentional radiators; RF exposure for portable devices</td><td>Radio certification (pre-certified module) and SAR</td></tr>
-<tr><td>RoHS (EU 2011/65/EU), REACH</td><td>Restricted substances</td><td>Component and material selection</td></tr>
-<tr><td>IPC-2221 / IPC-2223</td><td>Printed board design, flexible boards</td><td>Pod PCB and rigid-flex sensor board layout rules</td></tr>
+<tr><td>ISO/IEC/IEEE 15288 [34]</td><td>System life cycle processes</td><td>Our process (stakeholders → requirements → design → V&amp;V) and review gates follow it; listed in Lecture 1</td></tr>
+<tr><td>ISO/IEC/IEEE 29148 [35]</td><td>Requirements engineering</td><td>Format and quality rules for our L0/L1 "shall" statements</td></tr>
+<tr><td>IEEE 1012 [36]</td><td>System, software and hardware verification and validation</td><td>Structure of the test plan and verification matrix</td></tr>
+<tr><td>ISO/IEC/IEEE 29119 [37]</td><td>Software testing</td><td>Firmware, plugin and app test documentation</td></tr>
+<tr><td>IEEE 11073-10441 [38]</td><td>Personal health device communication: cardiovascular fitness and activity monitor</td><td>Data model and terms for HR/fitness data, so data can be shared with health platforms</td></tr>
+<tr><td>Bluetooth Core Specification 5.3 [39] and Heart Rate Service [17]</td><td>BLE radio and the standard HR GATT service</td><td>SS4 data interface, compatibility with Quest and fitness apps</td></tr>
+<tr><td>IEEE 7002-2022 [27]</td><td>Data privacy process</td><td>Privacy risk assessment and controls for physiological data</td></tr>
+<tr><td>IEEE 1725-2021 [40]</td><td>Rechargeable Li-ion batteries for mobile phones</td><td>Design analysis guidance for our single-cell battery pack and charge control</td></tr>
+<tr><td>IEC 62133-2 [29]</td><td>Safety of portable lithium cells and batteries</td><td>Battery cell and pack certification</td></tr>
+<tr><td>IEC 62368-1 [41]</td><td>Safety of audio/video, information and communication technology equipment</td><td>Overall consumer electronics safety (electrical, thermal)</td></tr>
+<tr><td>IEC 62471 [30]</td><td>Photobiological safety of lamps and lamp systems (incl. LEDs)</td><td>LED exposure near the eyes</td></tr>
+<tr><td>IEC 60601-1 (benchmark) [28]</td><td>Medical electrical equipment safety</td><td>Used as a benchmark for skin-contact temperature (≤ 43 °C), not claimed</td></tr>
+<tr><td>ISO 10993-5 [32] and -10 [33]</td><td>Biocompatibility: cytotoxicity, skin sensitization</td><td>Face pad silicone and foam selection</td></tr>
+<tr><td>IEC 60529 [42]</td><td>Ingress protection (IP code)</td><td>IPX4 sweat and splash resistance of pod and pad</td></tr>
+<tr><td>ANSI/CTA-2065-A [23]</td><td>Physical activity monitoring for heart rate</td><td>Test protocol for HR accuracy during activity</td></tr>
+<tr><td>FCC 47 CFR Part 15 [43] and §2.1093 [31]</td><td>Unintentional/intentional radiators; RF exposure for portable devices</td><td>Radio certification (pre-certified module) and SAR</td></tr>
+<tr><td>RoHS (EU 2011/65/EU) [44], REACH [45]</td><td>Restricted substances</td><td>Component and material selection</td></tr>
+<tr><td>IPC-2221 [46] / IPC-2223 [47]</td><td>Printed board design, flexible boards</td><td>Pod PCB and rigid-flex sensor board layout rules</td></tr>
 </tbody></table>
 </section>
 
@@ -910,27 +910,55 @@ Update every 5 s</code></pre>
 <section class="pg" id="references">
 <div class="ph-head"><span class="chip acc">References</span></div>
 <h1>References</h1>
-<ol style="font-size:15px">
-<li>M. Gnacek et al., “Heart rate detection from the supratrochlear vessels using a virtual reality headset integrated PPG sensor,” in <i>Companion Pub. 2020 Int. Conf. Multimodal Interaction (ICMI ’20 Companion)</i>, 2020, pp. 210–214, doi: 10.1145/3395035.3425323.</li>
-<li>“Breathing rate estimation from head-worn photoplethysmography sensor data using machine learning,” <i>Sensors</i>, vol. 22, no. 6, art. 2079, 2022, doi: 10.3390/s22062079.</li>
-<li>Meta, “Track your fitness stats on Meta Quest with heart rate monitoring and Android integration,” Meta Newsroom. [Online]. Available: https://about.fb.com/news/</li>
-<li>W. Karlen, S. Raman, J. M. Ansermino, and G. A. Dumont, “Multiparameter respiratory rate estimation from the photoplethysmogram,” <i>IEEE Trans. Biomed. Eng.</i>, vol. 60, no. 7, pp. 1946–1953, Jul. 2013, doi: 10.1109/TBME.2013.2246160.</li>
-<li>Nordic Semiconductor, “nRF52840 Product Specification,” Key features. [Online]. Available: https://docs.nordicsemi.com/bundle/ps_nrf52840/</li>
-<li>Analog Devices, “MAX86141: Best-in-class optical pulse oximeter and heart-rate sensor for wearable health,” product page. [Online]. Available: https://www.analog.com/en/products/max86141.html</li>
-<li>Analog Devices (Maxim Integrated), “MAX86140/MAX86141 data sheet.” [Online].</li>
-<li>Abstract, “A novel photoplethysmograph embedded in a head-mounted virtual reality headset,” <i>Trans. Japanese Soc. Medical and Biological Eng.</i>, vol. 55 Annual, 2017, p. 472.</li>
-<li>Unity Discussions, “Can I connect a Bluetooth device to Quest 2,” 2022. [Online]. Available: https://discussions.unity.com/t/can-i-connecting-a-bluetooth-device-to-quest-2/900727</li>
-<li>Meta Community Forums, “Bluetooth scan and permissions (BLE) and the CompanionDeviceManager,” 2021–2023. [Online]. Available: https://communityforums.atmeta.com/</li>
-<li>P. M. Lehrer and R. Gevirtz, “Heart rate variability biofeedback: how and why does it work?” <i>Frontiers in Psychology</i>, vol. 5, art. 756, 2014.</li>
-<li>Consumer Technology Association, <i>Physical Activity Monitoring for Heart Rate</i>, ANSI/CTA-2065, 2018.</li>
-<li>“Impact of skin pigmentation on pulse oximetry blood oxygenation and wearable pulse rate accuracy: systematic review and meta-analysis,” <i>J. Med. Internet Res.</i>, 2024, doi: 10.2196/62769.</li>
-<li><i>IEEE Standard for Data Privacy Process</i>, IEEE Std 7002-2022, 2022.</li>
-<li><i>Systems and Software Engineering — System Life Cycle Processes</i>, ISO/IEC/IEEE 15288.</li>
-<li><i>Health Informatics — Device Interoperability — Part 10441: Cardiovascular Fitness and Activity Monitor</i>, IEEE Std 11073-10441-2025.</li>
-<li><i>IEEE Standard for Rechargeable Batteries for Mobile Phones</i>, IEEE Std 1725-2021.</li>
-<li><i>Photobiological Safety of Lamps and Lamp Systems</i>, IEC 62471:2006.</li>
-<li>P. Buchanan, <i>Engineering Entrepreneurial Systems and Design</i>, lectures 1–7 (Stakeholder Analysis, Requirements, Concept Generation, Concept Selection, Design Definition, Interface Management, V&amp;V and Risk), Univ. of Washington, 2026.</li>
-<li>NASA, <i>NASA Systems Engineering Handbook</i>, NASA/SP-2007-6105 Rev 1, 2007.</li>
+<p class="mute" style="font-size:14px">IEEE reference style. Numbered in order of first citation on this site.</p>
+<style>ol.refs{list-style:none;counter-reset:r;padding-left:3.2em;font-size:14.5px}ol.refs li{counter-increment:r;position:relative;margin:0 0 8px;max-width:none}ol.refs li::before{content:"[" counter(r) "]";position:absolute;left:-3.2em;width:2.8em;text-align:right;color:var(--mute);font-variant-numeric:tabular-nums}</style><ol class="refs">
+<li id="ref-1">M. Gnacek, D. Garrido-Leal, R. Nieto Lopez, E. Seiss, T. Kostoulas, E. Balaguer-Ballester, I. Mavridou, and C. Nduka, “Heart rate detection from the supratrochlear vessels using a virtual reality headset integrated PPG sensor,” in <i>Companion Pub. 2020 Int. Conf. Multimodal Interaction (ICMI ’20 Companion)</i>, Virtual Event, Netherlands, Oct. 2020, pp. 210–214, doi: 10.1145/3395035.3425323.</li>
+<li id="ref-2">S. Stankoski, I. Kiprijanovska, I. Mavridou, C. Nduka, H. Gjoreski, and M. Gjoreski, “Breathing rate estimation from head-worn photoplethysmography sensor data using machine learning,” <i>Sensors</i>, vol. 22, no. 6, Art. no. 2079, Mar. 2022, doi: 10.3390/s22062079.</li>
+<li id="ref-3">Meta, “Track your fitness stats on Meta Quest with heart rate monitoring and Android integration,” Meta Newsroom, Jan. 2023. [Online]. Available: <a href="https://about.fb.com/news/2023/01/track-fitness-stats-on-quest-heart-rate-monitoring-android-integration/">https://about.fb.com/news/2023/01/track-fitness-stats-on-quest-heart-rate-monitoring-android-integration/</a> (accessed Dec. 11, 2026).</li>
+<li id="ref-4">Meta, “Sync your Move stats with the Meta Quest mobile app and Health Connect by Android,” Meta Quest Blog. [Online]. Available: <a href="https://www.meta.com/blog/android-meta-quest-move-integration/">https://www.meta.com/blog/android-meta-quest-move-integration/</a> (accessed Dec. 11, 2026).</li>
+<li id="ref-5">Meta, “Compare devices,” Meta Horizon Developers. [Online]. Available: <a href="https://developers.meta.com/horizon/resources/compare-devices/">https://developers.meta.com/horizon/resources/compare-devices/</a> (accessed Dec. 11, 2026).</li>
+<li id="ref-6">Meta, “Meta Quest 3: Tech specs.” [Online]. Available: <a href="https://www.meta.com/quest/quest-3/">https://www.meta.com/quest/quest-3/</a> (accessed Dec. 11, 2026).</li>
+<li id="ref-7">NASA, <i>NASA Systems Engineering Handbook</i>, NASA/SP-2007-6105 Rev 1, Washington, DC, USA, Dec. 2007.</li>
+<li id="ref-8">P. Buchanan, “Engineering entrepreneurial systems and design,” EE 496 lecture slides, Lectures 1–7, Univ. of Washington, Seattle, WA, USA, 2026.</li>
+<li id="ref-9">W. Karlen, S. Raman, J. M. Ansermino, and G. A. Dumont, “Multiparameter respiratory rate estimation from the photoplethysmogram,” <i>IEEE Trans. Biomed. Eng.</i>, vol. 60, no. 7, pp. 1946–1953, Jul. 2013, doi: 10.1109/TBME.2013.2246160.</li>
+<li id="ref-10">“Work breakdown structure.” [Online]. Available: <a href="https://www.workbreakdownstructure.com">https://www.workbreakdownstructure.com</a> (accessed Dec. 11, 2026).</li>
+<li id="ref-11">Nordic Semiconductor, “nRF52840 SoC product brief,” v3.0. [Online]. Available: <a href="https://www.mouser.com/datasheet/3/926/1/nrf52840-soc-v3.0.pdf">https://www.mouser.com/datasheet/3/926/1/nrf52840-soc-v3.0.pdf</a> (accessed Dec. 11, 2026).</li>
+<li id="ref-12">Nordic Semiconductor, “nRF52840 product specification: Key features.” [Online]. Available: <a href="https://docs.nordicsemi.com/bundle/ps_nrf52840/page/keyfeatures_html5.html">https://docs.nordicsemi.com/bundle/ps_nrf52840/page/keyfeatures_html5.html</a> (accessed Dec. 11, 2026).</li>
+<li id="ref-13">Analog Devices, “MAX86141: Best-in-class optical pulse oximeter and heart-rate sensor for wearable health,” product page. [Online]. Available: <a href="https://www.analog.com/en/products/max86141.html">https://www.analog.com/en/products/max86141.html</a> (accessed Dec. 11, 2026).</li>
+<li id="ref-14">Maxim Integrated, “MAX86140/MAX86141: Best-in-class optical pulse oximeter and heart-rate sensor for wearable health,” data sheet. [Online]. Available: <a href="https://www.farnell.com/datasheets/2580845.pdf">https://www.farnell.com/datasheets/2580845.pdf</a> (accessed Dec. 11, 2026).</li>
+<li id="ref-15">S. Ohtsuka, K. Kurosaki, and M. Ogawa, “A novel attempt for spontaneous PPG measurement for 3D-VR viewing,” <i>Trans. Jpn. Soc. Med. Biol. Eng.</i>, vol. 55Annual, no. 5PM-Abstract, p. 472, 2017, doi: 10.11239/jsmbe.55Annual.472.</li>
+<li id="ref-16">Bosch Sensortec, “BMI270: Smart ultra-low power inertial measurement unit,” data sheet BST-BMI270-DS000-07, rev. 1.5, Mar. 2023.</li>
+<li id="ref-17">Bluetooth SIG, <i>Heart Rate Service</i>, v1.0, Jul. 2011.</li>
+<li id="ref-18">Unity Discussions, “Can I connecting a Bluetooth device to Quest 2,” 2022. [Online]. Available: <a href="https://discussions.unity.com/t/can-i-connecting-a-bluetooth-device-to-quest-2/900727">https://discussions.unity.com/t/can-i-connecting-a-bluetooth-device-to-quest-2/900727</a> (accessed Dec. 11, 2026).</li>
+<li id="ref-19">Android Developers, “Bluetooth permissions.” [Online]. Available: <a href="https://developer.android.com/develop/connectivity/bluetooth/bt-permissions">https://developer.android.com/develop/connectivity/bluetooth/bt-permissions</a> (accessed Dec. 11, 2026).</li>
+<li id="ref-20">berndporr, “3rd party bluetooth access denied after update to firmware version 53,” Meta Quest Developer Forum, 2023. [Online]. Available: <a href="https://communityforums.atmeta.com/discussions/dev-general/3rd-party-bluetooth-access-denied-after-update-to-firmware-version-53/1053333">https://communityforums.atmeta.com/discussions/dev-general/3rd-party-bluetooth-access-denied-after-update-to-firmware-version-53/1053333</a> (accessed Dec. 11, 2026).</li>
+<li id="ref-21">P. M. Lehrer and R. Gevirtz, “Heart rate variability biofeedback: How and why does it work?,” <i>Front. Psychol.</i>, vol. 5, Art. no. 756, Jul. 2014, doi: 10.3389/fpsyg.2014.00756.</li>
+<li id="ref-22">E. Monk, X. Eyee, et al., “Which skin tone measures are the most inclusive? An investigation of skin tone measures for machine learning,” <i>ACM J. Responsible Comput.</i>, 2024.</li>
+<li id="ref-23"><i>Physical Activity Monitoring for Heart Rate</i>, ANSI/CTA-2065-A, Consumer Technology Association, Arlington, VA, USA, Apr. 2023.</li>
+<li id="ref-24">J. Brooke, “SUS: A ‘quick and dirty’ usability scale,” in <i>Usability Evaluation in Industry</i>, P. W. Jordan, B. Thomas, B. A. Weerdmeester, and I. L. McClelland, Eds. London, U.K.: Taylor &amp; Francis, 1996, pp. 189–194.</li>
+<li id="ref-25">M. W. Sjoding, R. P. Dickson, T. J. Iwashyna, S. E. Gay, and T. S. Valley, “Racial bias in pulse oximetry measurement,” <i>N. Engl. J. Med.</i>, vol. 383, no. 25, pp. 2477–2478, Dec. 2020, doi: 10.1056/NEJMc2029240.</li>
+<li id="ref-26">S. Singh, M. R. Bennett, C. Chen, S. Shin, H. Ghanbari, and B. W. Nelson, “Impact of skin pigmentation on pulse oximetry blood oxygenation and wearable pulse rate accuracy: Systematic review and meta-analysis,” <i>J. Med. Internet Res.</i>, vol. 26, Art. no. e62769, Oct. 2024, doi: 10.2196/62769.</li>
+<li id="ref-27"><i>IEEE Standard for Data Privacy Process</i>, IEEE Std 7002-2022, 2022.</li>
+<li id="ref-28"><i>Medical Electrical Equipment — Part 1: General Requirements for Basic Safety and Essential Performance</i>, IEC 60601-1:2005+AMD1:2012+AMD2:2020, 2020.</li>
+<li id="ref-29"><i>Secondary Cells and Batteries Containing Alkaline or Other Non-Acid Electrolytes — Safety Requirements for Portable Sealed Secondary Lithium Cells, and for Batteries Made from Them, for Use in Portable Applications — Part 2: Lithium Systems</i>, IEC 62133-2:2017, 2017.</li>
+<li id="ref-30"><i>Photobiological Safety of Lamps and Lamp Systems</i>, IEC 62471:2006, 2006.</li>
+<li id="ref-31"><i>Radiofrequency Radiation Exposure Evaluation: Portable Devices</i>, 47 C.F.R. § 2.1093.</li>
+<li id="ref-32"><i>Biological Evaluation of Medical Devices — Part 5: Tests for In Vitro Cytotoxicity</i>, ISO 10993-5:2009, 2009.</li>
+<li id="ref-33"><i>Biological Evaluation of Medical Devices — Part 10: Tests for Skin Sensitization</i>, ISO 10993-10:2021, 2021.</li>
+<li id="ref-34"><i>Systems and Software Engineering — System Life Cycle Processes</i>, ISO/IEC/IEEE 15288:2023, 2023.</li>
+<li id="ref-35"><i>Systems and Software Engineering — Life Cycle Processes — Requirements Engineering</i>, ISO/IEC/IEEE 29148:2018, 2018.</li>
+<li id="ref-36"><i>IEEE Standard for System, Software, and Hardware Verification and Validation</i>, IEEE Std 1012-2016, 2017.</li>
+<li id="ref-37"><i>Software and Systems Engineering — Software Testing — Part 1: General Concepts</i>, ISO/IEC/IEEE 29119-1:2022, 2022.</li>
+<li id="ref-38"><i>Health Informatics — Device Interoperability — Part 10441: Personal Health Device Communication — Device Specialization — Cardiovascular Fitness and Activity Monitor</i>, IEEE Std 11073-10441-2025, Mar. 2025.</li>
+<li id="ref-39">Bluetooth SIG, <i>Bluetooth Core Specification</i>, v5.3, Jul. 2021.</li>
+<li id="ref-40"><i>IEEE Standard for Rechargeable Batteries for Mobile Phones</i>, IEEE Std 1725-2021, Aug. 2021.</li>
+<li id="ref-41"><i>Audio/Video, Information and Communication Technology Equipment — Part 1: Safety Requirements</i>, IEC 62368-1:2023, 2023.</li>
+<li id="ref-42"><i>Degrees of Protection Provided by Enclosures (IP Code)</i>, IEC 60529:1989+AMD1:1999+AMD2:2013, 2013.</li>
+<li id="ref-43"><i>Radio Frequency Devices</i>, 47 C.F.R. pt. 15.</li>
+<li id="ref-44">“Directive 2011/65/EU on the restriction of the use of certain hazardous substances in electrical and electronic equipment (recast),” <i>Off. J. Eur. Union</i>, vol. L 174, pp. 88–110, Jul. 2011.</li>
+<li id="ref-45">“Regulation (EC) No 1907/2006 concerning the Registration, Evaluation, Authorisation and Restriction of Chemicals (REACH),” <i>Off. J. Eur. Union</i>, vol. L 396, Dec. 2006.</li>
+<li id="ref-46"><i>Generic Standard on Printed Board Design</i>, IPC-2221B, IPC, 2012.</li>
+<li id="ref-47"><i>Sectional Design Standard for Flexible/Rigid-Flexible Printed Boards</i>, IPC-2223, IPC.</li>
 </ol>
 </section>
 
@@ -1076,7 +1104,7 @@ document.getElementById('gantt').innerHTML=gh;
 const VM=[['L1-1.2','T','20 subjects, ECG reference, rest + paced breathing + VR game; align by timestamp','≥ 90% of valid HR within ±5 bpm / 5%; Bland-Altman reported'],
 ['L1-1.3','T','Put on headset 20 times, time to first valid HR','Median ≤ 10 s, max ≤ 15 s'],
 ['L1-2.2','T','Paced breathing 6–30 br/min vs. respiration belt; repeat during light head motion','RMSE ≤ 2 at rest, ≤ 3 moving'],
-['L1-3.1','D','Pair to Quest 3 and Quest 3S with phone switched off','HR shown in demo app and Meta HR overlay'],
+['L1-3.1','D','Pair to Quest 3 and Quest 3S with phone switched off','HR shown in demo app and in a third-party BLE heart-rate app'],
 ['L1-3.2','T','Toggle GPIO at value computation; log receive time in plugin with shared clock; 10,000 samples','95th percentile ≤ 1 s'],
 ['L1-3.3','T','Walk out of range / disable BT for 30 s, 50 trials','Reconnect ≤ 15 s in all trials'],
 ['L1-3.4','T','Disconnect 60 min, reconnect, compare record counts','No gaps; clock offset ≤ 10 ms'],
@@ -1095,7 +1123,7 @@ document.getElementById('vm').innerHTML=VM.map(r=>`<tr>${r.map(c=>`<td>${c}</td>
 
 /* risks */
 const RK=[['R1','Customer/teaching team changes requirements mid-way (e.g. adds SpO₂ or a different headset), then design and schedule are disrupted',3,4,'Baseline at SRR; change control with impact on cost/schedule shown before accepting; modular design (AFE already supports SpO₂, BLE works with any headset)','Jayson'],
-['R2','A Horizon OS update blocks or changes BLE access for apps, then headset integration fails',3,5,'Week 3–4 spike; keep standard HR Service so Meta\'s own overlay still works; phone-relay fallback over Wi-Fi; pin test headset OS version','Eric'],
+['R2','A Horizon OS update blocks or changes BLE access for apps, then headset integration fails',3,5,'Week 3–4 spike; keep the standard HR Service so any BLE heart-rate app still works; phone-relay fallback over Wi-Fi; pin test headset OS version','Eric'],
 ['R3','Code/SDK access or dev kits arrive late, then firmware start slips',3,3,'Order kits in week 1; start algorithms offline on public PPG datasets; use nRF52840 DK which is in stock widely','Eric'],
 ['R4','PCB fab or a key part (MAX86141) has long lead time, then hardware misses CDR+2 weeks',2,4,'Order at CDR minus 1 week; buy spare parts; second source AFE (MAXM86146 module); evaluation-kit fallback','Jayson'],
 ['R5','Forehead PPG accuracy during VR exercise is worse than estimated, then concept B fails L1-1.2',3,4,'Early accuracy test on eval kit (week 5); motion filter; sensitivity analysis shows when to fall back to chest strap pairing','Eric'],

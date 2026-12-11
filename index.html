@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html lang="en" class="js">
+<html lang="en">
 <head>
 <meta charset="utf-8">
+<script>document.documentElement.classList.add("js");setTimeout(function(){document.querySelectorAll(".rv,.fig,.gantt").forEach(function(e){e.classList.add("in")})},3500)</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VitalSync – EE 496 Project 2 System Synthesis</title>
 <meta name="claude:search" content="A project wiki for a university systems engineering capstone simulation: a heart rate and breathing rate sensing module that integrates with a VR headset. Each page covers one deliverable, from team charter, schedule and stakeholder analysis to requirements, concept selection, system design, test plan, risks, constraints and standards. It looks like a polished tech product site with a dark hero, a product render, ruled tables and line diagrams.">
@@ -57,7 +58,7 @@ body.all section.pg{display:block;border-bottom:1px solid var(--rule);padding-bo
 .pill{display:inline-block;padding:1px 8px;border-radius:99px;font-size:12.5px;border:1px solid var(--rule);white-space:nowrap}
 .plus{color:var(--ok);font-weight:800}.minus{color:var(--acc);font-weight:800}
 @media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}nav.rail{position:sticky;top:62px;z-index:5;display:flex;overflow-x:auto;max-height:none;padding:8px;background:var(--bg);border-bottom:1px solid var(--rule)}nav.rail a{flex:none;font-size:14px}nav.rail .grp,.allbtn{display:none}.page{margin:12px;border-radius:12px}.top .aff{display:none}}
-@media print{nav.rail,.top{display:none}section.pg{display:block!important}.wrap{display:block}}
+@media print{html.js .rv{opacity:1!important;transform:none!important}nav.rail,.top{display:none}section.pg{display:block!important}.wrap{display:block}}
 </style>
 <style>
 /* ---- motion layer ---- */

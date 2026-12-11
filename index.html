@@ -204,7 +204,7 @@ table tbody tr:hover td{background:light-dark(#fafbfc,#161a21)}
 <path d="M164 230L96 172H40" stroke="#ff8a78" fill="none"/><circle cx="164" cy="230" r="3" fill="#ff8a78"/>
 <text x="40" y="160" fill="#fff" font-weight="600">Face pad</text><text x="40" y="190" fill="#9aa1ad">PPG + IMU at forehead</text>
 <path d="M556 170L590 130H600" stroke="#ff8a78" fill="none"/><circle cx="556" cy="170" r="3" fill="#ff8a78"/>
-<text x="508" y="104" fill="#fff" font-weight="600">Rear pod · 30 g</text><text x="508" y="122" fill="#9aa1ad">MCU · BLE · battery</text>
+<text x="508" y="104" fill="#fff" font-weight="600">Rear pod · 23 g</text><text x="508" y="122" fill="#9aa1ad">MCU · BLE · battery</text>
 <path d="M330 66V36" stroke="#ff8a78" fill="none"/><circle cx="330" cy="66" r="3" fill="#ff8a78"/>
 <text x="250" y="28" fill="#fff" font-weight="600">Flex cable in strap</text>
 </g>
@@ -219,7 +219,7 @@ table tbody tr:hover td{background:light-dark(#fafbfc,#161a21)}
 <div class="task"><b>Task addressed:</b><ul><li>“Provide a brief description of this project …” → <a href="#bg-desc">Project description</a></li><li>“… and potential use cases.” → <a href="#bg-use">Use cases</a></li><li>Objective from the brief: measure heart rate and breathing rate and integrate with the VR headset from Homework 2, three-month project → <a href="#bg-scope">Scope and assumptions</a></li></ul></div>
 
 <h2 id="bg-desc">Project description</h2>
-<p>VitalSync answers the brief: <i>design a system that measures the heart rate and breathing rate of a user and integrates with a VR headset</i>. We use the Meta Quest 3 / 3S, the headset from our earlier homework. A replacement facial interface holds an optical heart sensor (PPG) and a motion sensor (IMU) against the forehead. A thin flat cable runs inside the side strap to a 30 g pod on the back strap with the battery, processor and Bluetooth radio. The pod computes heart rate (HR) and breathing rate (BR) on the device and sends them straight to the headset, where any VR app can read them through our Unity plugin, and to a phone app for history and settings.</p>
+<p>VitalSync answers the brief: <i>design a system that measures the heart rate and breathing rate of a user and integrates with a VR headset</i>. We use the Meta Quest 3 / 3S, the headset from our earlier homework. A replacement facial interface holds an optical heart sensor (PPG) and a motion sensor (IMU) against the forehead. A thin flat cable runs inside the side strap to a 23 g pod on the back strap with the battery, processor and Bluetooth radio. The pod computes heart rate (HR) and breathing rate (BR) on the device and sends them straight to the headset, where any VR app can read them through our Unity plugin, and to a phone app for history and settings.</p>
 <p>The idea is simple: the user is already wearing the headset, so the sensor should live in it. Chest straps are accurate, but people forget them and do not want to put one on for a 20-minute session. Research has shown that a PPG sensor built into a VR headset over the forehead vessels can track heart rate against an ECG in good conditions [1], and that breathing rate can be estimated from forehead PPG in a VR mask [2]. VitalSync turns that research idea into a product, planned with the full systems engineering process from the course.</p>
 <div class="three">
 <div class="card"><div class="num">01 Sense</div><h3>Forehead PPG + IMU</h3><p class="mute" style="margin:0">Green-light optical sensor and 6-axis IMU in the face pad, held in place by the headset strap.</p></div>
@@ -465,7 +465,7 @@ table tbody tr:hover td{background:light-dark(#fafbfc,#161a21)}
 <tr><td>SS2 Motion sensing</td><td>Head acceleration and rotation</td><td>3-axis accel + gyro, 100 Hz</td><td>I2C to MCU</td><td>Gives motion reference for artifact removal and breathing head motion</td></tr>
 <tr><td>SS3 Processing</td><td>PPG and IMU samples, time-sync messages, commands</td><td>HR (1 Hz), BR (every 5 s), signal quality, battery %</td><td>SPI, I2C, GPIO, radio</td><td>Filters, removes motion, estimates HR and BR with confidence; enters low power when face pad is not worn</td></tr>
 <tr><td>SS4 Wireless</td><td>Packets from SS3</td><td>BLE notifications</td><td>BLE 5 to headset and phone</td><td>Advertises, bonds with LE Secure Connections, keeps two links (headset + phone)</td></tr>
-<tr><td>SS5 Power</td><td>5 V USB-C</td><td>3.3 V and 1.8 V rails, 4.3 V LED rail, battery state</td><td>Energy to all boards, I2C fuel gauge</td><td>Charges at 0.5C, cuts charge above 45 °C cell temperature, reports battery to SS3</td></tr>
+<tr><td>SS5 Power</td><td>5 V USB-C</td><td>3.3 V and 1.8 V rails, 4.3 V LED rail, battery state</td><td>Energy to all boards, I2C fuel gauge</td><td>Charges at 1C (150 mA, cell rated for 1C), cuts charge above 45 °C cell temperature, reports battery to SS3</td></tr>
 <tr><td>SS6 Mechanical</td><td>Headset frame, strap</td><td>Sensor contact pressure, light shielding</td><td>Physical to headset and skin</td><td>Holds optical window against forehead with gentle, even pressure; pod clips to rear strap</td></tr>
 <tr><td>SS7 Headset software</td><td>BLE notifications</td><td>C# events for apps, on-screen HUD, log files</td><td>Android BLE API, Unity</td><td>Scans, connects, parses HRS and Vitals service, syncs clock, exposes simple API to games</td></tr>
 <tr><td>SS8 Phone app</td><td>BLE data, user settings</td><td>History, export, firmware image</td><td>BLE, phone storage</td><td>First-time pairing, consent settings, data delete, OTA update</td></tr>
@@ -501,7 +501,7 @@ table tbody tr:hover td{background:light-dark(#fafbfc,#161a21)}
 <section class="pg" id="concept">
 <div class="ph-head"><span class="chip acc">Page (g)</span><span class="chip">Concept Definition, Sketch and CONOPS · 10 pts</span></div>
 <h1>Concept, sketch and concept of operations</h1>
-<div class="task"><b>Task addressed:</b><ul><li>“Concept Description” (Lecture 3: maps form to function, embodies working principles) → <a href="#co-desc">Concept description</a></li><li>“Sketch” → <a href="#co-sketch">Concept sketch</a></li><li>“CONOPS” (HW4 style; Lecture 1: how the system is used, not how it works) → <a href="#co-conops">CONOPS diagram and phases</a></li></ul></div>
+<div class="task"><b>Task addressed:</b><ul><li>“Concept Description” (Lecture 3: maps form to function, embodies working principles) → <a href="#co-desc">Concept description</a></li><li>“Sketch” → <a href="#co-sketch">Concept sketch</a></li><li>“CONOPS” (HW4 style; Lecture 1: how the system is used, not how it works) → <a href="#co-conops">CONOPS diagram and phases</a>, <a href="#co-quick">quick-start steps</a></li></ul></div>
 <h2 id="co-desc">Concept description</h2>
 <p><b>Concept: “FaceSense headset module.”</b> A replacement facial interface with a built-in optical heart sensor, connected by a flat cable to a battery-and-radio pod on the rear strap.</p>
 <table class="stack"><thead><tr><th>Function</th><th>Form (what does it)</th><th>Working principle</th></tr></thead><tbody>
@@ -530,7 +530,7 @@ table tbody tr:hover td{background:light-dark(#fafbfc,#161a21)}
 <text x="140" y="250">foam + washable silicone cover</text><path d="M200 235l0-25" stroke="currentColor"/>
 <text x="250" y="50" fill="#ec3f2c">optical window: 2 LEDs, 2 photodiodes + IMU on flex</text>
 <text x="375" y="178" fill="#ec3f2c">flat flex cable</text><text x="375" y="196" fill="#ec3f2c">inside side strap</text>
-<text x="520" y="105" font-weight="700">Rear pod (≈30 g)</text>
+<text x="520" y="105" font-weight="700">Rear pod (≈23 g)</text>
 <text x="490" y="250">battery 150 mAh · nRF52840 · BLE antenna</text>
 <text x="490" y="270">status LED · single button</text>
 <text x="650" y="196">USB-C</text>
@@ -567,6 +567,15 @@ table tbody tr:hover td{background:light-dark(#fafbfc,#161a21)}
 <text x="40" y="468">⑦ Phone syncs the session in the background.  ⑧ Only if the user opted in, a summary goes to the coach or therapist.</text></g>
 </svg></div></div>
 <p class="cap">Figure 7. CONOPS diagram in the style of the vending machine example from Lecture 1 (actors around the system, interactions on arrows, numbered typical sequence).</p>
+<h2 id="co-quick">Quick start: how a user sets it up and uses it</h2>
+<p>We wrote this as the card that would ship in the box. Walking through it is how we found requirements like the 10-minute setup limit and the auto-wake on skin contact.</p>
+<ol>
+<li><b>Charge the pod.</b> Plug USB-C into the pod. The LED is amber while charging and turns green when done (about 75 min for a full charge, 48 min to 80%).</li>
+<li><b>Swap the face pad.</b> Pull the stock facial interface off the Quest (it is held by clips), press the VitalSync pad on in its place, run the flat cable into the right side-strap sleeve and clip the pod to the back strap. No tools.</li>
+<li><b>Pair once.</b> Open the VitalSync phone app, hold the pod button for 3 s (LED blinks blue), read and accept the privacy and sharing settings. Then open the VitalSync app on the Quest; it connects automatically from now on.</li>
+<li><b>Put on the headset.</b> Tighten the strap as usual. A small ring in the corner of the view turns green within 15 s when the sensor has good contact. If it stays amber, move the headset slightly up the forehead.</li>
+<li><b>Play, then clean.</b> Any supported app now shows HR and BR. After the session, wipe the silicone cover; if another person will use the headset, they can swap in their own cover. Sessions sync to the phone in the background.</li>
+</ol>
 <h2>Operational phases</h2>
 <table class="stack"><thead><tr><th>Phase</th><th>What happens</th><th>Who acts</th><th>Requirements revealed</th></tr></thead><tbody>
 <tr><td>1. First setup</td><td>Swap stock face interface for VitalSync pad, clip pod to strap, pair with phone app, accept privacy settings, install Quest app</td><td>User</td><td>Setup ≤ 10 min, no tools (L1-9.1); consent step (L1-8.1)</td></tr>
@@ -616,7 +625,43 @@ table tbody tr:hover td{background:light-dark(#fafbfc,#161a21)}
 <section class="pg" id="design">
 <div class="ph-head"><span class="chip acc">Page (i)</span><span class="chip">System Design · 10 pts</span></div>
 <h1>System design: how each subsystem is built</h1>
-<div class="task"><b>Task addressed:</b><ul><li>“Describe how you will implement various subsystems” → <a href="#ds-hw">Subsystems 1–8 in detail</a></li><li>“this may require some research” → <a href="#ds-bom">Real parts, budgets and BOM</a></li><li>“opportunity for bonus creativity points” → <a href="#ds-creative">Creative features</a></li></ul></div>
+<div class="task"><b>Task addressed:</b><ul><li>“Describe how you will implement various subsystems” → <a href="#ds-spec">Product spec sheet</a>, <a href="#ds-hw">subsystems 1–8 in detail</a>, <a href="#ds-log">design decision log</a></li><li>“this may require some research” → <a href="#ds-bom">Real parts, budgets and BOM</a></li><li>“opportunity for bonus creativity points” → <a href="#ds-creative">Creative features</a></li></ul></div>
+<h2 id="ds-spec">Product specification sheet</h2>
+<p>Before going into each subsystem, this is what the finished product is, physically. We sized the pod around the battery first (a standard 402030 LiPo cell, 4.0 × 20 × 30 mm), then added the PCB, wall thickness and the strap clip. That is why the pod ended up 46 × 34 × 14 mm and not smaller.</p>
+<div class="fig"><svg viewBox="0 0 900 330" role="img" aria-label="Dimensioned drawing: rear pod front and side view, and face pad sensor window">
+<defs><marker id="dm" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<g fill="none" stroke="currentColor" stroke-width="1.8">
+<rect x="70" y="70" width="184" height="136" rx="30"/><rect x="128" y="96" width="68" height="12" rx="6"/><circle cx="162" cy="160" r="12"/><rect x="146" y="196" width="32" height="8" rx="4"/>
+<rect x="330" y="70" width="56" height="136" rx="14"/><path d="M386 92h22v92h-22" />
+<rect x="560" y="80" width="280" height="64" rx="32"/><rect x="644" y="94" width="88" height="36" rx="8" stroke="#ec3f2c"/><circle cx="672" cy="112" r="7" stroke="#ec3f2c"/><circle cx="704" cy="112" r="7" stroke="#ec3f2c"/>
+</g>
+<g stroke="currentColor" stroke-width="1" fill="none"><path d="M70 236h184" marker-start="url(#dm)" marker-end="url(#dm)"/><path d="M70 212v30M254 212v30"/><path d="M58 70v136" marker-start="url(#dm)" marker-end="url(#dm)"/><path d="M52 70h14M52 206h14"/>
+<path d="M330 236h56" marker-start="url(#dm)" marker-end="url(#dm)"/><path d="M330 212v30M386 212v30"/>
+<path d="M644 170h88" marker-start="url(#dm)" marker-end="url(#dm)" stroke="#ec3f2c"/><path d="M644 136v40M732 136v40" stroke="#ec3f2c"/><path d="M760 94v36" marker-start="url(#dm)" marker-end="url(#dm)" stroke="#ec3f2c"/></g>
+<g font-size="14" fill="currentColor"><text x="130" y="258">46 mm</text><text x="44" y="138" text-anchor="end">34</text><text x="44" y="154" text-anchor="end">mm</text><text x="334" y="258">14 mm</text><text x="98" y="40" font-weight="700">Rear pod – front</text><text x="318" y="40" font-weight="700">Side + strap clip</text>
+<text x="625" y="50" font-weight="700">Face pad – sensor window</text><text x="666" y="196" fill="#ec3f2c">22 mm</text><text x="770" y="117" fill="#ec3f2c">14 mm</text>
+<text x="560" y="236">Window sits 18 mm above the nose bridge,</text><text x="560" y="256">centered between the eyebrows. Adds ≤ 3 mm</text><text x="560" y="276">to the stock face pad thickness.</text>
+<text x="70" y="300">All dimensions in mm. Views are not to scale with each other.</text></g>
+</svg></div>
+<p class="cap">Figure. Dimensioned views of the rear pod and the face pad sensor window.</p>
+<table class="stack"><thead><tr><th>Item</th><th>Specification</th><th>Why this value</th></tr></thead><tbody>
+<tr><td>Compatible headsets</td><td>Meta Quest 3, Quest 3S</td><td>Removable facial interface and Bluetooth 5.2 on both</td></tr>
+<tr><td>Rear pod size</td><td>46 × 34 × 14 mm</td><td>Fits a 402030 cell + 0.8 mm PCB + 1.5 mm walls; narrower than the Quest back strap pad</td></tr>
+<tr><td>Sensor window</td><td>14 × 22 mm, 18 mm above nose bridge</td><td>Covers the supratrochlear vessel area for both small and large faces</td></tr>
+<tr><td>Flex cable</td><td>280 mm, 6-conductor polyimide FPC, 0.2 mm thick, magnetic breakaway at pod</td><td>Length of the Quest 3 side strap path plus 15% slack for strap adjustment</td></tr>
+<tr><td>Total added mass</td><td>32 g (face pad parts 6 g, cable 3 g, pod 23 g)</td><td>L1-5.1 limit is 50 g; about 6% of the 515 g headset</td></tr>
+<tr><td>Pod enclosure</td><td>PC/ABS, UL94 V-0 flame rating, matte charcoal; glass-filled nylon strap clip</td><td>Flame-rated plastic next to a lithium cell; nylon clip survives repeated flexing</td></tr>
+<tr><td>Face pad</td><td>PU foam core, medical-grade silicone cover (Shore 30A, removable, washable), optical polycarbonate window, black light-barrier foam ring</td><td>Silicone wipes clean between users; soft durometer for comfort; foam ring blocks display light</td></tr>
+<tr><td>Sensors</td><td>2 × 530 nm green LED, 1 × 880 nm IR LED, 2 photodiodes, BMI270 6-axis IMU</td><td>See trade study T1 and Section 1–2 below</td></tr>
+<tr><td>Outputs</td><td>HR every 1 s, BR every 5 s, each with confidence 0–100</td><td>L1-1.3, L1-2.3, L1-1.4</td></tr>
+<tr><td>Wireless</td><td>Bluetooth LE 5, standard Heart Rate Service + VitalSync Vitals service, 2 simultaneous links</td><td>Works with Meta's own HR display and with our app at the same time</td></tr>
+<tr><td>Battery and charging</td><td>150 mAh LiPo (402030), USB-C 5 V, 0–80% in ≈ 48 min, full ≈ 75 min</td><td>≈ 38 h runtime vs 8 h required (L1-6.1, L1-6.2)</td></tr>
+<tr><td>Water resistance</td><td>IPX4 (sweat and splash)</td><td>Active VR games make users sweat; not meant for submersion</td></tr>
+<tr><td>Operating / storage temperature</td><td>0–40 °C / −20 to 60 °C</td><td>Indoor use; storage covers a car or winter shipping</td></tr>
+<tr><td>Status indicator</td><td>1 RGB LED + 1 button on the pod</td><td>Green = good signal, amber = charging or poor contact, blue blink = pairing</td></tr>
+<tr><td>Phone app</td><td>iOS 16+, Android 12+</td><td>L1-4.1</td></tr>
+<tr><td>Target retail price</td><td>$79 (BOM ≈ $36)</td><td>L0-10, L1-10.1</td></tr>
+</tbody></table>
 <h2 id="ds-hw">1. Optical front end (SS1)</h2>
 <ul>
 <li><b>AFE:</b> Analog Devices MAX86141, a dual-channel optical front end made for wearable heart-rate sensing, with 19-bit current ADCs, ambient light cancellation and a 128-word FIFO [6]. It runs from 1.8 V with a separate 3.1–5.5 V LED driver supply [7].</li>
@@ -664,7 +709,7 @@ Update every 5 s</code></pre>
 <tr><td>Status LED (average)</td><td class="n">0.05 mA</td></tr>
 <tr><th>Total at loads / from battery (87% converter efficiency)</th><th class="n">2.89 / 3.32 mA</th></tr>
 </tbody></table>
-<p>With a 150 mAh LiPo and 85% usable capacity, runtime ≈ 150 × 0.85 / 3.32 ≈ <b>38 h</b>, which meets the 8 h requirement (L1-6.1) with almost 5× margin. The margin lets us shrink the cell later or run raw-stream research mode. Charging: TI BQ24074 USB charger with power-path at 75 mA (0.5C), cell NTC thermistor stops charge above 45 °C; MAX17048 fuel gauge; TPS7A02 1.8 V LDO for the AFE.</p>
+<p>With a 150 mAh LiPo and 85% usable capacity, runtime ≈ 150 × 0.85 / 3.32 ≈ <b>38 h</b>, which meets the 8 h requirement (L1-6.1) with almost 5× margin. The margin lets us shrink the cell later or run raw-stream research mode. Charging: TI BQ24074 USB charger with power-path, charge current set to 150 mA (1C, within the cell's rated charge rate) so 0–80% takes about 120 mAh ÷ 150 mA ≈ 48 min (L1-6.2); cell NTC thermistor stops charge above 45 °C; MAX17048 fuel gauge; TPS7A02 1.8 V LDO for the AFE.</p>
 <h2>6. Mechanical (SS6) and mass budget</h2>
 <table><thead><tr><th>Part</th><th class="n">Mass</th></tr></thead><tbody>
 <tr><td>Face pad additions (flex PCB, window, foam)</td><td class="n">6 g</td></tr><tr><td>Flat cable in strap sleeve</td><td class="n">3 g</td></tr><tr><td>Pod PCB with module</td><td class="n">5 g</td></tr><tr><td>Battery 150 mAh</td><td class="n">4 g</td></tr><tr><td>Pod enclosure (PC/ABS) + strap clip</td><td class="n">14 g</td></tr>
@@ -694,6 +739,16 @@ Update every 5 s</code></pre>
 <tr><th>SS7</th><td></td><td></td><td></td><td>Writes, clock</td><td></td><td>—</td><td></td></tr>
 <tr><th>SS8</th><td></td><td></td><td></td><td>Settings, firmware</td><td></td><td></td><td>—</td></tr>
 </tbody></table></div>
+<h2 id="ds-log">Design decision log</h2>
+<p>These are the decisions that changed our design while we worked through the requirements, concepts and budgets. We kept them because the reasoning matters as much as the final answer.</p>
+<table class="stack"><thead><tr><th>#</th><th>Question</th><th>What we first assumed</th><th>What we changed to</th><th>Why</th></tr></thead><tbody>
+<tr><td>D1</td><td>Where do the electronics go?</td><td>Everything (battery, MCU, radio) inside the face pad, one part, no cable</td><td>Only the optics and IMU in the face pad; battery, MCU and radio in a rear pod</td><td>The Quest 3 is already front-heavy, and the battery and charger are the warmest parts. Putting them at the back balances the headset and keeps heat and the lithium cell away from the face (L1-5.1, L1-7.1). The cost is one flex cable, which we handle with a breakaway connector.</td></tr>
+<tr><td>D2</td><td>How do we measure breathing?</td><td>A small thermistor near the nose to sense warm exhaled air</td><td>Breathing derived from the PPG signal, fused with head motion from the IMU</td><td>When we looked at where the face pad actually touches the face, it stops at the nose bridge and never reaches the nostrils. A thermistor there would also be a hygiene problem. The PPG method needs no extra part (trade study T2).</td></tr>
+<tr><td>D3</td><td>Custom data format or a standard one?</td><td>One custom Bluetooth service for everything</td><td>Standard Heart Rate Service for HR, custom service only for BR and quality</td><td>Using the standard service means Meta's own heart-rate overlay and existing fitness apps work with no extra code from them (L1-3.5).</td></tr>
+<tr><td>D4</td><td>Charge current</td><td>75 mA (0.5C), the gentlest common setting</td><td>150 mA (1C), within the cell's rated charge rate</td><td>While writing the spec sheet we checked L1-6.2: 80% of 150 mAh is 120 mAh, and at 75 mA that takes about 1.6 h, which fails the 60 min requirement. At 150 mA it is about 48 min. We kept the NTC 45 °C cutoff so faster charging does not add thermal risk.</td></tr>
+<tr><td>D5</td><td>What do we show when the signal is bad?</td><td>Always show the last good number</td><td>Show the number with a confidence ring; grey out BR during heavy motion</td><td>A stale number that looks valid is worse than an honest "low confidence", especially in a therapy or teleoperation log (L1-1.4, FMEA row on motion artifacts).</td></tr>
+<tr><td>D6</td><td>Which processor?</td><td>STM32WB55, since Jayson already knows STM32 tools well</td><td>nRF52840</td><td>Our own familiarity pointed to STM32, but small pre-certified modules with antennas and the BLE tooling were stronger for nRF52840. A pre-certified module removes RF layout and FCC work we could not finish in 13 weeks (trade study T3).</td></tr>
+</tbody></table>
 <h2 id="ds-bom">Bill of materials (per unit at 1k volume, estimate)</h2>
 <table><thead><tr><th>Item</th><th class="n">Cost</th></tr></thead><tbody>
 <tr><td>nRF52840 module</td><td class="n">$7.50</td></tr><tr><td>MAX86141</td><td class="n">$4.50</td></tr><tr><td>BMI270</td><td class="n">$2.20</td></tr><tr><td>LEDs, photodiodes</td><td class="n">$1.60</td></tr><tr><td>Charger, LDO, fuel gauge, passives</td><td class="n">$3.40</td></tr><tr><td>150 mAh LiPo with protection</td><td class="n">$2.00</td></tr><tr><td>Rigid-flex PCB + pod PCB</td><td class="n">$4.80</td></tr><tr><td>Face pad, silicone cover, enclosure, cable</td><td class="n">$6.50</td></tr><tr><td>Assembly and test</td><td class="n">$3.50</td></tr>
@@ -797,7 +852,7 @@ Update every 5 s</code></pre>
 <h2 id="rw-safe">Safety concerns</h2>
 <table class="stack"><thead><tr><th>Hazard</th><th>Solution</th></tr></thead><tbody>
 <tr><td>Skin burns from warm electronics</td><td>Hot parts are in the rear pod, not the face pad; skin-contact surfaces ≤ 43 °C at 40 °C ambient (L1-7.1); firmware thermal cutoff</td></tr>
-<tr><td>Lithium battery fire or swelling</td><td>Protected cell, NTC charge cutoff, charging current 0.5C, cell meets IEC 62133-2; battery in rear pod away from face</td></tr>
+<tr><td>Lithium battery fire or swelling</td><td>Protected cell, NTC charge cutoff, charging current limited to the cell's rated 1C, cell meets IEC 62133-2; battery in rear pod away from face</td></tr>
 <tr><td>LED light near the eyes</td><td>LEDs face the forehead skin, shielded by opaque foam; low radiance class checked against IEC 62471</td></tr>
 <tr><td>RF exposure on the head</td><td>0 dBm transmit power; SAR well under the FCC 1.6 W/kg limit for head-worn devices</td></tr>
 <tr><td>Skin irritation, hygiene when headsets are shared</td><td>Biocompatible medical-grade silicone (ISO 10993 tested), removable cover for each user</td></tr>
@@ -975,7 +1030,7 @@ const SSR=[
 ['SS4-1','Wireless','Shall keep two simultaneous connections (headset + phone) with ≤ 1% packet loss at 3 m.','L1-3.1, L1-3.2'],
 ['SS4-2','Wireless','Transmit power 0 dBm default, max +4 dBm.','L1-7.2'],
 ['SS5-1','Power (electrical)','Rails: 3.3 V ± 3% at ≤ 30 mA; 1.8 V ± 5% at ≤ 10 mA; LED rail 4.3 V ± 5% at ≤ 60 mA peak; battery 3.0–4.2 V; USB-C input 5 V ± 5%, ≤ 500 mA.','L1-6.1'],
-['SS5-2','Power','Charge current 75 mA (0.5C), NTC cutoff 0–45 °C, fuel gauge error ≤ 5%.','L1-6.2, L1-7.3'],
+['SS5-2','Power','Charge current 150 mA (1C, cell rated ≥ 1C), NTC cutoff 0–45 °C, fuel gauge error ≤ 5%.','L1-6.2, L1-7.3'],
 ['SS6-1','Mechanical','Sensor contact force 0.3–1.0 N under normal strap tension; light leak ≤ 1% of LED signal.','L1-1.2, L1-5.2'],
 ['SS6-2','Mechanical','Pod survives 1.0 m drop onto tile, 6 faces; cable survives 5,000 bend cycles.','L1-5.1'],
 ['SS7-1','Headset SW','Plugin shall deliver values to Unity within 50 ms of BLE receipt and use ≤ 2% CPU on Quest 3.','L1-3.2'],
